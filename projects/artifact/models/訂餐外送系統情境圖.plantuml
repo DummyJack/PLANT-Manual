@@ -1,0 +1,20 @@
+@startuml
+left to right direction
+actor "消費者" as Consumer
+actor "外送員" as Courier
+actor "餐廳商家" as Restaurant
+actor "平台營運管理者" as Operator
+rectangle "訂餐外送系統" as System
+
+Consumer --> System : 訂單建立、查詢、付款、退款、地址與個資管理、異常反映
+System --> Consumer : 訂單狀態通知、退款進度、餐廳資訊、付款安全揭示
+
+Courier --> System : 配送接單、路線查詢、收入查詢、異常回報
+System --> Courier : 配送通知、訂單詳情、薪資與規則揭示、即時支援
+
+Restaurant --> System : 菜單管理、訂單接收、缺貨/異常通知、分潤查詢
+System --> Restaurant : 訂單通知、外送員狀態、分潤與結帳資訊、申訴處理
+
+Operator --> System : 營運管理、報表查詢、規則調整、資料稽核、合規監控
+System --> Operator : 營運數據、異常警示、查核紀錄、合約/責任界定
+@enduml

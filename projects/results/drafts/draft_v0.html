@@ -1,0 +1,678 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>draft_v0</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, "Noto Sans TC", sans-serif; margin: 24px; }
+    body.has-floating-toc { margin-right: 292px; }
+    .md-body { max-width: 1200px; margin: 0 auto; }
+    .plant-floating-toc {
+      position: fixed;
+      top: 24px;
+      right: 24px;
+      z-index: 20;
+      width: 236px;
+      max-height: calc(100vh - 48px);
+      overflow-y: auto;
+      scrollbar-width: none;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.96);
+      box-shadow: 0 14px 35px rgba(15, 23, 42, 0.12);
+      padding: 10px;
+    }
+    .plant-floating-toc::-webkit-scrollbar { display: none; }
+    .plant-floating-toc__title { margin: 0 0 6px; min-height: 20px; font-size: 13px; font-weight: 700; color: #1e293b; }
+    .plant-floating-toc__title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      list-style: none;
+      user-select: none;
+    }
+    .plant-floating-toc__title::-webkit-details-marker { display: none; }
+    .plant-floating-toc__title::after {
+      content: "收起";
+      padding: 2px 0;
+      color: #64748b;
+      font-size: 11px;
+      font-weight: 650;
+    }
+    .plant-floating-toc:not([open]) {
+      width: auto;
+      overflow: visible;
+      padding: 8px 10px;
+    }
+    .plant-floating-toc:not([open]) .plant-floating-toc__title { margin: 0; }
+    .plant-floating-toc:not([open]) .plant-floating-toc__title::after { content: "目錄"; }
+    .plant-floating-toc__items { display: flex; flex-direction: column; gap: 2px; }
+    .plant-floating-toc__link {
+      display: block;
+      border-radius: 7px;
+      padding: 6px 8px;
+      color: #475569;
+      font-size: 12px;
+      line-height: 1.35;
+      text-decoration: none;
+    }
+    .plant-floating-toc__link:hover { background: #f1f5f9; color: #0f172a; }
+    .plant-floating-toc__link.is-active {
+      background: #e5e7eb;
+      color: #1f2937;
+      font-weight: 700;
+    }
+    .plant-floating-toc__link--level-3 { padding-left: 18px; color: #64748b; }
+    .plant-floating-toc__link--level-4,
+    .plant-floating-toc__link--level-5,
+    .plant-floating-toc__link--level-6 { padding-left: 28px; color: #64748b; }
+    .table-wrap { width: 100%; overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; table-layout: fixed; margin: 12px 0; }
+    th, td { border: 1px solid #d0d0d0; padding: 8px; text-align: left; vertical-align: top; }
+    .table-compact th, .table-compact td { white-space: normal; overflow-wrap: anywhere; word-break: break-word; }
+    .table-readable th, .table-readable td { white-space: normal; overflow-wrap: anywhere; word-break: break-word; }
+    .table-traceability { table-layout: fixed; }
+    .table-traceability th:first-child, .table-traceability td:first-child { width: 128px; white-space: nowrap; }
+    .table-traceability th:nth-child(2), .table-traceability td:nth-child(2) { width: auto; }
+    .table-traceability th:nth-child(3), .table-traceability td:nth-child(3) { width: 260px; white-space: normal; overflow-wrap: anywhere; word-break: normal; }
+    .table-traceability td:nth-child(3) a { display: inline-block; margin: 0 4px 4px 0; white-space: nowrap; }
+    .dr-trace-feedback-table { table-layout: fixed; width: 100%; }
+    .dr-trace-feedback-table th,
+    .dr-trace-feedback-table td { white-space: normal; overflow-wrap: anywhere; word-break: break-word; }
+    .dr-trace-feedback-table th:nth-child(1), .dr-trace-feedback-table td:nth-child(1) { width: 72px; }
+    .dr-trace-feedback-table th:nth-child(2), .dr-trace-feedback-table td:nth-child(2) { width: 120px; }
+    .dr-trace-feedback-table th:nth-child(3), .dr-trace-feedback-table td:nth-child(3) { width: 190px; }
+    .dr-trace-source-chip {
+      display: inline-block;
+      margin: 0 4px 4px 0;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: #eef2f7;
+      color: #475569;
+      font-size: 0.86em;
+      line-height: 1.45;
+      white-space: nowrap;
+    }
+    .table-user-requirements th:first-child, .table-user-requirements td:first-child { width: 96px; white-space: nowrap; }
+    .table-user-requirements th:nth-child(2), .table-user-requirements td:nth-child(2),
+    .table-user-requirements th:nth-child(4), .table-user-requirements td:nth-child(4) { width: 180px; }
+    .table-open-questions th:first-child, .table-open-questions td:first-child { width: 96px; white-space: nowrap; }
+    .table-open-questions th:nth-child(3), .table-open-questions td:nth-child(3) { width: 220px; white-space: normal; overflow-wrap: anywhere; word-break: break-word; }
+    td > p:first-child { margin-top: 0; }
+    td > p:last-child { margin-bottom: 0; }
+    img { max-width: 100%; height: auto; display: block; margin: 12px auto; }
+    code, pre { white-space: pre-wrap; }
+    .srs-dr-ref,
+    h4 a[href*="design_rationale.html#"],
+    li a[href*="design_rationale.html#con-"] {
+      display: inline-flex;
+      align-items: center;
+      margin-left: 0.35rem;
+      transform: translateY(-0.35em);
+      font-size: 0.62em;
+      font-weight: 700;
+      line-height: 1;
+      color: #64748b;
+      text-decoration: none;
+    }
+    .srs-dr-ref:hover,
+    h4 a[href*="design_rationale.html#"]:hover,
+    li a[href*="design_rationale.html#con-"]:hover { color: #0f172a; text-decoration: underline; }
+    @media (max-width: 1024px) {
+      body.has-floating-toc { margin: 16px; padding-bottom: 72px; }
+      .plant-floating-toc {
+        top: auto;
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+        width: auto;
+        max-height: 38vh;
+      }
+    }
+  </style>
+</head>
+<body class="">
+
+<div class="md-body">
+<h1 id="draft">Draft</h1>
+<h2 id="scope">Scope</h2>
+<h3 id="in-scope">In Scope</h3>
+<ul>
+<li>系統的主要互動流程，包括訂單建立、查詢、配送、異常處理與結算。</li>
+<li>訂餐外送系統對於用戶（消費者、外送員、餐廳商家）資料、金流、訂單與配送資訊的管理與保護責任。</li>
+<li>訂餐外送系統提供的營運管理、報表統計、規則調整與平台安全維護能力。</li>
+<li>訂餐外送系統與用戶端（消費者、外送員、餐廳商家）之間的資訊通知、即時溝通與支援機制。</li>
+<li>訂餐外送系統內部的分潤、抽成、薪資與結帳相關流程的透明化與正確性。</li>
+</ul>
+<h2 id="user-requirements">User Requirements</h2>
+<div class="table-wrap"><table class="table-compact">
+<thead>
+<tr>
+<th>ID</th>
+<th>Stakeholder</th>
+<th>Requirement</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>URL-1</td>
+<td>消費者</td>
+<td>消費者需要能夠快速瀏覽鄰近餐廳並以簡單流程完成下單，以降低訂餐過程的複雜性。</td>
+<td>initial</td>
+</tr>
+<tr>
+<td>URL-2</td>
+<td>消費者</td>
+<td>消費者需要能夠即時查看訂單進度，並具備簡單反映餐點遲到或缺漏問題的能力，以提升外送體驗及處理訂單異常。</td>
+<td>initial</td>
+</tr>
+<tr>
+<td>URL-3</td>
+<td>消費者</td>
+<td>消費者需要付款過程具備安全保障，並要求退款流程明確且當遇到問題時有專人協助處理。</td>
+<td>initial</td>
+</tr>
+<tr>
+<td>URL-4</td>
+<td>消費者</td>
+<td>消費者在選擇餐廳時，需要具備多樣且合理價格的餐廳選擇，以提升外送系統的吸引力。</td>
+<td>initial</td>
+</tr>
+<tr>
+<td>URL-5</td>
+<td>消費者</td>
+<td>消費者在使用外送服務時，付款資訊與地址等個人資料需受到保障，避免資料外洩或個資被濫用。</td>
+<td>initial</td>
+</tr>
+<tr>
+<td>URL-6</td>
+<td>外送員</td>
+<td>外送員需要在地圖上清楚查看配送訂單的最佳路線，以及餐點取餐與送達的詳細資訊，以便安排送餐路線。</td>
+<td>initial</td>
+</tr>
+<tr>
+<td>URL-7</td>
+<td>外送員</td>
+<td>外送員需要外送系統能協助減少因餐廳備餐延遲或消費者臨時取消訂單而造成的時間與行程損失。</td>
+<td>initial</td>
+</tr>
+<tr>
+<td>URL-8</td>
+<td>外送員</td>
+<td>外送員需要能即時查閱每次送單後的收入資訊，以及薪資計算、獎勵、罰則的公開透明，以確保對收入及相關規則有明確了解。</td>
+<td>initial</td>
+</tr>
+<tr>
+<td>URL-9</td>
+<td>外送員</td>
+<td>外送員在遇到訂單異常、找不到人或需要協助的情況時，需要外送系統提供快速聯絡窗口或即時支援，以便及時解決問題。</td>
+<td>initial</td>
+</tr>
+<tr>
+<td>URL-10</td>
+<td>外送員</td>
+<td>外送員不可因系統設計繁瑣、無法控制的白跑、額外承擔非合理責任或遭遇不合理懲罰，導致工作體驗受損。</td>
+<td>initial</td>
+</tr>
+<tr>
+<td>URL-11</td>
+<td>平台營運管理者</td>
+<td>平台營運管理者需要具備能統計每日訂單量、交易金額及熱門時段的報表，以即時掌握營運狀況。</td>
+<td>initial</td>
+</tr>
+<tr>
+<td>URL-12</td>
+<td>平台營運管理者</td>
+<td>平台營運管理者需要系統具備能有效追蹤、處理及防範大量投訴、糾紛或詐欺行為的能力，以維護平台安全與服務品質。</td>
+<td>initial</td>
+</tr>
+<tr>
+<td>URL-13</td>
+<td>平台營運管理者</td>
+<td>平台營運管理者需要系統在用戶端和外送員註冊、身份驗證、金流結算及數據安全等基本流程上具備合規性與穩定性，以確保平台營運符合相關法規並維持正常運作。</td>
+<td>initial</td>
+</tr>
+<tr>
+<td>URL-14</td>
+<td>平台營運管理者</td>
+<td>平台營運管理者需要系統在運營過程中不得增加過多不必要的成本負擔，包括第三方抽成、伺服器運算量及客服資源分配效率，以利有效成本控管。</td>
+<td>initial</td>
+</tr>
+<tr>
+<td>URL-15</td>
+<td>平台營運管理者</td>
+<td>平台營運管理者需要系統具備彈性調整營運相關規則、價格及服務範圍的能力，以因應經營需求。</td>
+<td>initial</td>
+</tr>
+<tr>
+<td>URL-16</td>
+<td>餐廳商家</td>
+<td>餐廳商家需要簡便且直覺的菜單管理功能，以便快速調整商品價格與上下架商品。</td>
+<td>initial</td>
+</tr>
+<tr>
+<td>URL-17</td>
+<td>餐廳商家</td>
+<td>餐廳商家需要訂單通知明確且即時，以降低遺漏訂單情形。</td>
+<td>initial</td>
+</tr>
+<tr>
+<td>URL-18</td>
+<td>餐廳商家</td>
+<td>餐廳商家需要平台提供申訴或保護機制，以因應消費者臨時取消訂單或對餐點評分不公的情況，避免所有損失皆由餐廳承擔。</td>
+<td>initial</td>
+</tr>
+<tr>
+<td>URL-19</td>
+<td>餐廳商家</td>
+<td>餐廳商家需要能夠清楚查看每筆訂單的詳細內容及外送員的到達狀態，以協助順利安排出餐流程並避免外送或消費者延誤。</td>
+<td>initial</td>
+</tr>
+<tr>
+<td>URL-20</td>
+<td>餐廳商家</td>
+<td>餐廳商家需要平台的分潤和抽成標準具備透明且可查的特性，並且保持合理與穩定，以支持長期合作。</td>
+<td>initial</td>
+</tr>
+<tr>
+<td>URL-21</td>
+<td>餐廳商家</td>
+<td>餐廳商家在訂單處理及結帳金額必須確保與實際情形相符，以避免影響其收益。</td>
+<td>initial</td>
+</tr>
+<tr>
+<td>URL-22</td>
+<td>消費者</td>
+<td>消費者在訂餐時需要能夠方便地管理與選擇多個常用收餐地址，並可利用定位功能自動帶出當前位置，以提升填寫地址的便利性與正確性。</td>
+<td>elicitation_r1</td>
+</tr>
+<tr>
+<td>URL-23</td>
+<td>消費者</td>
+<td>消費者在填寫收餐地址時需要能夠加註門牌、樓層、社區大門通關方式或其他備註，以降低外送過程中送錯地點或聯絡困難的風險。</td>
+<td>elicitation_r1</td>
+</tr>
+<tr>
+<td>URL-24</td>
+<td>平台營運管理者</td>
+<td>平台營運管理者需要與第三方餐飲、支付及配送系統合作時，明確界定資料流向、用途、保存與交付規則，並以合約明文規範分潤、抽成計算流程及責任歸屬，以確保平台不需承擔非自身責任。</td>
+<td>elicitation_r1</td>
+</tr>
+<tr>
+<td>URL-25</td>
+<td>平台營運管理者</td>
+<td>平台營運管理者需要能全面稽查及查核外部對接的訂單、金流與異常紀錄，並要求第三方配合查核流程，確保資料可追溯且流程透明。</td>
+<td>elicitation_r1</td>
+</tr>
+<tr>
+<td>URL-26</td>
+<td>平台營運管理者</td>
+<td>平台營運管理者需要系統在缺乏明確法規規範時，於合約、SLA 或系統流程中設定最低容錯與資料稽核標準，以降低平台營運風險。</td>
+<td>elicitation_r1</td>
+</tr>
+<tr>
+<td>URL-27</td>
+<td>平台營運管理者</td>
+<td>平台營運管理者無法接受與不遵守合規指引、對帳不透明或資料有安全疑慮的第三方合作。</td>
+<td>elicitation_r1</td>
+</tr>
+<tr>
+<td>URL-28</td>
+<td>餐廳商家</td>
+<td>餐廳商家在遇到商品臨時缺貨時，需要系統能即時通知消費者，並讓消費者可於平台上選擇更換商品或取消缺貨項目，且整個流程需簡單且即時，避免影響餐廳作業效率。</td>
+<td>elicitation_r1</td>
+</tr>
+<tr>
+<td>URL-29</td>
+<td>餐廳商家</td>
+<td>餐廳商家在缺貨處理過程中，需要平台訂有明確且公開的標準流程與規定，包括消費者未回應時的自動處理方式，以及相關評價或損失歸屬原則，確保雙方權益並避免餐廳單方面承擔損失或評分影響。</td>
+<td>elicitation_r1</td>
+</tr>
+<tr>
+<td>URL-30</td>
+<td>消費者</td>
+<td>消費者在送出訂單前需要有一個簡單且明確的檢查畫面，能完整檢視訂單內容（如外送地址、備註、餐點明細、金額等），且流程不得繁瑣或強迫填寫額外資訊，以降低誤下單風險並提升使用意願。</td>
+<td>elicitation_r1</td>
+</tr>
+<tr>
+<td>URL-31</td>
+<td>平台營運管理者</td>
+<td>平台營運管理者需要系統在訂單建立、地址儲存、訂單內容檢查與備註等個資處理過程中，能明確向消費者揭露法定告知、用途說明並取得蒐集同意紀錄，並對第三方串接的主要資料流與用途保持全程透明，以符合法規並降低營運風險。</td>
+<td>elicitation_r1</td>
+</tr>
+<tr>
+<td>URL-32</td>
+<td>平台營運管理者</td>
+<td>平台營運管理者需要系統具備完整查核與即時佐證資料流、授權紀錄及訂單細節往來的能力，能隨時提供主管機關調閱後台資料處理紀錄與第三方合約條款，以確保平台營運合規並維護品牌信任。</td>
+<td>elicitation_r1</td>
+</tr>
+<tr>
+<td>URL-33</td>
+<td>消費者</td>
+<td>消費者在訂單送出前需要有一個明顯且完整的最終檢查畫面，能清楚檢視所有已選餐點、價格、數量、備註及收餐地址等詳細資訊，且此檢查步驟應為預設流程而非選擇性顯示，以確保訂單內容正確無誤。</td>
+<td>elicitation_r1</td>
+</tr>
+<tr>
+<td>URL-34</td>
+<td>消費者</td>
+<td>消費者在訂餐付款時，需要能選擇多種主流電子支付方式，且不應被限制只能使用特定信用卡或需經過繁瑣驗證流程，以提升便利性與安全感。</td>
+<td>elicitation_r1</td>
+</tr>
+<tr>
+<td>URL-35</td>
+<td>消費者</td>
+<td>消費者在付款完成後，若訂單被取消或發生漏送，需能於短時間內獲得退款進度通知，並能清楚追蹤退款狀態，無需主動聯繫平台查詢。</td>
+<td>elicitation_r1</td>
+</tr>
+<tr>
+<td>URL-36</td>
+<td>消費者</td>
+<td>消費者在選擇付款方式時，需能明確獲知平台對於付款安全與個資保障的政策，若無明確保障則不接受使用該平台。</td>
+<td>elicitation_r1</td>
+</tr>
+<tr>
+<td>URL-37</td>
+<td>平台營運管理者</td>
+<td>平台營運管理者需要平台在金流與支付異常（如支付失敗但金額已扣、退款拖延、重複扣款）時，能即時查核並佐證交易流向，並主動協調第三方支付或商戶釐清責任，避免消費者、餐廳或外送員因異常而無法獲得即時處理。</td>
+<td>elicitation_r1</td>
+</tr>
+<tr>
+<td>URL-38</td>
+<td>平台營運管理者</td>
+<td>平台營運管理者不可接受平台在金流資料出現無法追溯、資料缺漏或異常處理極度依賴第三方且平台無法即時掌控結果的情境，以避免營運合規風險。</td>
+<td>elicitation_r1</td>
+</tr>
+<tr>
+<td>URL-39</td>
+<td>平台營運管理者</td>
+<td>平台營運管理者要求平台系統在處理消費者或合作對象的退款、退費或金流查證時，必須設有固定且明確的聯絡窗口與處理時效，並確保平台自有流程與責任明確，不可僅將問題轉交第三方即結案。</td>
+<td>elicitation_r1</td>
+</tr>
+<tr>
+<td>URL-40</td>
+<td>消費者</td>
+<td>消費者在建立訂單時，需要平台提供多種主流且安全的付款選項，並確保付款過程安全透明且不涉及可疑頁面或不明資訊，且在結帳前明確揭示退款條款細節。</td>
+<td>elicitation_r1</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="feedback">Feedback</h2>
+<h3 id="findings">Findings</h3>
+<ul>
+<li>外送平台在台灣必須遵守個人資料保護法（個資法）、消費者保護法及電子支付相關法規，對於消費者個資（如付款資訊、地址等）負有保護責任，並應依法處理訂單建立、付款、退款、申訴和責任歸屬流程。</li>
+<li>依消費者保護法及主管機關要求，外送平台應建立明確的退款及申訴流程，消費者遇餐點問題、訂單取消等情形時，應可請求合理退款及反應糾紛。</li>
+<li>近期立法進展如《外送員權益保障及外送平臺管理法》(外送專法)草案，強調外送員權益、報酬與資訊揭露，但消費者與店家的應對成本亦受關注，未來可能要求平台揭露費率計算與分潤資訊以保障消費市場公平。</li>
+<li>官方與消保組織曾針對外送平台消費糾紛（如訂單被取消、未退款、內容物不符、折價券使用陷阱等）發佈消費警示，現行主管機關要求平台應配合解決申訴並積極出席調解。</li>
+<li>台灣現行法令明定外送平台金流、付款、退款及個人資料保護必須符合消費者保護法、電子支付機構管理條例與個人資料保護法強制規範，平台必須揭露業者資訊、付款方式、消費者退款權利、與訂單及金流紀錄保存（至少2年），並主動公開申訴渠道及資訊揭露。</li>
+<li>外送平台如整合第三方支付，須遵守金管會、數位發展部等主管機關針對第三方支付與電子支付業務訂定的交易安全、支付紀錄與消費者資安權益要求（如交易加密、資料留存可稽核、消費者存取紀錄、平台賠償及資安事故通報）。</li>
+<li>退費與解約機制必須清楚揭示，內容包括退款條件、程序、時效及其限制，不可於定型化契約中排除或隱晦處理消費者解除契約與退款權利，違者視為無效；且須明列申訴處理及爭議解決流程。</li>
+<li>對於消費者端的付款資訊與個人資料處理，平台必須明列資料蒐集、利用、保存期限、提供第三方及處理流程，且取得消費者明確同意，違反時負法律責任。</li>
+<li>依據2024年新通過的《外送員權益保障及外送平臺管理法》，平台對消費者的交易安全、資訊透明和爭議救濟有明文責任，並須妥善保存交易、退費及申訴等紀錄，且於主管機關要求時必須提供相關資料，此基準屬法定強制義務。</li>
+<li>消費者付款、退款、收款等金流交易，平台如與第三方支付業者合作，第三方支付業者必須依法於金管會主管之《電子支付機構管理條例》及相關金融監理原則辦理，平台需確保相關金流帳戶安全性及消費者利益。</li>
+<li>依《消費者保護法》及通訊交易相關子法，訂餐流程必須揭露商品資訊、付款條件與退款政策，退款爭議時平台須擔負資訊告知及透明處理的最低標準，不得因與第三方合作而規避對消費者的退款責任。</li>
+<li>平台於處理消費者付款資訊、住址、電話等個人資料時，依《個人資料保護法》負有明確告知蒐集目的、用途及獲取同意之義務，且應採取足夠防護措施（含資安檢測與人為存取控制），違規將受查核及處罰。</li>
+<li>外送平台如使用第三方支付或資料處理服務，仍必須確保平台自有金流與資料查核責任，不得完全推責第三方，且需在與第三方合作合約明確界定責任歸屬與查核配合義務。</li>
+</ul>
+<h3 id="constraints">Constraints</h3>
+<ul>
+<li>任何處理個人資料（包括訂單地址、付款資訊、聯絡方式等）須明確揭露蒐集及利用目的、保存期間、第三方利用對象，並受個人資料保護法之限制不得逾越，否則有主管機關裁罰風險。</li>
+<li>平台對於金流、退款及支付安全相關交易紀錄需完整留存，並依主管機關規範，選用合法授權之電子支付機構（依電子支付機構管理條例）或信用卡收單服務。</li>
+<li>消費者須明確被告知退款、申訴、糾紛調處方式，訂閱制或自動扣費必須依消保法提供「七日解除契約」權利，不得以不合理條款剝奪消費者權益。</li>
+<li>所有訂單付款、退款與消費者資料處理流程，必須依據個人資料保護法、消費者保護法與電子支付條例進行資訊揭露、數據保存及申訴權利保障，且不得於定型化契約中排除消費者法定權利。</li>
+<li>使用第三方支付時，務必遵守主管機關（如金管會、數發部）對於交易加密、個資保護、資料保存、異常通報與資安責任分工的最新要求，且技術介接需符合法定稽核及留存規範。</li>
+<li>候選：平台與第三方支付業者合作時，須能隨時提供完整金流、退款與消費者爭議記錄予主管機關查核，並需符合法定保存年限與資訊揭露要求。</li>
+<li>候選：平台須明確揭露所有付款、退款流程及相關條款，並不得因委託第三方服務而減損消費者保護水準。</li>
+</ul>
+<h3 id="risks">Risks</h3>
+<ul>
+<li>如未落實個資法、消費者保護法、電子支付規範，平台可能被主管機關罰款、行政處分，或須負連帶賠償責任。</li>
+<li>外送專法或新法實施後，平台在責任分攤、費率調整、資訊揭露上的義務變動恐導致流程需重新設計，並加重對消費者及店家之資訊義務。</li>
+<li>若未依個資法、消費者保護法及金流相關法令正確揭示訂單、付款、退款資訊，或未保存完整資料，平台將面臨主管機關高額罰鍰、賠償責任、甚至資訊安全/消費者信任損失。</li>
+<li>未依主管機關規定配合資料留存、申訴處理以及資安事件即時通報，可能影響主管機關對平台的核可與金流業務權限，亦會產生跨境資料流通/外包合約的潛在合規缺口。</li>
+<li>風險：若平台無法即時查核金流細節或資料不透明，易遭主管機關處罰並損害品牌信譽；若合約未約定第三方查核義務或責任歸屬，將提高合規與賠償風險。</li>
+<li>風險：金流或個資處理過程未達主管機關資安或隱私標準，消費者資料或資金若遭外洩、詐騙或無法追回，平台將面臨高額賠償及行政裁罰。</li>
+</ul>
+<h3 id="recommendations">Recommendations</h3>
+<ul>
+<li>建議平台設計嚴謹且明示的個人資料保護、訂單異常、退款與申訴處理流程，並於用戶協議明確告知相關權益及申訴方式，以強化合規基礎。</li>
+<li>密切追蹤《外送員權益保障及外送平臺管理法》及其配套法規立法進度，提前盤點平台內部責任分工、費率計算、資訊揭露及分潤等機制，為未來調整預做準備。</li>
+<li>建議系統付款與退款介面，明確主動揭示每一筆訂單的付款方式、退款流程、時效及消費者聯絡申訴途徑，並附以可存查紀錄以支援法定保存與資料調閱要求。</li>
+<li>建議於平台與外部第三方串接之所有付款、退款及個資流轉環節，預留稽核與追蹤設計（如異常調查與紀錄保存），以配合主管機關日後查驗或法律證據需求。</li>
+<li>建議平台主動定期審查與第三方支付及外包金流服務之合約與個資權責分工，確保各方義務、稽核機制與資料流向合乎最新法規與主管機關公告。</li>
+<li>建議：平台與第三方支付簽訂合作合約時，須明確規範資料稽核、金流責任、消費者退款與資訊揭露標準，且所有交易紀錄必須可追溯並即時供主管機關調閱。</li>
+<li>建議：平台應主動揭露付款、退款條款與安全政策於消費者訂單建立流程，並設置申訴及即時處理管道，以符合法定爭議解決及資訊透明義務。</li>
+</ul>
+<h3 id="sources">Sources</h3>
+<ul>
+<li><a href="https://www.foodpanda.com.tw/contents/terms-and-conditions.htm" target="_blank" rel="noopener noreferrer">foodpanda 台灣服務條款</a></li>
+<li><a href="https://www.cyy.moj.gov.tw/8212/8400/8408/894315/post" target="_blank" rel="noopener noreferrer">行政院消費者保護會-線上美食外送平台消費爭議申訴案件暴增</a></li>
+<li><a href="https://www.consumers.org.tw/product-detail-3990300.html" target="_blank" rel="noopener noreferrer">消費者文教基金會-外送專法上路在即呼籲納入費率審議與資訊揭露機制</a></li>
+<li><a href="https://tnh.judicial.gov.tw/tw/cp-8216-483993-cbcf0-111.html" target="_blank" rel="noopener noreferrer">廉政宣導-消費者保護-疫情期間使用美食外送平台注意事項</a></li>
+<li><a href="https://www.pthg.gov.tw/News_Content4.aspx?n=389C74C7BFF8870A&amp;sms=8B92ABA7B0E7A88F&amp;s=DB7177644EE96501" target="_blank" rel="noopener noreferrer">消費保護專區-外送平台訂閱制條款藏陷阱北市消保官提醒</a></li>
+<li><a href="https://cpc.ey.gov.tw/" target="_blank" rel="noopener noreferrer">政府機關公開資料</a></li>
+<li><a href="https://ppg.ly.gov.tw/ppg/SittingAttachment/download/2024101846/13102020124690060004.pdf" target="_blank" rel="noopener noreferrer">外送平台之整併、收費指引、個資保護、產業發展</a></li>
+<li><a href="https://www-ws.gov.taipei/Download.ashx?u=LzAwMS9VcGxvYWQvNjg0L3JlbGZpbGUvNTExNDUvODEwMDI4OS8yNGM1OTI4Ni0wMTk1LTQyMjEtOWU2Yy1kMGUxNzdjOGQwMTEucGRm&amp;n=5aSW6YCB5bmz5Y%2Bw5pqo54mp5rWB5qWt6ICF5LmL5raI6LK76ICF5L%2Bd6K23LnBkZg%3D%3D&amp;icon=.pdf" target="_blank" rel="noopener noreferrer">外送平台暨物流業者之消費者保護</a></li>
+<li><a href="https://law.lia-roc.org.tw/Law/Content?lsid=FL105973" target="_blank" rel="noopener noreferrer">外送員權益保障及外送平臺管理法-所有條文</a></li>
+<li><a href="https://www.uber.com/legal/zh-tw/document?name=general-terms-of-use&amp;country=taiwan&amp;lang=zh-tw" target="_blank" rel="noopener noreferrer">Uber Eats 使用者條款與條件</a></li>
+<li><a href="https://www.mol.gov.tw/1607/1632/1633/87384/post" target="_blank" rel="noopener noreferrer">外送員權益保障及外送平臺管理法 (勞動部官方說明)</a></li>
+<li><a href="https://www.consumers.org.tw/product-detail-2526596.html" target="_blank" rel="noopener noreferrer">舌尖消費要正義拒絕美食外送標價不實（台灣消費者保護協會外送平台調查）</a></li>
+<li><a href="https://www.mol.gov.tw/" target="_blank" rel="noopener noreferrer">政府機關公開資料</a></li>
+<li>外送員權益保障及外送平臺管理法.pdf (013328524859/外送員權益保障及外送平臺管理法.pdf)</li>
+<li>臺中市外送平台業者管理自治條例.pdf (013328524859/臺中市外送平台業者管理自治條例.pdf)</li>
+</ul>
+<h2 id="system-models">System Models</h2>
+<h3 id="sm-1-訂餐外送系統情境圖-contextdiagram">SM-1 訂餐外送系統情境圖 (context_diagram)</h3>
+<p><img src="../models/%E8%A8%82%E9%A4%90%E5%A4%96%E9%80%81%E7%B3%BB%E7%B5%B1%E6%83%85%E5%A2%83%E5%9C%96.png" alt="訂餐外送系統情境圖" /></p>
+<p>此情境圖用來釐清訂餐外送系統的系統邊界，明確呈現消費者、外送員、餐廳商家與平台營運管理者四大利害關係人，及其與系統間的主要資料流、事件流與責任互動。</p>
+<h3 id="sm-2-訂餐外送系統主要用例圖-usecasediagram">SM-2 訂餐外送系統主要用例圖 (use_case_diagram)</h3>
+<p><img src="../models/%E8%A8%82%E9%A4%90%E5%A4%96%E9%80%81%E7%B3%BB%E7%B5%B1%E4%B8%BB%E8%A6%81%E7%94%A8%E4%BE%8B%E5%9C%96.png" alt="訂餐外送系統主要用例圖" /></p>
+<h4 id="1-消費者">1. 消費者</h4>
+<div class="table-wrap"><table class="table-compact">
+<thead>
+<tr>
+<th>UC ID</th>
+<th>Use Case</th>
+<th>Purpose</th>
+<th>Interface</th>
+<th>Related Requirement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>UC1</td>
+<td>瀏覽餐廳與餐點</td>
+<td>讓消費者可以瀏覽平台上可供選擇的餐廳與其餐點資訊，作為下單前的查詢與比較依據。</td>
+<td>餐廳列表頁、餐廳詳細頁、餐點菜單頁</td>
+<td>URL-1, URL-4</td>
+</tr>
+<tr>
+<td>UC2</td>
+<td>建立與管理訂單</td>
+<td>協助消費者建立新訂單、檢查訂單內容、修改或取消訂單，並管理歷史訂單紀錄。</td>
+<td>訂單建立頁、訂單檢查頁、訂單明細頁、訂單歷史紀錄頁</td>
+<td>URL-1, URL-22, URL-23, URL-30, URL-33</td>
+</tr>
+<tr>
+<td>UC3</td>
+<td>付款與退款</td>
+<td>提供消費者選擇付款方式、完成付款、查詢退款進度與申請退款的功能，並保障金流安全。</td>
+<td>付款方式選擇頁、付款流程頁、退款進度查詢頁、退款申請頁</td>
+<td>URL-3, URL-5, URL-34, URL-35, URL-36, URL-40</td>
+</tr>
+<tr>
+<td>UC4</td>
+<td>查詢訂單進度</td>
+<td>讓消費者即時查詢訂單處理、配送進度與預計送達時間。</td>
+<td>訂單進度查詢頁、即時配送追蹤頁</td>
+<td>URL-2</td>
+</tr>
+<tr>
+<td>UC5</td>
+<td>訂單異常申訴</td>
+<td>讓消費者針對訂單遲到、缺漏、錯誤等異常情形提出申訴，並追蹤處理進度。</td>
+<td>訂單申訴頁、申訴進度查詢頁</td>
+<td>URL-2, URL-3</td>
+</tr>
+<tr>
+<td>UC6</td>
+<td>管理收餐地址與個人資料</td>
+<td>讓消費者新增、編輯、刪除常用收餐地址，管理個人資料並設定隱私權限。</td>
+<td>地址管理頁、個人資料設定頁</td>
+<td>URL-5, URL-22, URL-23, URL-31</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="2-外送員">2. 外送員</h4>
+<div class="table-wrap"><table class="table-compact">
+<thead>
+<tr>
+<th>UC ID</th>
+<th>Use Case</th>
+<th>Purpose</th>
+<th>Interface</th>
+<th>Related Requirement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>UC7</td>
+<td>配送任務管理</td>
+<td>協助外送員接收、管理、完成配送任務，並查閱任務詳情。</td>
+<td>配送任務列表頁、配送任務詳情頁</td>
+<td>URL-6, URL-7</td>
+</tr>
+<tr>
+<td>UC8</td>
+<td>查詢配送路線與資訊</td>
+<td>讓外送員查詢最佳配送路線、取餐與送達資訊，提升配送效率。</td>
+<td>外送員配送任務頁、取餐資訊頁、路線地圖頁</td>
+<td>URL-6</td>
+</tr>
+<tr>
+<td>UC9</td>
+<td>配送收入與規則查詢</td>
+<td>讓外送員查詢每次配送的收入明細、薪資計算、獎勵與罰則規則。</td>
+<td>收入明細頁、薪資規則查詢頁</td>
+<td>URL-8</td>
+</tr>
+<tr>
+<td>UC10</td>
+<td>外送異常支援</td>
+<td>外送員遇到訂單異常、找不到人或需協助時，能快速聯絡平台取得即時支援。</td>
+<td>外送員配送任務頁、配送狀態回報頁、異常回報頁</td>
+<td>URL-9</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="3-餐廳商家">3. 餐廳商家</h4>
+<div class="table-wrap"><table class="table-compact">
+<thead>
+<tr>
+<th>UC ID</th>
+<th>Use Case</th>
+<th>Purpose</th>
+<th>Interface</th>
+<th>Related Requirement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>UC11</td>
+<td>菜單與商品管理</td>
+<td>讓餐廳商家管理菜單、商品上下架與價格調整，確保消費者看到正確資訊。</td>
+<td>菜單管理頁、商品編輯頁</td>
+<td>URL-16</td>
+</tr>
+<tr>
+<td>UC12</td>
+<td>訂單通知與出餐管理</td>
+<td>協助餐廳商家即時接收訂單通知、管理出餐流程並追蹤外送員到達狀態。</td>
+<td>訂單通知頁、出餐管理頁、外送員到達狀態頁</td>
+<td>URL-17, URL-19</td>
+</tr>
+<tr>
+<td>UC13</td>
+<td>缺貨與取消處理</td>
+<td>讓餐廳商家即時處理商品缺貨，通知消費者並協助更換或取消缺貨項目。</td>
+<td>缺貨處理頁、消費者通知頁、缺貨自動處理設定頁</td>
+<td>URL-28, URL-29</td>
+</tr>
+<tr>
+<td>UC14</td>
+<td>商家申訴與權益維護</td>
+<td>讓餐廳商家針對消費者臨時取消、評分不公等情形提出申訴，維護自身權益。</td>
+<td>商家申訴頁、申訴進度查詢頁</td>
+<td>URL-18</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="4-餐廳商家-平台營運管理者">4. 餐廳商家、平台營運管理者</h4>
+<div class="table-wrap"><table class="table-compact">
+<thead>
+<tr>
+<th>UC ID</th>
+<th>Use Case</th>
+<th>Purpose</th>
+<th>Interface</th>
+<th>Related Requirement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>UC15</td>
+<td>分潤與結帳查詢</td>
+<td>讓餐廳商家與平台營運管理者查詢分潤、抽成標準與結帳明細，確保收益透明。</td>
+<td>分潤查詢頁、結帳明細頁</td>
+<td>URL-20, URL-21</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="5-平台營運管理者">5. 平台營運管理者</h4>
+<div class="table-wrap"><table class="table-compact">
+<thead>
+<tr>
+<th>UC ID</th>
+<th>Use Case</th>
+<th>Purpose</th>
+<th>Interface</th>
+<th>Related Requirement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>UC16</td>
+<td>營運報表與統計</td>
+<td>讓平台營運管理者查詢每日訂單量、交易金額、熱門時段等營運統計報表。</td>
+<td>營運報表頁、統計分析頁</td>
+<td>URL-11</td>
+</tr>
+<tr>
+<td>UC17</td>
+<td>平台規則與價格調整</td>
+<td>讓平台營運管理者調整營運規則、價格與服務範圍，以因應經營需求。</td>
+<td>規則設定頁、價格調整頁</td>
+<td>URL-15</td>
+</tr>
+<tr>
+<td>UC18</td>
+<td>平台安全與合規管理</td>
+<td>協助平台營運管理者管理用戶註冊、身份驗證、金流結算、資料安全與合規性。</td>
+<td>用戶管理頁、身份驗證管理頁、金流結算管理頁、資料安全設定頁</td>
+<td>URL-13, URL-31, URL-32, URL-38</td>
+</tr>
+<tr>
+<td>UC19</td>
+<td>第三方串接與資料查核</td>
+<td>讓平台營運管理者管理與第三方餐飲、支付、配送系統的串接，並查核資料流向、用途與責任歸屬。</td>
+<td>第三方串接管理頁、資料查核頁、合約條款管理頁</td>
+<td>URL-24, URL-25, URL-26, URL-27, URL-37, URL-39</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+
+</body>
+</html>

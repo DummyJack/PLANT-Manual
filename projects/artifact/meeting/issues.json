@@ -1,0 +1,1381 @@
+{
+  "agents": {
+    "r2": [
+      {
+        "issue_id": "R2-I1",
+        "title": "補齊既有需求的可驗收欄位",
+        "expect_outcome": "逐筆確認缺欄位是否可由現有 artifact 推得；能推得則補齊 acceptance criteria、source、risks、assumptions 與 NFR metric/validation，不能推得則形成明確 open question。",
+        "sources": [
+          {
+            "artifact": "REQ",
+            "ids": [
+              "REQ-1",
+              "REQ-2",
+              "REQ-3",
+              "REQ-4",
+              "REQ-10",
+              "REQ-11",
+              "REQ-16",
+              "REQ-19",
+              "REQ-20",
+              "REQ-22",
+              "REQ-23",
+              "REQ-24",
+              "REQ-25",
+              "REQ-26",
+              "REQ-29",
+              "REQ-30",
+              "REQ-32",
+              "REQ-33",
+              "REQ-34"
+            ],
+            "evidence": "REQ-1：缺 assumptions；REQ-2：缺 risks, 缺 assumptions；REQ-3：缺 assumptions；REQ-4：缺 assumptions；REQ-10：缺 risks, 缺 assumptions；REQ-11：缺 assumptions；REQ-16：缺 assumptions；REQ-19：缺 assumptions；REQ-20：缺 assumptions；REQ-22：缺 assumptions；REQ-23：缺 assumptions；REQ-24：缺 assumptions"
+          }
+        ],
+        "importance": "high",
+        "reason": "既有 REQ 缺少可驗收、可追蹤或可風險管理的欄位，會直接影響 SRS 是否能定稿。",
+        "proposed_by": "mediator",
+        "expected_actions": {
+          "analyst": [
+            "refine_requirement"
+          ]
+        }
+      },
+      {
+        "issue_id": "R2-I2",
+        "title": "對齊需求與系統模型關聯",
+        "expect_outcome": "確認未關聯的 REQ 是否需要補模型、補 related_requirement_ids、調整模型描述，或把模型揭露的缺口回寫成需求/open question。",
+        "sources": [
+          {
+            "artifact": "system_models",
+            "ids": [
+              "REQ-10",
+              "REQ-11",
+              "REQ-12",
+              "REQ-14",
+              "REQ-15",
+              "REQ-16",
+              "REQ-17",
+              "REQ-19",
+              "REQ-20",
+              "REQ-26",
+              "REQ-27",
+              "REQ-4",
+              "REQ-8",
+              "REQ-9"
+            ],
+            "evidence": "REQ 未被模型關聯：REQ-10, REQ-11, REQ-12, REQ-14, REQ-15, REQ-16, REQ-17, REQ-19, REQ-20, REQ-26, REQ-27, REQ-4"
+          }
+        ],
+        "importance": "high",
+        "reason": "需求與模型沒有互相追蹤時，SRS 和設計草稿容易出現流程、狀態、actor 或資料責任不一致。",
+        "proposed_by": "mediator",
+        "expected_actions": {
+          "modeler": [
+            "system_modeling"
+          ]
+        }
+      },
+      {
+        "issue_id": "R2-I3",
+        "title": "『合理價格』定義不明確影響驗收標準",
+        "expect_outcome": "明確界定『合理價格』的驗收標準或參考依據，或明確標註需後續補充來源與驗收方式。",
+        "sources": [
+          {
+            "artifact": "REQ",
+            "ids": [
+              "REQ-1"
+            ],
+            "evidence": "REQ-1 acceptance criteria與risks已揭露『合理價格』需依市場標準，但未具體界定，將影響驗收與系統設計。"
+          }
+        ],
+        "importance": "high",
+        "reason": "『合理價格』若無明確定義，將導致需求驗收標準模糊，影響系統設計、用戶體驗與後續爭議處理，屬於需求可驗收性與追蹤性重大缺口。",
+        "proposed_by": "analyst"
+      },
+      {
+        "issue_id": "R2-I4",
+        "title": "多元電子支付『主流』定義與驗收標準不明",
+        "expect_outcome": "明確定義『主流電子支付』的範圍、依據或驗收標準，或標註需依主管機關公告動態調整。",
+        "sources": [
+          {
+            "artifact": "REQ",
+            "ids": [
+              "REQ-31",
+              "REQ-35"
+            ],
+            "evidence": "REQ-31、REQ-35均要求『多元主流電子支付』，但主流定義僅以assumptions描述，缺乏具體驗收依據。"
+          }
+        ],
+        "importance": "high",
+        "reason": "若未明確主流支付定義，將導致系統驗收標準不一，影響合規性與用戶端功能設計，屬於需求可驗收性與追蹤性重大缺口。",
+        "proposed_by": "analyst"
+      },
+      {
+        "issue_id": "R2-I5",
+        "title": "缺貨處理流程自動化與損失歸屬原則需明確化",
+        "expect_outcome": "明確界定缺貨自動處理流程、消費者未回應時的預設行為，以及損失歸屬與評價分攤原則。",
+        "sources": [
+          {
+            "artifact": "REQ",
+            "ids": [
+              "REQ-28"
+            ],
+            "evidence": "REQ-28要求缺貨處理流程標準與損失歸屬機制，但自動處理細節與損失分攤原則未具體化，僅以assumptions描述。"
+          }
+        ],
+        "importance": "high",
+        "reason": "缺貨處理與損失歸屬若無明確標準，將導致商家、消費者與平台間責任不清，影響系統驗收與爭議處理，屬於需求可驗收性與責任邊界重大缺口。",
+        "proposed_by": "analyst"
+      },
+      {
+        "issue_id": "R2-I6",
+        "title": "金流資料追溯性與第三方責任界定需補充例外情境",
+        "expect_outcome": "明確界定平台與第三方在金流資料遺失、異常處理失敗時的責任分工與補救措施。",
+        "sources": [
+          {
+            "artifact": "REQ",
+            "ids": [
+              "REQ-34"
+            ],
+            "evidence": "REQ-34要求金流資料完整追溯且平台負主責，但未明確例外情境（如第三方失誤、資料遺失）下的責任與補救流程。"
+          }
+        ],
+        "importance": "high",
+        "reason": "金流資料追溯與責任分工不明，將導致合規風險與法律責任爭議，影響SRS定稿與平台運作底線。",
+        "proposed_by": "analyst"
+      },
+      {
+        "issue_id": "R2-I7",
+        "title": "非功能性需求（NFR）驗收標準與度量方式不一致",
+        "expect_outcome": "釐清所有NFR（如REQ-4、REQ-9、REQ-12、REQ-13、REQ-19、REQ-32）之metric、validation與驗收標準，確保可驗證性與一致性。",
+        "sources": [
+          {
+            "artifact": "REQ",
+            "ids": [
+              "REQ-4",
+              "REQ-9",
+              "REQ-12",
+              "REQ-13",
+              "REQ-19",
+              "REQ-32"
+            ],
+            "evidence": "多個NFR雖有metric與validation，但部分描述較為籠統或未明確驗收方式，可能影響SRS驗收一致性。"
+          }
+        ],
+        "importance": "medium",
+        "reason": "NFR驗收標準不一致將影響系統品質驗證與後續維運，雖不阻礙定稿，但建議補強以提升SRS品質。",
+        "proposed_by": "analyst"
+      },
+      {
+        "issue_id": "R2-I8",
+        "title": "訂單建立流程『合理價格』定義與驗收標準不明",
+        "expect_outcome": "明確界定『合理價格』的定義與驗收依據，並決定是否需於 SRS 內揭露具體標準或參考依據。",
+        "sources": [
+          {
+            "artifact": "REQ",
+            "ids": [
+              "REQ-1"
+            ],
+            "evidence": "REQ-1 acceptance criteria與risks均提及『合理價格』，但未明確定義其標準，且風險已揭示需進一步界定具體參考基準。"
+          }
+        ],
+        "importance": "high",
+        "reason": "『合理價格』為消費者選餐體驗與平台吸引力之核心指標，若無明確定義將導致驗收標準模糊、平台與商家爭議、消費者申訴與主管機關查核困難，直接影響需求可驗收性與SRS落地。",
+        "proposed_by": "modeler"
+      },
+      {
+        "issue_id": "R2-I9",
+        "title": "訂單生命週期狀態與異常分支流程一致性檢查",
+        "expect_outcome": "確認SM-5訂單狀態機與所有異常、缺貨、申訴、暫緩損失歸屬等流程分支是否與REQ-2、REQ-6、REQ-18、REQ-28、REQ-29等需求一致，並補足狀態/分支缺口。",
+        "sources": [
+          {
+            "artifact": "system_models",
+            "ids": [
+              "SM-5"
+            ],
+            "evidence": "SM-5訂單生命週期與狀態轉移圖支援多項異常與例外情境，但需求與模型間分支細節（如缺貨自動處理、申訴暫緩損失、異常結案等）是否完全對齊未明確揭露。"
+          },
+          {
+            "artifact": "REQ",
+            "ids": [
+              "REQ-2",
+              "REQ-6",
+              "REQ-18",
+              "REQ-28",
+              "REQ-29"
+            ],
+            "evidence": "多項需求明確要求異常、缺貨、申訴等分支流程與狀態轉移，需檢查模型與需求間一致性。"
+          }
+        ],
+        "importance": "high",
+        "reason": "若狀態機與需求分支不一致，將導致流程驗收、責任分工與系統實作出現落差，影響SRS可追蹤性與驗收完整性。",
+        "proposed_by": "modeler"
+      },
+      {
+        "issue_id": "R2-I10",
+        "title": "第三方支付/資料串接責任與查核機制邊界釐清",
+        "expect_outcome": "明確界定平台與第三方支付/資料串接時的資料流、責任歸屬、查核配合與異常處理底線，並決定SRS需揭露的合約/技術/流程邊界。",
+        "sources": [
+          {
+            "artifact": "REQ",
+            "ids": [
+              "REQ-23",
+              "REQ-24",
+              "REQ-25",
+              "REQ-26",
+              "REQ-34"
+            ],
+            "evidence": "多項constraint與functional需求要求第三方合作時資料流、責任、查核、容錯、合規等明確界定，但目前SRS與模型未揭露具體邊界與例外處理。"
+          },
+          {
+            "artifact": "system_models",
+            "ids": [
+              "SM-4",
+              "SM-6"
+            ],
+            "evidence": "SM-4、SM-6涉及第三方協作與資料結構，但責任分工與查核流程細節未完全明確。"
+          }
+        ],
+        "importance": "high",
+        "reason": "第三方串接責任與查核機制若不明確，將導致合規風險、資料遺失、異常處理推諉與平台責任不清，直接影響SRS可落地性與法遵底線。",
+        "proposed_by": "modeler"
+      },
+      {
+        "issue_id": "R2-I11",
+        "title": "多元支付方式『主流』定義與驗收標準不明",
+        "expect_outcome": "明確界定『主流電子支付方式』的定義、驗收標準與調整依據，並決定SRS是否需揭露具體支付清單或動態調整機制。",
+        "sources": [
+          {
+            "artifact": "REQ",
+            "ids": [
+              "REQ-31",
+              "REQ-35"
+            ],
+            "evidence": "REQ-31、REQ-35均要求多元主流支付，但acceptance criteria僅以『主流』描述，assumptions亦僅提及依市場現況與主管機關公告，缺乏具體標準。"
+          }
+        ],
+        "importance": "medium",
+        "reason": "若主流支付定義不明，將導致驗收標準模糊、用戶端爭議與主管機關查核困難，影響需求可驗收性與SRS明確性。",
+        "proposed_by": "modeler"
+      },
+      {
+        "issue_id": "R2-I12",
+        "title": "菜單/商品上下架頻率與資訊同步風險揭露不足",
+        "expect_outcome": "明確揭露商品上下架頻繁時的資訊同步、訂單錯誤與消費者體驗風險，並決定SRS是否需納入同步機制或異常處理要求。",
+        "sources": [
+          {
+            "artifact": "REQ",
+            "ids": [
+              "REQ-15"
+            ],
+            "evidence": "REQ-15已於risks揭露商品上下架頻繁可能導致資訊落差，但acceptance criteria未明確要求同步或異常處理機制。"
+          }
+        ],
+        "importance": "medium",
+        "reason": "資訊同步與異常處理若未明確揭露，將影響消費者體驗、訂單正確性與平台信任，建議補強SRS驗收與風險揭露。",
+        "proposed_by": "modeler"
+      },
+      {
+        "issue_id": "R2-I13",
+        "title": "補強既有需求的驗收與品質欄位",
+        "expect_outcome": "針對 latest draft 中多筆 REQ-* 的弱化欄位，討論並補強 acceptance criteria、NFR category、metric、validation、風險或假設，使需求更可測試、可追溯並可寫入 SRS。",
+        "sources": [
+          {
+            "artifact": "REQ",
+            "ids": [
+              "REQ-1",
+              "REQ-3",
+              "REQ-27"
+            ],
+            "evidence": "REQ-1：Description 可能混入多個能力或條件；REQ-3：Description 可能混入多個能力或條件；REQ-27：Title 可能混入 stakeholder，需確認是否可改成需求核心短語；Description 可能混入多個能力或條件"
+          }
+        ],
+        "importance": "high",
+        "reason": "latest draft 中多筆既有 REQ-* 欄位雖存在但內容仍抽象、待確認或不可驗收；這是需求完整性問題，應優先於新增需求處理。",
+        "proposed_by": "analyst"
+      },
+      {
+        "issue_id": "R2-I14",
+        "title": "最終檢查未收斂的需求與模型缺口",
+        "expect_outcome": "確認本輪結束前仍存在的 high/medium backlog 或 deterministic 缺口，決定立即補寫、形成 open question，或明確保留到下一輪處理。",
+        "importance": "high",
+        "reason": "最後一輪前若仍有具體缺口，必須明確處理或保留，避免 MoM 有討論但 artifact 未收斂。",
+        "proposed_by": "mediator"
+      },
+      {
+        "issue_id": "R2-I15",
+        "title": "對齊需求與系統模型關聯",
+        "expect_outcome": "釐清並決定此議題在本輪會議中的處理方式。",
+        "sources": [
+          {
+            "artifact": "human_issue_proposal",
+            "ids": [
+              "R2-I15"
+            ],
+            "evidence": "對齊需求與系統模型關聯"
+          }
+        ],
+        "importance": "high",
+        "reason": "使用者於候選議題階段人工加入。",
+        "proposed_by": "human"
+      }
+    ],
+    "r3": [
+      {
+        "issue_id": "R3-I1",
+        "title": "補齊既有需求的可驗收欄位",
+        "expect_outcome": "逐筆確認缺欄位是否可由現有 artifact 推得；能推得則補齊 acceptance criteria、source、risks、assumptions 與 NFR metric/validation，不能推得則形成明確 open question。",
+        "sources": [
+          {
+            "artifact": "REQ",
+            "ids": [
+              "REQ-1",
+              "REQ-2",
+              "REQ-3",
+              "REQ-4",
+              "REQ-10",
+              "REQ-11",
+              "REQ-16",
+              "REQ-19",
+              "REQ-20",
+              "REQ-22",
+              "REQ-23",
+              "REQ-24",
+              "REQ-25",
+              "REQ-26",
+              "REQ-29",
+              "REQ-30",
+              "REQ-32",
+              "REQ-33",
+              "REQ-34"
+            ],
+            "evidence": "REQ-1：缺 assumptions；REQ-2：缺 risks, 缺 assumptions；REQ-3：缺 assumptions；REQ-4：缺 assumptions；REQ-10：缺 risks, 缺 assumptions；REQ-11：缺 assumptions；REQ-16：缺 assumptions；REQ-19：缺 assumptions；REQ-20：缺 assumptions；REQ-22：缺 assumptions；REQ-23：缺 assumptions；REQ-24：缺 assumptions"
+          }
+        ],
+        "importance": "high",
+        "reason": "既有 REQ 缺少可驗收、可追蹤或可風險管理的欄位，會直接影響 SRS 是否能定稿。",
+        "proposed_by": "mediator",
+        "expected_actions": {
+          "analyst": [
+            "refine_requirement"
+          ]
+        }
+      },
+      {
+        "issue_id": "R3-I2",
+        "title": "對齊需求與系統模型關聯",
+        "expect_outcome": "確認未關聯的 REQ 是否需要補模型、補 related_requirement_ids、調整模型描述，或把模型揭露的缺口回寫成需求/open question。",
+        "sources": [
+          {
+            "artifact": "system_models",
+            "ids": [
+              "REQ-10",
+              "REQ-11",
+              "REQ-12",
+              "REQ-13",
+              "REQ-14",
+              "REQ-15",
+              "REQ-16",
+              "REQ-17",
+              "REQ-19",
+              "REQ-20",
+              "REQ-23",
+              "REQ-25",
+              "REQ-26",
+              "REQ-27",
+              "REQ-30",
+              "REQ-31",
+              "REQ-32",
+              "REQ-5",
+              "REQ-8",
+              "REQ-9"
+            ],
+            "evidence": "REQ 未被模型關聯：REQ-10, REQ-11, REQ-12, REQ-13, REQ-14, REQ-15, REQ-16, REQ-17, REQ-19, REQ-20, REQ-23, REQ-25"
+          }
+        ],
+        "importance": "high",
+        "reason": "需求與模型沒有互相追蹤時，SRS 和設計草稿容易出現流程、狀態、actor 或資料責任不一致。",
+        "proposed_by": "mediator",
+        "expected_actions": {
+          "modeler": [
+            "system_modeling"
+          ]
+        }
+      },
+      {
+        "issue_id": "R3-I3",
+        "title": "『合理價格』定義不明確影響驗收",
+        "expect_outcome": "明確界定『合理價格』的驗收標準或參考依據，或明確標註需後續補充來源與定義方式。",
+        "sources": [
+          {
+            "artifact": "REQ",
+            "ids": [
+              "REQ-1"
+            ],
+            "evidence": "REQ-1 acceptance criteria與risks均提及『合理價格』，但未明確定義，將影響驗收與系統設計依據。"
+          }
+        ],
+        "importance": "high",
+        "reason": "『合理價格』若無明確定義，將導致需求驗收標準模糊，影響系統設計、用戶體驗與後續爭議處理，屬於需求規格化的關鍵缺口。",
+        "proposed_by": "analyst"
+      },
+      {
+        "issue_id": "R3-I4",
+        "title": "多元主流電子支付方式定義模糊",
+        "expect_outcome": "明確定義『多元主流電子支付方式』的範圍（如需依主管機關公告、特定市占率或具體支付工具清單），以利驗收與系統設計。",
+        "sources": [
+          {
+            "artifact": "REQ",
+            "ids": [
+              "REQ-31",
+              "REQ-35"
+            ],
+            "evidence": "REQ-31、REQ-35均要求『多種主流電子支付方式』，但主流定義僅以assumptions簡述，缺乏具體標準。"
+          }
+        ],
+        "importance": "high",
+        "reason": "若未明確主流支付方式標準，將導致系統設計與驗收時產生爭議，且難以因應主管機關或市場變動，影響需求可追蹤性與合規性。",
+        "proposed_by": "analyst"
+      },
+      {
+        "issue_id": "R3-I5",
+        "title": "缺貨處理流程自動處理方式與損失歸屬原則需明確化",
+        "expect_outcome": "明確缺貨自動處理方式（如消費者未回應時的預設動作）及損失歸屬原則，或標註需後續補充決策依據。",
+        "sources": [
+          {
+            "artifact": "REQ",
+            "ids": [
+              "REQ-28"
+            ],
+            "evidence": "REQ-28要求自動處理與損失歸屬原則公開，但未具體說明自動處理方式與損失分攤規則，影響驗收與系統設計。"
+          }
+        ],
+        "importance": "high",
+        "reason": "缺貨自動處理與損失歸屬若無明確規則，將導致商家、消費者與平台間責任不清，影響系統流程設計與爭議處理。",
+        "proposed_by": "analyst"
+      },
+      {
+        "issue_id": "R3-I6",
+        "title": "第三方支付/資料串接之查核配合與責任歸屬細節不足",
+        "expect_outcome": "明確界定第三方查核配合的時效、資料範圍、責任歸屬與平台主責審核底線，或標註需後續補充合約條款依據。",
+        "sources": [
+          {
+            "artifact": "REQ",
+            "ids": [
+              "REQ-24",
+              "REQ-34"
+            ],
+            "evidence": "REQ-24、REQ-34要求第三方查核配合與金流資料追溯，但未明確查核時效、資料範圍與平台/第三方責任分界。"
+          }
+        ],
+        "importance": "high",
+        "reason": "第三方查核配合與責任歸屬不明，將導致合規風險、資料查核落差與平台責任不清，影響SRS可追蹤性與合約落地。",
+        "proposed_by": "analyst"
+      },
+      {
+        "issue_id": "R3-I7",
+        "title": "非功能性需求（NFR）驗收標準與驗證方式不一致",
+        "expect_outcome": "釐清所有NFR（如REQ-4、REQ-9、REQ-12、REQ-13、REQ-19、REQ-32）之metric、validation與acceptance criteria的一致性，並補足缺失欄位。",
+        "sources": [
+          {
+            "artifact": "REQ",
+            "ids": [
+              "REQ-4",
+              "REQ-9",
+              "REQ-12",
+              "REQ-13",
+              "REQ-19",
+              "REQ-32"
+            ],
+            "evidence": "部分NFR有metric/validation，部分僅有描述，部分acceptance criteria與metric/validation不一致，影響驗收與模型一致性。"
+          }
+        ],
+        "importance": "medium",
+        "reason": "NFR驗收標準與驗證方式不一致，將影響SRS品質、驗收可操作性與後續測試規劃。",
+        "proposed_by": "analyst"
+      },
+      {
+        "issue_id": "R3-I8",
+        "title": "部分constraint類需求未明確適用範圍與例外情境",
+        "expect_outcome": "釐清constraint類需求（如REQ-23、REQ-25、REQ-26、REQ-29、REQ-34）之適用範圍、例外情境與責任邊界，或標註需後續補充。",
+        "sources": [
+          {
+            "artifact": "REQ",
+            "ids": [
+              "REQ-23",
+              "REQ-25",
+              "REQ-26",
+              "REQ-29",
+              "REQ-34"
+            ],
+            "evidence": "constraint類需求多為合規底線，但部分未明確適用範圍、例外情境或責任分界，影響SRS落地與合約設計。"
+          }
+        ],
+        "importance": "medium",
+        "reason": "constraint若適用範圍不明，將導致需求落地困難與責任歸屬爭議，需進一步明確化。",
+        "proposed_by": "analyst"
+      },
+      {
+        "issue_id": "R3-I9",
+        "title": "『合理價格』定義與驗收標準不明",
+        "expect_outcome": "明確界定『合理價格』的定義、參考基準或驗收標準，或決定是否需由人類裁決與後續補充。",
+        "sources": [
+          {
+            "artifact": "REQ",
+            "ids": [
+              "REQ-1"
+            ],
+            "evidence": "REQ-1 acceptance criteria與risks已提及『合理價格』依市場標準，但未明確界定具體標準，影響驗收與一致性。"
+          }
+        ],
+        "importance": "high",
+        "reason": "『合理價格』為消費者選餐體驗的核心指標，若無明確定義，將導致驗收標準模糊、平台與用戶間產生爭議，且不利於SRS落地與後續測試。",
+        "proposed_by": "expert"
+      },
+      {
+        "issue_id": "R3-I10",
+        "title": "第三方支付/金流資料查核責任與配合度風險",
+        "expect_outcome": "明確界定平台與第三方支付在金流資料查核、異常處理、責任歸屬上的分工與底線，並確認合約/技術/流程如何落實。",
+        "sources": [
+          {
+            "artifact": "REQ",
+            "ids": [
+              "REQ-24",
+              "REQ-33",
+              "REQ-34"
+            ],
+            "evidence": "REQ-24、REQ-33、REQ-34均要求第三方配合查核與資料追溯，但未明確說明若第三方配合度不足時平台如何處理、責任如何分攤。"
+          },
+          {
+            "artifact": "feedback",
+            "ids": [
+              "risks.5"
+            ],
+            "evidence": "風險：若平台無法即時查核金流細節或資料不透明，易遭主管機關處罰並損害品牌信譽；若合約未約定第三方查核義務或責任歸屬，將提高合規與賠償風險。"
+          }
+        ],
+        "importance": "high",
+        "reason": "第三方支付配合度直接影響平台合規、資料透明與消費者權益，若責任邊界不明，將導致重大合規與營運風險，且影響SRS可驗收性。",
+        "proposed_by": "expert"
+      },
+      {
+        "issue_id": "R3-I11",
+        "title": "缺貨處理流程自動化與損失歸屬原則不明確",
+        "expect_outcome": "明確定義缺貨自動處理流程、消費者未回應時的預設行為，以及損失與評價歸屬的原則與例外情境。",
+        "sources": [
+          {
+            "artifact": "REQ",
+            "ids": [
+              "REQ-28"
+            ],
+            "evidence": "REQ-28要求缺貨處理流程及損失歸屬原則公開，但未具體說明自動處理條件、損失分攤細則及例外處理，影響公平性與驗收。"
+          }
+        ],
+        "importance": "high",
+        "reason": "缺貨處理與損失歸屬是餐廳商家與消費者爭議高風險點，若流程與原則不明，將導致大量申訴與信任危機，且難以驗證系統是否合規。",
+        "proposed_by": "expert"
+      },
+      {
+        "issue_id": "R3-I12",
+        "title": "個資告知、同意與第三方資料流向揭露流程細節不足",
+        "expect_outcome": "明確規範個資告知、同意取得、第三方資料流向揭露的具體流程節點、介面呈現與紀錄保存方式。",
+        "sources": [
+          {
+            "artifact": "REQ",
+            "ids": [
+              "REQ-29"
+            ],
+            "evidence": "REQ-29要求個資告知、同意紀錄與第三方資料流向揭露，但未明確規範流程節點、介面設計與紀錄保存細節。"
+          },
+          {
+            "artifact": "feedback",
+            "ids": [
+              "constraints.1",
+              "constraints.4"
+            ],
+            "evidence": "個資法要求明確揭露蒐集及利用目的、保存期間、第三方利用對象，且不得逾越法定範圍。"
+          }
+        ],
+        "importance": "high",
+        "reason": "個資處理流程若不明確，將導致違法、罰款與信任危機，且難以驗證系統是否落實法定義務。",
+        "proposed_by": "expert"
+      },
+      {
+        "issue_id": "R3-I13",
+        "title": "多元電子支付『主流』定義與動態調整依據不明",
+        "expect_outcome": "明確界定『主流電子支付』的定義、依據（如主管機關公告、市占率等）及動態調整機制。",
+        "sources": [
+          {
+            "artifact": "REQ",
+            "ids": [
+              "REQ-31",
+              "REQ-35"
+            ],
+            "evidence": "REQ-31、REQ-35均要求支援多元主流電子支付，但主流定義僅以『市場通行現況及主管機關公告』，未具體化，影響驗收與設計。"
+          }
+        ],
+        "importance": "medium",
+        "reason": "若主流支付定義不明，將導致平台設計與驗收標準不一致，且可能因市場變動產生合規或用戶體驗落差。",
+        "proposed_by": "expert"
+      },
+      {
+        "issue_id": "R3-I14",
+        "title": "營運合規性與流程穩定性之法規追蹤與快速調整機制未明",
+        "expect_outcome": "明確規範平台如何追蹤法規變動、快速調整合規機制與流程，並定義責任分工。",
+        "sources": [
+          {
+            "artifact": "REQ",
+            "ids": [
+              "REQ-12"
+            ],
+            "evidence": "REQ-12提及法規修正可能造成合規機制需快速調整，但未說明平台如何追蹤法規、調整流程與責任分工。"
+          }
+        ],
+        "importance": "medium",
+        "reason": "法規變動頻繁，若無明確追蹤與調整機制，平台將面臨合規落差與營運中斷風險。",
+        "proposed_by": "expert"
+      },
+      {
+        "issue_id": "R3-I15",
+        "title": "補強既有需求的驗收與品質欄位",
+        "expect_outcome": "針對 latest draft 中多筆 REQ-* 的弱化欄位，討論並補強 acceptance criteria、NFR category、metric、validation、風險或假設，使需求更可測試、可追溯並可寫入 SRS。",
+        "sources": [
+          {
+            "artifact": "REQ",
+            "ids": [
+              "REQ-1",
+              "REQ-3",
+              "REQ-27"
+            ],
+            "evidence": "REQ-1：Description 可能混入多個能力或條件；REQ-3：Description 可能混入多個能力或條件；REQ-27：Title 可能混入 stakeholder，需確認是否可改成需求核心短語；Description 可能混入多個能力或條件"
+          }
+        ],
+        "importance": "high",
+        "reason": "latest draft 中多筆既有 REQ-* 欄位雖存在但內容仍抽象、待確認或不可驗收；這是需求完整性問題，應優先於新增需求處理。",
+        "proposed_by": "analyst"
+      },
+      {
+        "issue_id": "R3-I16",
+        "title": "最終檢查未收斂的需求與模型缺口",
+        "expect_outcome": "確認本輪結束前仍存在的 high/medium backlog 或 deterministic 缺口，決定立即補寫、形成 open question，或明確保留到下一輪處理。",
+        "importance": "high",
+        "reason": "最後一輪前若仍有具體缺口，必須明確處理或保留，避免 MoM 有討論但 artifact 未收斂。",
+        "proposed_by": "mediator"
+      },
+      {
+        "issue_id": "R3-I17",
+        "title": "補齊既有需求的可驗收欄位",
+        "expect_outcome": "釐清並決定此議題在本輪會議中的處理方式。",
+        "sources": [
+          {
+            "artifact": "human_issue_proposal",
+            "ids": [
+              "R3-I17"
+            ],
+            "evidence": "補齊既有需求的可驗收欄位"
+          }
+        ],
+        "importance": "high",
+        "reason": "使用者於候選議題階段人工加入。",
+        "proposed_by": "human"
+      }
+    ],
+    "r4": [
+      {
+        "issue_id": "R4-I1",
+        "title": "補齊既有需求的可驗收欄位",
+        "expect_outcome": "逐筆確認缺欄位是否可由現有 artifact 推得；能推得則補齊 acceptance criteria、source、risks、assumptions 與 NFR metric/validation，不能推得則形成明確 open question。",
+        "sources": [
+          {
+            "artifact": "REQ",
+            "ids": [
+              "REQ-1",
+              "REQ-2",
+              "REQ-3",
+              "REQ-4",
+              "REQ-10",
+              "REQ-11",
+              "REQ-16",
+              "REQ-19",
+              "REQ-20",
+              "REQ-22",
+              "REQ-23",
+              "REQ-24",
+              "REQ-25",
+              "REQ-26",
+              "REQ-29",
+              "REQ-30",
+              "REQ-32",
+              "REQ-33",
+              "REQ-34"
+            ],
+            "evidence": "REQ-1：缺 assumptions；REQ-2：缺 risks, 缺 assumptions；REQ-3：缺 assumptions；REQ-4：缺 assumptions；REQ-10：缺 risks, 缺 assumptions；REQ-11：缺 assumptions；REQ-16：缺 assumptions；REQ-19：缺 assumptions；REQ-20：缺 assumptions；REQ-22：缺 assumptions；REQ-23：缺 assumptions；REQ-24：缺 assumptions"
+          }
+        ],
+        "importance": "high",
+        "reason": "既有 REQ 缺少可驗收、可追蹤或可風險管理的欄位，會直接影響 SRS 是否能定稿。",
+        "proposed_by": "mediator",
+        "expected_actions": {
+          "analyst": [
+            "refine_requirement"
+          ]
+        }
+      },
+      {
+        "issue_id": "R4-I2",
+        "title": "對齊需求與系統模型關聯",
+        "expect_outcome": "確認未關聯的 REQ 是否需要補模型、補 related_requirement_ids、調整模型描述，或把模型揭露的缺口回寫成需求/open question。",
+        "sources": [
+          {
+            "artifact": "system_models",
+            "ids": [
+              "REQ-10",
+              "REQ-11",
+              "REQ-12",
+              "REQ-13",
+              "REQ-14",
+              "REQ-15",
+              "REQ-16",
+              "REQ-17",
+              "REQ-19",
+              "REQ-20",
+              "REQ-23",
+              "REQ-25",
+              "REQ-26",
+              "REQ-27",
+              "REQ-3",
+              "REQ-30",
+              "REQ-31",
+              "REQ-32",
+              "REQ-35",
+              "REQ-4",
+              "REQ-5",
+              "REQ-8",
+              "REQ-9"
+            ],
+            "evidence": "REQ 未被模型關聯：REQ-10, REQ-11, REQ-12, REQ-13, REQ-14, REQ-15, REQ-16, REQ-17, REQ-19, REQ-20, REQ-23, REQ-25"
+          }
+        ],
+        "importance": "high",
+        "reason": "需求與模型沒有互相追蹤時，SRS 和設計草稿容易出現流程、狀態、actor 或資料責任不一致。",
+        "proposed_by": "mediator",
+        "expected_actions": {
+          "modeler": [
+            "system_modeling"
+          ]
+        }
+      },
+      {
+        "issue_id": "R4-I3",
+        "title": "訂單建立流程與多地址/備註管理一致性缺口",
+        "expect_outcome": "明確釐清消費者訂單建立流程中多地址選擇、備註填寫、個資告知與同意取得的流程分支與資料流，並確保 SM-3 活動圖、REQ-1、REQ-21、REQ-22、REQ-29 之間流程與資料一致，避免流程遺漏或驗收不明。",
+        "sources": [
+          {
+            "artifact": "system_models",
+            "ids": [
+              "SM-3"
+            ],
+            "evidence": "SM-3 活動圖描述訂單建立流程涉及多地址、備註、個資同意等分支，但 acceptance criteria 與 REQ-1、REQ-21、REQ-22、REQ-29 之間流程細節未完全對齊。"
+          },
+          {
+            "artifact": "REQ",
+            "ids": [
+              "REQ-1",
+              "REQ-21",
+              "REQ-22",
+              "REQ-29"
+            ],
+            "evidence": "多地址管理、備註填寫、個資告知與同意紀錄等 acceptance criteria 需與流程圖一致，否則驗收標準與流程設計將產生落差。"
+          }
+        ],
+        "importance": "high",
+        "reason": "若流程圖與需求 acceptance criteria 不一致，將導致 SRS 無法落實驗收、流程設計與資料欄位定義不明，影響系統設計與合規性。",
+        "proposed_by": "modeler"
+      },
+      {
+        "issue_id": "R4-I4",
+        "title": "金流異常處理責任分工與資料追溯模型一致性",
+        "expect_outcome": "明確釐清訂單退款與金流異常處理時，平台、第三方支付、餐廳、外送員間的責任分工、資料查核與追溯流程，並確保 SM-4、SM-6 與 REQ-24、REQ-33、REQ-34 acceptance criteria 一致，避免責任歸屬與查核流程模糊。",
+        "sources": [
+          {
+            "artifact": "system_models",
+            "ids": [
+              "SM-4",
+              "SM-6"
+            ],
+            "evidence": "SM-4 序列圖與 SM-6 類別圖描述金流異常協作與資料責任，但部分 acceptance criteria 未明確對應資料查核、責任分工與補救流程。"
+          },
+          {
+            "artifact": "REQ",
+            "ids": [
+              "REQ-24",
+              "REQ-33",
+              "REQ-34"
+            ],
+            "evidence": "金流異常查核、第三方配合、資料追溯與平台主責審核等 acceptance criteria 需與模型一致，否則責任界定與驗收標準不明。"
+          }
+        ],
+        "importance": "high",
+        "reason": "金流異常處理若責任分工與資料追溯機制不明，將導致合規風險、驗收困難與系統設計落差，影響平台法遵與用戶權益。",
+        "proposed_by": "modeler"
+      },
+      {
+        "issue_id": "R4-I5",
+        "title": "訂單生命週期狀態與異常/缺貨/申訴流程一致性",
+        "expect_outcome": "明確釐清訂單從建立、備餐、配送、異常、缺貨、申訴、取消、退款到結案等狀態轉移規則，並確保 SM-5 狀態機與 REQ-2、REQ-6、REQ-7、REQ-18、REQ-21、REQ-28、REQ-29 acceptance criteria 一致，避免狀態遺漏或責任分工不明。",
+        "sources": [
+          {
+            "artifact": "system_models",
+            "ids": [
+              "SM-5"
+            ],
+            "evidence": "SM-5 狀態機圖描述訂單生命週期，但異常、缺貨、申訴等分支與 REQ acceptance criteria 細節未完全對齊。"
+          },
+          {
+            "artifact": "REQ",
+            "ids": [
+              "REQ-2",
+              "REQ-6",
+              "REQ-7",
+              "REQ-18",
+              "REQ-21",
+              "REQ-28",
+              "REQ-29"
+            ],
+            "evidence": "訂單異常、缺貨、申訴、損失歸屬等 acceptance criteria 需與狀態機一致，否則流程驗收與責任分工將產生落差。"
+          }
+        ],
+        "importance": "high",
+        "reason": "訂單狀態與異常分支若未與需求驗收標準一致，將導致流程驗收困難、責任歸屬不明與系統實作風險。",
+        "proposed_by": "modeler"
+      },
+      {
+        "issue_id": "R4-I6",
+        "title": "非功能性需求（NFR）驗收標準與度量指標明確性",
+        "expect_outcome": "釐清所有 NFR（如 REQ-4、REQ-9、REQ-12、REQ-13、REQ-19、REQ-32）之 metric、validation、acceptance criteria 是否具體可驗收，並補足缺失或不明確之度量標準，確保 SRS 可落實驗收。",
+        "sources": [
+          {
+            "artifact": "REQ",
+            "ids": [
+              "REQ-4",
+              "REQ-9",
+              "REQ-12",
+              "REQ-13",
+              "REQ-19",
+              "REQ-32"
+            ],
+            "evidence": "部分 NFR 的 metric、validation 或 acceptance criteria 描述較為抽象，需確認是否足以支撐驗收與系統設計。"
+          }
+        ],
+        "importance": "medium",
+        "reason": "NFR 若缺乏明確驗收標準，將影響品質要求落實與後續驗收依據，雖不阻礙定稿，但會降低 SRS 實用性。",
+        "proposed_by": "modeler"
+      },
+      {
+        "issue_id": "R4-I7",
+        "title": "第三方合作邊界與平台責任界定明確性",
+        "expect_outcome": "明確界定平台與第三方支付、餐飲、配送系統的責任邊界、資料流向、查核義務與例外情境，並確保 constraint（REQ-23、REQ-25、REQ-26、REQ-29、REQ-34）與系統邊界描述一致，避免責任歸屬模糊。",
+        "sources": [
+          {
+            "artifact": "REQ",
+            "ids": [
+              "REQ-23",
+              "REQ-25",
+              "REQ-26",
+              "REQ-29",
+              "REQ-34"
+            ],
+            "evidence": "多項 constraint 涉及第三方合作責任、資料查核、合約義務，但系統邊界與例外情境描述未完全明確。"
+          },
+          {
+            "artifact": "scope",
+            "ids": [
+              "in_scope",
+              "out_of_scope"
+            ],
+            "evidence": "in_scope/out_of_scope 已初步界定第三方責任，但與 constraint 條件需進一步對齊。"
+          }
+        ],
+        "importance": "high",
+        "reason": "第三方合作責任界定不明將導致合約、法遵、資料查核與系統設計風險，影響 SRS 可落地性與合規底線。",
+        "proposed_by": "modeler"
+      },
+      {
+        "issue_id": "R4-I8",
+        "title": "補強既有需求的驗收與品質欄位",
+        "expect_outcome": "針對 latest draft 中多筆 REQ-* 的弱化欄位，討論並補強 acceptance criteria、NFR category、metric、validation、風險或假設，使需求更可測試、可追溯並可寫入 SRS。",
+        "sources": [
+          {
+            "artifact": "REQ",
+            "ids": [
+              "REQ-1",
+              "REQ-3",
+              "REQ-27"
+            ],
+            "evidence": "REQ-1：Description 可能混入多個能力或條件；REQ-3：Description 可能混入多個能力或條件；REQ-27：Title 可能混入 stakeholder，需確認是否可改成需求核心短語；Description 可能混入多個能力或條件"
+          }
+        ],
+        "importance": "high",
+        "reason": "latest draft 中多筆既有 REQ-* 欄位雖存在但內容仍抽象、待確認或不可驗收；這是需求完整性問題，應優先於新增需求處理。",
+        "proposed_by": "analyst"
+      },
+      {
+        "issue_id": "R4-I9",
+        "title": "對齊需求與系統模型關聯",
+        "expect_outcome": "釐清並決定此議題在本輪會議中的處理方式。",
+        "sources": [
+          {
+            "artifact": "human_issue_proposal",
+            "ids": [
+              "R4-I9"
+            ],
+            "evidence": "對齊需求與系統模型關聯"
+          }
+        ],
+        "importance": "high",
+        "reason": "使用者於候選議題階段人工加入。",
+        "proposed_by": "human"
+      },
+      {
+        "issue_id": "R4-I10",
+        "title": "補齊既有需求的可驗收欄位",
+        "expect_outcome": "釐清並決定此議題在本輪會議中的處理方式。",
+        "sources": [
+          {
+            "artifact": "human_issue_proposal",
+            "ids": [
+              "R4-I10"
+            ],
+            "evidence": "補齊既有需求的可驗收欄位"
+          }
+        ],
+        "importance": "high",
+        "reason": "使用者於候選議題階段人工加入。",
+        "proposed_by": "human"
+      }
+    ],
+    "r5": [
+      {
+        "issue_id": "R5-I1",
+        "title": "補齊既有需求的可驗收欄位",
+        "expect_outcome": "逐筆確認缺欄位是否可由現有 artifact 推得；能推得則補齊 acceptance criteria、source、risks、assumptions 與 NFR metric/validation，不能推得則形成明確 open question。",
+        "sources": [
+          {
+            "artifact": "REQ",
+            "ids": [
+              "REQ-1",
+              "REQ-2",
+              "REQ-3",
+              "REQ-4",
+              "REQ-10",
+              "REQ-11",
+              "REQ-16",
+              "REQ-19",
+              "REQ-20",
+              "REQ-22",
+              "REQ-23",
+              "REQ-24",
+              "REQ-25",
+              "REQ-26",
+              "REQ-29",
+              "REQ-30",
+              "REQ-32",
+              "REQ-33",
+              "REQ-34"
+            ],
+            "evidence": "REQ-1：缺 assumptions；REQ-2：缺 risks, 缺 assumptions；REQ-3：缺 assumptions；REQ-4：缺 assumptions；REQ-10：缺 risks, 缺 assumptions；REQ-11：缺 assumptions；REQ-16：缺 assumptions；REQ-19：缺 assumptions；REQ-20：缺 assumptions；REQ-22：缺 assumptions；REQ-23：缺 assumptions；REQ-24：缺 assumptions"
+          }
+        ],
+        "importance": "high",
+        "reason": "既有 REQ 缺少可驗收、可追蹤或可風險管理的欄位，會直接影響 SRS 是否能定稿。",
+        "proposed_by": "mediator",
+        "expected_actions": {
+          "analyst": [
+            "refine_requirement"
+          ]
+        }
+      },
+      {
+        "issue_id": "R5-I2",
+        "title": "對齊需求與系統模型關聯",
+        "expect_outcome": "確認未關聯的 REQ 是否需要補模型、補 related_requirement_ids、調整模型描述，或把模型揭露的缺口回寫成需求/open question。",
+        "sources": [
+          {
+            "artifact": "system_models",
+            "ids": [
+              "REQ-10",
+              "REQ-11",
+              "REQ-12",
+              "REQ-13",
+              "REQ-14",
+              "REQ-15",
+              "REQ-16",
+              "REQ-17",
+              "REQ-19",
+              "REQ-20",
+              "REQ-23",
+              "REQ-25",
+              "REQ-26",
+              "REQ-27",
+              "REQ-31",
+              "REQ-32",
+              "REQ-35",
+              "REQ-5",
+              "REQ-8",
+              "REQ-9"
+            ],
+            "evidence": "REQ 未被模型關聯：REQ-10, REQ-11, REQ-12, REQ-13, REQ-14, REQ-15, REQ-16, REQ-17, REQ-19, REQ-20, REQ-23, REQ-25"
+          }
+        ],
+        "importance": "high",
+        "reason": "需求與模型沒有互相追蹤時，SRS 和設計草稿容易出現流程、狀態、actor 或資料責任不一致。",
+        "proposed_by": "mediator",
+        "expected_actions": {
+          "modeler": [
+            "system_modeling"
+          ]
+        }
+      },
+      {
+        "issue_id": "R5-I3",
+        "title": "『合理價格』定義不明影響驗收標準",
+        "expect_outcome": "明確界定『合理價格』的驗收標準或參考依據，或明確標註需後續補充/外部依據。",
+        "sources": [
+          {
+            "artifact": "REQ",
+            "ids": [
+              "REQ-1"
+            ],
+            "evidence": "REQ-1 acceptance criteria與risks已揭露『合理價格』定義依通行市場標準，詳細需進一步界定具體參考基準，否則驗收標準不明。"
+          }
+        ],
+        "importance": "high",
+        "reason": "『合理價格』為消費者選餐體驗的核心條件，若無明確定義，將導致驗收標準模糊、平台與商家/消費者間爭議，影響需求可驗收性與SRS落地。",
+        "proposed_by": "analyst"
+      },
+      {
+        "issue_id": "R5-I4",
+        "title": "多元主流電子支付方式定義與驗收標準不明",
+        "expect_outcome": "明確定義『多元主流電子支付方式』的範圍、驗收標準或依據（如主管機關公告、特定市占率等），以利驗收與後續維護。",
+        "sources": [
+          {
+            "artifact": "REQ",
+            "ids": [
+              "REQ-31",
+              "REQ-35"
+            ],
+            "evidence": "REQ-31、REQ-35均要求『多種主流電子支付方式』，但acceptance criteria與assumptions僅提及依市場現況及主管機關公告，缺乏具體標準。"
+          }
+        ],
+        "importance": "high",
+        "reason": "若未明確定義主流支付方式，將導致平台驗收、合規與市場競爭時標準不一，影響需求可驗收性與責任邊界。",
+        "proposed_by": "analyst"
+      },
+      {
+        "issue_id": "R5-I5",
+        "title": "缺貨處理流程自動處理與損失歸屬原則需明確化",
+        "expect_outcome": "明確缺貨自動處理方式（如消費者未回應時的預設動作）及損失歸屬/評分分攤原則，或標註需後續決策。",
+        "sources": [
+          {
+            "artifact": "REQ",
+            "ids": [
+              "REQ-28"
+            ],
+            "evidence": "REQ-28 acceptance criteria與risks已揭露自動處理機制及損失歸屬原則若不明確或有爭議，將引發客訴及信任危機。"
+          }
+        ],
+        "importance": "high",
+        "reason": "缺貨自動處理與損失歸屬直接影響商家與消費者權益，若未明確規範，將導致平台爭議、驗收困難與合規風險。",
+        "proposed_by": "analyst"
+      },
+      {
+        "issue_id": "R5-I6",
+        "title": "『主流』定義於多處需求中未具體化",
+        "expect_outcome": "統一或明確定義『主流』於支付、餐廳選擇等需求中的標準或依據。",
+        "sources": [
+          {
+            "artifact": "REQ",
+            "ids": [
+              "REQ-1",
+              "REQ-31",
+              "REQ-35"
+            ],
+            "evidence": "多處需求（如REQ-1餐廳多樣性、REQ-31/35支付方式）均以『主流』為標準，但未具體化，影響驗收與一致性。"
+          }
+        ],
+        "importance": "medium",
+        "reason": "雖不致阻礙定稿，但若未統一定義，將造成後續驗收、維運與合約爭議，降低SRS一致性。",
+        "proposed_by": "analyst"
+      },
+      {
+        "issue_id": "R5-I7",
+        "title": "個資與金流資料保存年限及查核標準未明確揭露",
+        "expect_outcome": "補充個資、金流等資料保存年限、查核標準及主管機關要求之依據，或標註需後續補充。",
+        "sources": [
+          {
+            "artifact": "feedback",
+            "ids": [
+              "constraints.2",
+              "constraints.5",
+              "findings.5",
+              "findings.9",
+              "findings.10"
+            ],
+            "evidence": "多處feedback與constraints指出金流、個資資料保存年限及查核標準需符合法規，但現有REQ僅提及合規，未明確揭露保存年限與查核依據。"
+          }
+        ],
+        "importance": "high",
+        "reason": "資料保存年限與查核標準為主管機關合規底線，若未明確揭露，將導致平台違法、驗收困難與責任歸屬不清。",
+        "proposed_by": "analyst"
+      },
+      {
+        "issue_id": "R5-I8",
+        "title": "第三方支付/資料串接責任分工與查核配合細節需明確化",
+        "expect_outcome": "明確界定平台與第三方支付/資料串接之責任分工、查核配合義務及例外情境處理方式。",
+        "sources": [
+          {
+            "artifact": "REQ",
+            "ids": [
+              "REQ-23",
+              "REQ-24",
+              "REQ-25",
+              "REQ-26",
+              "REQ-34"
+            ],
+            "evidence": "多項constraint與functional需求已要求第三方合約明訂責任與查核，但細節（如查核時效、配合義務、例外處理）未具體化。"
+          },
+          {
+            "artifact": "feedback",
+            "ids": [
+              "findings.13",
+              "recommendations.6"
+            ],
+            "evidence": "feedback明確指出平台不得完全推責第三方，需明訂查核配合與責任歸屬。"
+          }
+        ],
+        "importance": "high",
+        "reason": "第三方責任分工與查核配合為合規與風險管理底線，若未明確，將導致平台無法履行法定義務、驗收困難與法律爭議。",
+        "proposed_by": "analyst"
+      },
+      {
+        "issue_id": "R5-I9",
+        "title": "訂單狀態與異常處理流程分歧點需明確化",
+        "expect_outcome": "明確定義訂單在異常（如缺貨、取消、申訴、退款）時的狀態轉移規則、責任分工與流程分歧，並補足狀態機與流程圖的驗收標準與例外情境。",
+        "sources": [
+          {
+            "artifact": "REQ",
+            "ids": [
+              "REQ-2",
+              "REQ-6",
+              "REQ-18",
+              "REQ-28",
+              "REQ-29"
+            ],
+            "evidence": "多個需求涉及訂單異常（如缺貨、取消、申訴、損失歸屬暫緩），但目前狀態機（SM-5）與流程描述未明確呈現所有分歧點與責任歸屬，且部分自動處理與暫緩歸屬條件未具體化。"
+          },
+          {
+            "artifact": "system_models",
+            "ids": [
+              "SM-5"
+            ],
+            "evidence": "訂單生命週期與狀態轉移圖雖有異常分支，但缺少對於缺貨、申訴暫緩、損失分攤等例外情境的明確狀態與轉移條件。"
+          }
+        ],
+        "importance": "high",
+        "reason": "若未明確定義異常處理分歧與責任分工，將導致SRS無法驗收、流程不一致、責任歸屬不清，影響系統設計與合規性。",
+        "proposed_by": "modeler"
+      },
+      {
+        "issue_id": "R5-I10",
+        "title": "第三方資料流向、查核與責任邊界需補充明確",
+        "expect_outcome": "明確界定平台與第三方（支付、餐飲、配送）在資料流向、查核配合、資料保存、異常處理及責任歸屬的邊界與例外，並補足相關模型與需求驗收標準。",
+        "sources": [
+          {
+            "artifact": "REQ",
+            "ids": [
+              "REQ-23",
+              "REQ-24",
+              "REQ-25",
+              "REQ-26",
+              "REQ-34"
+            ],
+            "evidence": "多項constraint與functional需求要求第三方合約明訂資料流向、查核、責任分工，但目前模型與需求未明確呈現所有邊界、例外與查核流程。"
+          },
+          {
+            "artifact": "system_models",
+            "ids": [
+              "SM-4",
+              "SM-6"
+            ],
+            "evidence": "訂單退款與金流異常協作流程、資料責任追蹤模型雖有責任分工，但對於第三方不配合、資料缺漏、查核失敗等例外情境未具體化。"
+          }
+        ],
+        "importance": "high",
+        "reason": "第三方責任邊界不明將導致平台合規風險、資料查核困難與責任推諉，影響SRS可追蹤性與系統設計底線。",
+        "proposed_by": "modeler"
+      },
+      {
+        "issue_id": "R5-I11",
+        "title": "個資處理告知、同意紀錄與揭露流程需具體化",
+        "expect_outcome": "明確定義個資蒐集、用途揭露、同意取得、第三方流向揭示的流程節點、介面呈現與驗收標準，並補足相關流程圖與資料結構。",
+        "sources": [
+          {
+            "artifact": "REQ",
+            "ids": [
+              "REQ-4",
+              "REQ-29",
+              "REQ-32"
+            ],
+            "evidence": "個資保護、同意紀錄、用途揭露等需求雖有描述，但流程節點、介面呈現、同意紀錄保存與查詢機制未具體化，且與第三方資料流向揭露流程未完全對齊。"
+          },
+          {
+            "artifact": "system_models",
+            "ids": [
+              "SM-3",
+              "SM-6"
+            ],
+            "evidence": "消費者訂單建立流程與資料責任追蹤模型有部分個資同意節點，但缺少完整揭露、同意取得與查詢流程的驗收細節。"
+          }
+        ],
+        "importance": "high",
+        "reason": "個資處理流程不明確將導致合規風險、驗收困難與資料責任不清，影響SRS可用性與法規遵循。",
+        "proposed_by": "modeler"
+      },
+      {
+        "issue_id": "R5-I12",
+        "title": "多元支付選項與安全揭露標準需明確化",
+        "expect_outcome": "明確定義主流支付方式的範圍、驗證流程簡化標準、付款安全與退款條款揭露的介面與驗收標準，並補足相關流程與資料結構。",
+        "sources": [
+          {
+            "artifact": "REQ",
+            "ids": [
+              "REQ-31",
+              "REQ-32",
+              "REQ-35"
+            ],
+            "evidence": "多元支付、付款安全揭露、退款條款揭示等需求雖有描述，但主流支付定義、驗證流程簡化標準、資訊揭露介面與驗收細節未具體化。"
+          }
+        ],
+        "importance": "medium",
+        "reason": "支付選項與安全揭露標準不明將影響用戶體驗、合規性與驗收一致性，雖不阻礙定稿但可提升SRS品質。",
+        "proposed_by": "modeler"
+      },
+      {
+        "issue_id": "R5-I13",
+        "title": "補強既有需求的驗收與品質欄位",
+        "expect_outcome": "針對 latest draft 中多筆 REQ-* 的弱化欄位，討論並補強 acceptance criteria、NFR category、metric、validation、風險或假設，使需求更可測試、可追溯並可寫入 SRS。",
+        "sources": [
+          {
+            "artifact": "REQ",
+            "ids": [
+              "REQ-1",
+              "REQ-3",
+              "REQ-27"
+            ],
+            "evidence": "REQ-1：Description 可能混入多個能力或條件；REQ-3：Description 可能混入多個能力或條件；REQ-27：Title 可能混入 stakeholder，需確認是否可改成需求核心短語；Description 可能混入多個能力或條件"
+          }
+        ],
+        "importance": "high",
+        "reason": "latest draft 中多筆既有 REQ-* 欄位雖存在但內容仍抽象、待確認或不可驗收；這是需求完整性問題，應優先於新增需求處理。",
+        "proposed_by": "analyst"
+      },
+      {
+        "issue_id": "R5-I14",
+        "title": "最終檢查未收斂的需求與模型缺口",
+        "expect_outcome": "確認本輪結束前仍存在的 high/medium backlog 或 deterministic 缺口，決定立即補寫、形成 open question，或明確保留到下一輪處理。",
+        "importance": "high",
+        "reason": "最後一輪前若仍有具體缺口，必須明確處理或保留，避免 MoM 有討論但 artifact 未收斂。",
+        "proposed_by": "mediator"
+      },
+      {
+        "issue_id": "R5-I15",
+        "title": "對齊需求與系統模型關聯",
+        "expect_outcome": "釐清並決定此議題在本輪會議中的處理方式。",
+        "sources": [
+          {
+            "artifact": "human_issue_proposal",
+            "ids": [
+              "R5-I15"
+            ],
+            "evidence": "對齊需求與系統模型關聯"
+          }
+        ],
+        "importance": "high",
+        "reason": "使用者於候選議題階段人工加入。",
+        "proposed_by": "human"
+      }
+    ]
+  },
+  "meeting_issues": {
+    "r5": [
+      {
+        "id": "M-1",
+        "title": "明確界定平台與第三方資料流向、查核配合及責任邊界",
+        "category": "define_boundary",
+        "participants": [
+          "analyst",
+          "modeler"
+        ],
+        "discussion_mode": "sequential",
+        "discussion_rounds": 2,
+        "trace": {
+          "artifact_ids": [
+            "REQ-23",
+            "REQ-24",
+            "REQ-25",
+            "REQ-26",
+            "REQ-34",
+            "SM-4",
+            "SM-6"
+          ],
+          "proposal_ids": [
+            "R5-I10",
+            "R5-I8"
+          ]
+        },
+        "proposed_by": "modeler",
+        "expected_actions": {
+          "analyst": [
+            "refine_scope"
+          ],
+          "modeler": [
+            "system_modeling"
+          ]
+        },
+        "meeting_id": "R5-M1",
+        "completed": true
+      },
+      {
+        "id": "M-2",
+        "title": "釐清需求與系統模型間的關聯與一致性",
+        "category": "align_model",
+        "participants": [
+          "analyst",
+          "modeler"
+        ],
+        "discussion_mode": "sequential",
+        "discussion_rounds": 2,
+        "trace": {
+          "artifact_ids": [
+            "R5-I15"
+          ],
+          "proposal_ids": [
+            "R5-I15"
+          ]
+        },
+        "proposed_by": "analyst",
+        "expected_actions": {
+          "modeler": [
+            "system_modeling"
+          ],
+          "analyst": [
+            "refine_requirement"
+          ]
+        },
+        "meeting_id": "R5-M2",
+        "completed": true
+      }
+    ]
+  }
+}

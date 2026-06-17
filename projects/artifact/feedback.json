@@ -1,0 +1,536 @@
+{
+  "findings": [
+    {
+      "text": "外送平台在台灣必須遵守個人資料保護法（個資法）、消費者保護法及電子支付相關法規，對於消費者個資（如付款資訊、地址等）負有保護責任，並應依法處理訂單建立、付款、退款、申訴和責任歸屬流程。",
+      "related_requirement_ids": [
+        "URL-3",
+        "URL-5",
+        "URL-13"
+      ],
+      "source": "ELICIT-R1-T1",
+      "trace_reason": "補強專案對個資、支付安全與消費者法規合規現況的實據，直接支撐付款安全、個資保護、流程合規性等需求。",
+      "source_ids": [
+        "ELICIT-R1-T1"
+      ],
+      "trace_confidence": "explicit"
+    },
+    {
+      "text": "依消費者保護法及主管機關要求，外送平台應建立明確的退款及申訴流程，消費者遇餐點問題、訂單取消等情形時，應可請求合理退款及反應糾紛。",
+      "related_requirement_ids": [
+        "URL-2",
+        "URL-3"
+      ],
+      "source": "ELICIT-R1-T1",
+      "trace_reason": "回應專案對退款處理與消費者申訴的法定保障缺口，提供審查依據。",
+      "source_ids": [
+        "ELICIT-R1-T1"
+      ],
+      "trace_confidence": "explicit"
+    },
+    {
+      "text": "近期立法進展如《外送員權益保障及外送平臺管理法》(外送專法)草案，強調外送員權益、報酬與資訊揭露，但消費者與店家的應對成本亦受關注，未來可能要求平台揭露費率計算與分潤資訊以保障消費市場公平。",
+      "related_requirement_ids": [
+        "URL-3",
+        "URL-8",
+        "URL-13",
+        "URL-20"
+      ],
+      "source": "ELICIT-R1-T1",
+      "trace_reason": "針對責任歸屬及資訊揭露的監管新趨勢為現有需求補充法律發展前瞻依據。",
+      "source_ids": [
+        "ELICIT-R1-T1"
+      ],
+      "trace_confidence": "explicit"
+    },
+    {
+      "text": "官方與消保組織曾針對外送平台消費糾紛（如訂單被取消、未退款、內容物不符、折價券使用陷阱等）發佈消費警示，現行主管機關要求平台應配合解決申訴並積極出席調解。",
+      "related_requirement_ids": [
+        "URL-2",
+        "URL-3",
+        "URL-5"
+      ],
+      "source": "ELICIT-R1-T1",
+      "trace_reason": "具體補強消費糾紛處理及資訊揭露之缺口，使現有需求更具法規合規性基礎。",
+      "source_ids": [
+        "ELICIT-R1-T1"
+      ],
+      "trace_confidence": "explicit"
+    },
+    {
+      "text": "台灣現行法令明定外送平台金流、付款、退款及個人資料保護必須符合消費者保護法、電子支付機構管理條例與個人資料保護法強制規範，平台必須揭露業者資訊、付款方式、消費者退款權利、與訂單及金流紀錄保存（至少2年），並主動公開申訴渠道及資訊揭露。",
+      "related_requirement_ids": [
+        "URL-3",
+        "URL-5",
+        "URL-13"
+      ],
+      "source": "ELICIT-R1-T3",
+      "trace_reason": "補足現有付款安全、退款與個資保障相關需求所依據的強制法規範圍與權利揭露義務。",
+      "source_ids": [
+        "ELICIT-R1-T3"
+      ],
+      "trace_confidence": "explicit"
+    },
+    {
+      "text": "外送平台如整合第三方支付，須遵守金管會、數位發展部等主管機關針對第三方支付與電子支付業務訂定的交易安全、支付紀錄與消費者資安權益要求（如交易加密、資料留存可稽核、消費者存取紀錄、平台賠償及資安事故通報）。",
+      "related_requirement_ids": [
+        "URL-3",
+        "URL-5",
+        "URL-13"
+      ],
+      "source": "ELICIT-R1-T3",
+      "trace_reason": "現有需求未明確涵蓋技術稽核、金流紀錄保存和主管機關指定之安全與資訊留存細節。",
+      "source_ids": [
+        "ELICIT-R1-T3"
+      ],
+      "trace_confidence": "explicit"
+    },
+    {
+      "text": "退費與解約機制必須清楚揭示，內容包括退款條件、程序、時效及其限制，不可於定型化契約中排除或隱晦處理消費者解除契約與退款權利，違者視為無效；且須明列申訴處理及爭議解決流程。",
+      "related_requirement_ids": [
+        "URL-3",
+        "URL-13"
+      ],
+      "source": "ELICIT-R1-T3",
+      "trace_reason": "具體補充退款權利、流程揭示與合約內容效力等強制性資訊揭示義務。",
+      "source_ids": [
+        "ELICIT-R1-T3"
+      ],
+      "trace_confidence": "explicit"
+    },
+    {
+      "text": "對於消費者端的付款資訊與個人資料處理，平台必須明列資料蒐集、利用、保存期限、提供第三方及處理流程，且取得消費者明確同意，違反時負法律責任。",
+      "related_requirement_ids": [
+        "URL-5",
+        "URL-13"
+      ],
+      "source": "ELICIT-R1-T3",
+      "trace_reason": "補充現有需求中個資揭露、同意取得與第三方流向揭示的法律依據。",
+      "source_ids": [
+        "ELICIT-R1-T3"
+      ],
+      "trace_confidence": "explicit"
+    },
+    {
+      "text": "依據2024年新通過的《外送員權益保障及外送平臺管理法》，平台對消費者的交易安全、資訊透明和爭議救濟有明文責任，並須妥善保存交易、退費及申訴等紀錄，且於主管機關要求時必須提供相關資料，此基準屬法定強制義務。",
+      "related_requirement_ids": [
+        "URL-3",
+        "URL-5",
+        "URL-13",
+        "URL-31"
+      ],
+      "source": "ELICIT-R1-T3",
+      "trace_reason": "此法條明確補足訂單金流、退款、資料透明及爭議處理所涉之法定義務與平台保存紀錄責任。",
+      "source_ids": [
+        "ELICIT-R1-T3"
+      ],
+      "trace_confidence": "explicit"
+    },
+    {
+      "text": "消費者付款、退款、收款等金流交易，平台如與第三方支付業者合作，第三方支付業者必須依法於金管會主管之《電子支付機構管理條例》及相關金融監理原則辦理，平台需確保相關金流帳戶安全性及消費者利益。",
+      "related_requirement_ids": [
+        "URL-3",
+        "URL-5",
+        "URL-13",
+        "URL-31"
+      ],
+      "source": "ELICIT-R1-T3",
+      "trace_reason": "本結論對應平台與第三方支付合作時適用之強制金流管理要求。",
+      "source_ids": [
+        "ELICIT-R1-T3"
+      ],
+      "trace_confidence": "explicit"
+    },
+    {
+      "text": "依《消費者保護法》及通訊交易相關子法，訂餐流程必須揭露商品資訊、付款條件與退款政策，退款爭議時平台須擔負資訊告知及透明處理的最低標準，不得因與第三方合作而規避對消費者的退款責任。",
+      "related_requirement_ids": [
+        "URL-3",
+        "URL-35",
+        "URL-40"
+      ],
+      "source": "ELICIT-R1-T3",
+      "trace_reason": "此項補充消費者付款、退款條款揭露及爭議申訴的最低法律標準。",
+      "source_ids": [
+        "ELICIT-R1-T3"
+      ],
+      "trace_confidence": "explicit"
+    },
+    {
+      "text": "平台於處理消費者付款資訊、住址、電話等個人資料時，依《個人資料保護法》負有明確告知蒐集目的、用途及獲取同意之義務，且應採取足夠防護措施（含資安檢測與人為存取控制），違規將受查核及處罰。",
+      "related_requirement_ids": [
+        "URL-5",
+        "URL-31"
+      ],
+      "source": "ELICIT-R1-T3",
+      "trace_reason": "補足平台處理訂單建立、金流運作過程涉及個資安全的強制義務。",
+      "source_ids": [
+        "ELICIT-R1-T3"
+      ],
+      "trace_confidence": "explicit"
+    },
+    {
+      "text": "外送平台如使用第三方支付或資料處理服務，仍必須確保平台自有金流與資料查核責任，不得完全推責第三方，且需在與第三方合作合約明確界定責任歸屬與查核配合義務。",
+      "related_requirement_ids": [
+        "URL-24",
+        "URL-25",
+        "URL-26",
+        "URL-27",
+        "URL-37",
+        "URL-38",
+        "URL-39"
+      ],
+      "source": "ELICIT-R1-T3",
+      "trace_reason": "此為平台與第三方合作時，合約責任與查核標準的明確補充，避免稽核與合規風險。",
+      "source_ids": [
+        "ELICIT-R1-T3"
+      ],
+      "trace_confidence": "explicit"
+    }
+  ],
+  "constraints": [
+    {
+      "text": "任何處理個人資料（包括訂單地址、付款資訊、聯絡方式等）須明確揭露蒐集及利用目的、保存期間、第三方利用對象，並受個人資料保護法之限制不得逾越，否則有主管機關裁罰風險。",
+      "related_requirement_ids": [
+        "URL-5",
+        "URL-13"
+      ],
+      "source": "ELICIT-R1-T1",
+      "trace_reason": "針對外送流程涉及個資的環節補足強制法規邊界。",
+      "source_ids": [
+        "ELICIT-R1-T1"
+      ],
+      "trace_confidence": "explicit"
+    },
+    {
+      "text": "平台對於金流、退款及支付安全相關交易紀錄需完整留存，並依主管機關規範，選用合法授權之電子支付機構（依電子支付機構管理條例）或信用卡收單服務。",
+      "related_requirement_ids": [
+        "URL-3",
+        "URL-13"
+      ],
+      "source": "ELICIT-R1-T1",
+      "trace_reason": "補強金流與支付環節的強制合規要求及供應商選擇限制。",
+      "source_ids": [
+        "ELICIT-R1-T1"
+      ],
+      "trace_confidence": "explicit"
+    },
+    {
+      "text": "消費者須明確被告知退款、申訴、糾紛調處方式，訂閱制或自動扣費必須依消保法提供「七日解除契約」權利，不得以不合理條款剝奪消費者權益。",
+      "related_requirement_ids": [
+        "URL-2",
+        "URL-3"
+      ],
+      "source": "ELICIT-R1-T1",
+      "trace_reason": "針對消費者申訴、退款與自動扣款場景補足法律底線。",
+      "source_ids": [
+        "ELICIT-R1-T1"
+      ],
+      "trace_confidence": "explicit"
+    },
+    {
+      "text": "所有訂單付款、退款與消費者資料處理流程，必須依據個人資料保護法、消費者保護法與電子支付條例進行資訊揭露、數據保存及申訴權利保障，且不得於定型化契約中排除消費者法定權利。",
+      "related_requirement_ids": [
+        "URL-3",
+        "URL-5",
+        "URL-13"
+      ],
+      "source": "ELICIT-R1-T3",
+      "trace_reason": "本限制直接源自法令對付款安全、個資揭露、資料保存與消費者申訴權保障的最低標準。",
+      "source_ids": [
+        "ELICIT-R1-T3"
+      ],
+      "trace_confidence": "explicit"
+    },
+    {
+      "text": "使用第三方支付時，務必遵守主管機關（如金管會、數發部）對於交易加密、個資保護、資料保存、異常通報與資安責任分工的最新要求，且技術介接需符合法定稽核及留存規範。",
+      "related_requirement_ids": [
+        "URL-3",
+        "URL-5",
+        "URL-13"
+      ],
+      "source": "ELICIT-R1-T3",
+      "trace_reason": "本約束補充系統與第三方支付串接技術要件，避免需求規格違反強制監理規定。",
+      "source_ids": [
+        "ELICIT-R1-T3"
+      ],
+      "trace_confidence": "explicit"
+    },
+    {
+      "text": "候選：平台與第三方支付業者合作時，須能隨時提供完整金流、退款與消費者爭議記錄予主管機關查核，並需符合法定保存年限與資訊揭露要求。",
+      "related_requirement_ids": [
+        "URL-3",
+        "URL-35",
+        "URL-39"
+      ],
+      "source": "ELICIT-R1-T3",
+      "trace_reason": "對應《外送員權益保障及外送平臺管理法》與消費者保護法對資料保存與查核責任補強。",
+      "source_ids": [
+        "ELICIT-R1-T3"
+      ],
+      "trace_confidence": "explicit"
+    },
+    {
+      "text": "候選：平台須明確揭露所有付款、退款流程及相關條款，並不得因委託第三方服務而減損消費者保護水準。",
+      "related_requirement_ids": [
+        "URL-3",
+        "URL-31",
+        "URL-40"
+      ],
+      "source": "ELICIT-R1-T3",
+      "trace_reason": "呼應消費者保護及資料透明的法定要求。",
+      "source_ids": [
+        "ELICIT-R1-T3"
+      ],
+      "trace_confidence": "explicit"
+    }
+  ],
+  "risks": [
+    {
+      "text": "如未落實個資法、消費者保護法、電子支付規範，平台可能被主管機關罰款、行政處分，或須負連帶賠償責任。",
+      "related_requirement_ids": [
+        "URL-3",
+        "URL-5",
+        "URL-13"
+      ],
+      "source": "ELICIT-R1-T1",
+      "trace_reason": "直接呼應用戶、證據與法規未達標時潛在高額罰責風險。",
+      "source_ids": [
+        "ELICIT-R1-T1"
+      ],
+      "trace_confidence": "explicit"
+    },
+    {
+      "text": "外送專法或新法實施後，平台在責任分攤、費率調整、資訊揭露上的義務變動恐導致流程需重新設計，並加重對消費者及店家之資訊義務。",
+      "related_requirement_ids": [
+        "URL-13",
+        "URL-20"
+      ],
+      "source": "ELICIT-R1-T1",
+      "trace_reason": "即將立法修正帶來架構級流程變化及潛在合規性斷裂風險。",
+      "source_ids": [
+        "ELICIT-R1-T1"
+      ],
+      "trace_confidence": "explicit"
+    },
+    {
+      "text": "若未依個資法、消費者保護法及金流相關法令正確揭示訂單、付款、退款資訊，或未保存完整資料，平台將面臨主管機關高額罰鍰、賠償責任、甚至資訊安全/消費者信任損失。",
+      "related_requirement_ids": [
+        "URL-3",
+        "URL-5",
+        "URL-13"
+      ],
+      "source": "ELICIT-R1-T3",
+      "trace_reason": "點出若設計規格未納入法定義務，恐造成重大法遵與信譽等營運風險。",
+      "source_ids": [
+        "ELICIT-R1-T3"
+      ],
+      "trace_confidence": "explicit"
+    },
+    {
+      "text": "未依主管機關規定配合資料留存、申訴處理以及資安事件即時通報，可能影響主管機關對平台的核可與金流業務權限，亦會產生跨境資料流通/外包合約的潛在合規缺口。",
+      "related_requirement_ids": [
+        "URL-13"
+      ],
+      "source": "ELICIT-R1-T3",
+      "trace_reason": "強調平台若串接第三方金流/外包時，對留存、通報、分工未合規將影響平台運作合法性。",
+      "source_ids": [
+        "ELICIT-R1-T3"
+      ],
+      "trace_confidence": "explicit"
+    },
+    {
+      "text": "風險：若平台無法即時查核金流細節或資料不透明，易遭主管機關處罰並損害品牌信譽；若合約未約定第三方查核義務或責任歸屬，將提高合規與賠償風險。",
+      "related_requirement_ids": [
+        "URL-13",
+        "URL-24",
+        "URL-25",
+        "URL-37",
+        "URL-38",
+        "URL-39"
+      ],
+      "source": "ELICIT-R1-T3",
+      "trace_reason": "此為平台未落實資料留存、金流追溯與責任界定時，實務運作之高風險落點。",
+      "source_ids": [
+        "ELICIT-R1-T3"
+      ],
+      "trace_confidence": "explicit"
+    },
+    {
+      "text": "風險：金流或個資處理過程未達主管機關資安或隱私標準，消費者資料或資金若遭外洩、詐騙或無法追回，平台將面臨高額賠償及行政裁罰。",
+      "related_requirement_ids": [
+        "URL-3",
+        "URL-5",
+        "URL-13"
+      ],
+      "source": "ELICIT-R1-T3",
+      "trace_reason": "強化金流與個資安全不足下的系統及營運風險評估。",
+      "source_ids": [
+        "ELICIT-R1-T3"
+      ],
+      "trace_confidence": "explicit"
+    }
+  ],
+  "recommendations": [
+    {
+      "text": "建議平台設計嚴謹且明示的個人資料保護、訂單異常、退款與申訴處理流程，並於用戶協議明確告知相關權益及申訴方式，以強化合規基礎。",
+      "related_requirement_ids": [
+        "URL-3",
+        "URL-5",
+        "URL-13"
+      ],
+      "source": "ELICIT-R1-T1",
+      "trace_reason": "呼應個資、金流、消費糾紛等需求的最佳合規實務。",
+      "source_ids": [
+        "ELICIT-R1-T1"
+      ],
+      "trace_confidence": "explicit"
+    },
+    {
+      "text": "密切追蹤《外送員權益保障及外送平臺管理法》及其配套法規立法進度，提前盤點平台內部責任分工、費率計算、資訊揭露及分潤等機制，為未來調整預做準備。",
+      "related_requirement_ids": [
+        "URL-13",
+        "URL-20"
+      ],
+      "source": "ELICIT-R1-T1",
+      "trace_reason": "對應即將立法變動，屬未來驗收與設計調整關鍵事項。",
+      "source_ids": [
+        "ELICIT-R1-T1"
+      ],
+      "trace_confidence": "explicit"
+    },
+    {
+      "text": "建議系統付款與退款介面，明確主動揭示每一筆訂單的付款方式、退款流程、時效及消費者聯絡申訴途徑，並附以可存查紀錄以支援法定保存與資料調閱要求。",
+      "related_requirement_ids": [
+        "URL-3",
+        "URL-5",
+        "URL-13"
+      ],
+      "source": "ELICIT-R1-T3",
+      "trace_reason": "此項補充明文化法定義務於設計建議，強化需求條列的合規可證性。",
+      "source_ids": [
+        "ELICIT-R1-T3"
+      ],
+      "trace_confidence": "explicit"
+    },
+    {
+      "text": "建議於平台與外部第三方串接之所有付款、退款及個資流轉環節，預留稽核與追蹤設計（如異常調查與紀錄保存），以配合主管機關日後查驗或法律證據需求。",
+      "related_requirement_ids": [
+        "URL-13"
+      ],
+      "source": "ELICIT-R1-T3",
+      "trace_reason": "以具體介面設計建議補足現行需求尚未明確規定的合規稽核追蹤能力。",
+      "source_ids": [
+        "ELICIT-R1-T3"
+      ],
+      "trace_confidence": "explicit"
+    },
+    {
+      "text": "建議平台主動定期審查與第三方支付及外包金流服務之合約與個資權責分工，確保各方義務、稽核機制與資料流向合乎最新法規與主管機關公告。",
+      "related_requirement_ids": [
+        "URL-5",
+        "URL-13"
+      ],
+      "source": "ELICIT-R1-T3",
+      "trace_reason": "針對第三方介接持續變動的合規要求，建議主動審核流程降低合規落差。",
+      "source_ids": [
+        "ELICIT-R1-T3"
+      ],
+      "trace_confidence": "explicit"
+    },
+    {
+      "text": "建議：平台與第三方支付簽訂合作合約時，須明確規範資料稽核、金流責任、消費者退款與資訊揭露標準，且所有交易紀錄必須可追溯並即時供主管機關調閱。",
+      "related_requirement_ids": [
+        "URL-24",
+        "URL-25",
+        "URL-26",
+        "URL-27",
+        "URL-37",
+        "URL-38",
+        "URL-39"
+      ],
+      "source": "ELICIT-R1-T3",
+      "trace_reason": "補足現行文件對第三方合作下責任劃分與查核規範的實務指引不足。",
+      "source_ids": [
+        "ELICIT-R1-T3"
+      ],
+      "trace_confidence": "explicit"
+    },
+    {
+      "text": "建議：平台應主動揭露付款、退款條款與安全政策於消費者訂單建立流程，並設置申訴及即時處理管道，以符合法定爭議解決及資訊透明義務。",
+      "related_requirement_ids": [
+        "URL-3",
+        "URL-36",
+        "URL-40"
+      ],
+      "source": "ELICIT-R1-T3",
+      "trace_reason": "此為支付、退款、消費者安全資訊揭示的最佳合規實踐指引。",
+      "source_ids": [
+        "ELICIT-R1-T3"
+      ],
+      "trace_confidence": "explicit"
+    }
+  ],
+  "sources": [
+    {
+      "title": "foodpanda 台灣服務條款",
+      "url": "https://www.foodpanda.com.tw/contents/terms-and-conditions.htm"
+    },
+    {
+      "title": "行政院消費者保護會-線上美食外送平台消費爭議申訴案件暴增",
+      "url": "https://www.cyy.moj.gov.tw/8212/8400/8408/894315/post"
+    },
+    {
+      "title": "消費者文教基金會-外送專法上路在即呼籲納入費率審議與資訊揭露機制",
+      "url": "https://www.consumers.org.tw/product-detail-3990300.html"
+    },
+    {
+      "title": "廉政宣導-消費者保護-疫情期間使用美食外送平台注意事項",
+      "url": "https://tnh.judicial.gov.tw/tw/cp-8216-483993-cbcf0-111.html"
+    },
+    {
+      "title": "消費保護專區-外送平台訂閱制條款藏陷阱北市消保官提醒",
+      "url": "https://www.pthg.gov.tw/News_Content4.aspx?n=389C74C7BFF8870A&sms=8B92ABA7B0E7A88F&s=DB7177644EE96501"
+    },
+    {
+      "title": "政府機關公開資料",
+      "url": "https://cpc.ey.gov.tw/"
+    },
+    {
+      "title": "外送平台之整併、收費指引、個資保護、產業發展",
+      "url": "https://ppg.ly.gov.tw/ppg/SittingAttachment/download/2024101846/13102020124690060004.pdf"
+    },
+    {
+      "title": "外送平台暨物流業者之消費者保護",
+      "url": "https://www-ws.gov.taipei/Download.ashx?u=LzAwMS9VcGxvYWQvNjg0L3JlbGZpbGUvNTExNDUvODEwMDI4OS8yNGM1OTI4Ni0wMTk1LTQyMjEtOWU2Yy1kMGUxNzdjOGQwMTEucGRm&n=5aSW6YCB5bmz5Y%2Bw5pqo54mp5rWB5qWt6ICF5LmL5raI6LK76ICF5L%2Bd6K23LnBkZg%3D%3D&icon=.pdf"
+    },
+    {
+      "title": "外送員權益保障及外送平臺管理法-所有條文",
+      "url": "https://law.lia-roc.org.tw/Law/Content?lsid=FL105973"
+    },
+    {
+      "title": "Uber Eats 使用者條款與條件",
+      "url": "https://www.uber.com/legal/zh-tw/document?name=general-terms-of-use&country=taiwan&lang=zh-tw"
+    },
+    {
+      "title": "外送員權益保障及外送平臺管理法 (勞動部官方說明)",
+      "url": "https://www.mol.gov.tw/1607/1632/1633/87384/post"
+    },
+    {
+      "title": "舌尖消費要正義拒絕美食外送標價不實（台灣消費者保護協會外送平台調查）",
+      "url": "https://www.consumers.org.tw/product-detail-2526596.html"
+    },
+    {
+      "title": "政府機關公開資料",
+      "url": "https://www.mol.gov.tw/"
+    },
+    {
+      "title": "外送員權益保障及外送平臺管理法.pdf",
+      "url": "013328524859/外送員權益保障及外送平臺管理法.pdf",
+      "type": "file"
+    },
+    {
+      "title": "臺中市外送平台業者管理自治條例.pdf",
+      "url": "013328524859/臺中市外送平台業者管理自治條例.pdf",
+      "type": "file"
+    }
+  ]
+}

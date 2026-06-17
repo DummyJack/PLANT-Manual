@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>R3-M2</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, "Noto Sans TC", sans-serif; margin: 24px; }
+    body.has-floating-toc { margin-right: 292px; }
+    .md-body { max-width: 1200px; margin: 0 auto; }
+    .plant-floating-toc {
+      position: fixed;
+      top: 24px;
+      right: 24px;
+      z-index: 20;
+      width: 236px;
+      max-height: calc(100vh - 48px);
+      overflow-y: auto;
+      scrollbar-width: none;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.96);
+      box-shadow: 0 14px 35px rgba(15, 23, 42, 0.12);
+      padding: 10px;
+    }
+    .plant-floating-toc::-webkit-scrollbar { display: none; }
+    .plant-floating-toc__title { margin: 0 0 6px; min-height: 20px; font-size: 13px; font-weight: 700; color: #1e293b; }
+    .plant-floating-toc__title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      list-style: none;
+      user-select: none;
+    }
+    .plant-floating-toc__title::-webkit-details-marker { display: none; }
+    .plant-floating-toc__title::after {
+      content: "收起";
+      padding: 2px 0;
+      color: #64748b;
+      font-size: 11px;
+      font-weight: 650;
+    }
+    .plant-floating-toc:not([open]) {
+      width: auto;
+      overflow: visible;
+      padding: 8px 10px;
+    }
+    .plant-floating-toc:not([open]) .plant-floating-toc__title { margin: 0; }
+    .plant-floating-toc:not([open]) .plant-floating-toc__title::after { content: "目錄"; }
+    .plant-floating-toc__items { display: flex; flex-direction: column; gap: 2px; }
+    .plant-floating-toc__link {
+      display: block;
+      border-radius: 7px;
+      padding: 6px 8px;
+      color: #475569;
+      font-size: 12px;
+      line-height: 1.35;
+      text-decoration: none;
+    }
+    .plant-floating-toc__link:hover { background: #f1f5f9; color: #0f172a; }
+    .plant-floating-toc__link.is-active {
+      background: #e5e7eb;
+      color: #1f2937;
+      font-weight: 700;
+    }
+    .plant-floating-toc__link--level-3 { padding-left: 18px; color: #64748b; }
+    .plant-floating-toc__link--level-4,
+    .plant-floating-toc__link--level-5,
+    .plant-floating-toc__link--level-6 { padding-left: 28px; color: #64748b; }
+    .table-wrap { width: 100%; overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; table-layout: fixed; margin: 12px 0; }
+    th, td { border: 1px solid #d0d0d0; padding: 8px; text-align: left; vertical-align: top; }
+    .table-compact th, .table-compact td { white-space: normal; overflow-wrap: anywhere; word-break: break-word; }
+    .table-readable th, .table-readable td { white-space: normal; overflow-wrap: anywhere; word-break: break-word; }
+    .table-traceability { table-layout: fixed; }
+    .table-traceability th:first-child, .table-traceability td:first-child { width: 128px; white-space: nowrap; }
+    .table-traceability th:nth-child(2), .table-traceability td:nth-child(2) { width: auto; }
+    .table-traceability th:nth-child(3), .table-traceability td:nth-child(3) { width: 260px; white-space: normal; overflow-wrap: anywhere; word-break: normal; }
+    .table-traceability td:nth-child(3) a { display: inline-block; margin: 0 4px 4px 0; white-space: nowrap; }
+    .dr-trace-feedback-table { table-layout: fixed; width: 100%; }
+    .dr-trace-feedback-table th,
+    .dr-trace-feedback-table td { white-space: normal; overflow-wrap: anywhere; word-break: break-word; }
+    .dr-trace-feedback-table th:nth-child(1), .dr-trace-feedback-table td:nth-child(1) { width: 72px; }
+    .dr-trace-feedback-table th:nth-child(2), .dr-trace-feedback-table td:nth-child(2) { width: 120px; }
+    .dr-trace-feedback-table th:nth-child(3), .dr-trace-feedback-table td:nth-child(3) { width: 190px; }
+    .dr-trace-source-chip {
+      display: inline-block;
+      margin: 0 4px 4px 0;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: #eef2f7;
+      color: #475569;
+      font-size: 0.86em;
+      line-height: 1.45;
+      white-space: nowrap;
+    }
+    .table-user-requirements th:first-child, .table-user-requirements td:first-child { width: 96px; white-space: nowrap; }
+    .table-user-requirements th:nth-child(2), .table-user-requirements td:nth-child(2),
+    .table-user-requirements th:nth-child(4), .table-user-requirements td:nth-child(4) { width: 180px; }
+    .table-open-questions th:first-child, .table-open-questions td:first-child { width: 96px; white-space: nowrap; }
+    .table-open-questions th:nth-child(3), .table-open-questions td:nth-child(3) { width: 220px; white-space: normal; overflow-wrap: anywhere; word-break: break-word; }
+    td > p:first-child { margin-top: 0; }
+    td > p:last-child { margin-bottom: 0; }
+    img { max-width: 100%; height: auto; display: block; margin: 12px auto; }
+    code, pre { white-space: pre-wrap; }
+    .srs-dr-ref,
+    h4 a[href*="design_rationale.html#"],
+    li a[href*="design_rationale.html#con-"] {
+      display: inline-flex;
+      align-items: center;
+      margin-left: 0.35rem;
+      transform: translateY(-0.35em);
+      font-size: 0.62em;
+      font-weight: 700;
+      line-height: 1;
+      color: #64748b;
+      text-decoration: none;
+    }
+    .srs-dr-ref:hover,
+    h4 a[href*="design_rationale.html#"]:hover,
+    li a[href*="design_rationale.html#con-"]:hover { color: #0f172a; text-decoration: underline; }
+    @media (max-width: 1024px) {
+      body.has-floating-toc { margin: 16px; padding-bottom: 72px; }
+      .plant-floating-toc {
+        top: auto;
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+        width: auto;
+        max-height: 38vh;
+      }
+    }
+  </style>
+</head>
+<body class="">
+
+<div class="md-body">
+<h1 id="釐清系統邊界與責任">釐清系統邊界與責任</h1>
+<ul>
+<li><strong>提出者</strong>: analyst</li>
+<li><strong>參與者</strong>: analyst, 消費者, 外送員, 平台營運管理者, 餐廳商家</li>
+<li><strong>狀態</strong>: human_decision</li>
+</ul>
+<h2 id="摘要">摘要</h2>
+<p>本議題聚焦於補齊既有需求條目的可驗收欄位定義，核心問題在於現有需求多數缺乏明確的成功、失敗及例外情境說明，導致利害關係人對權益保障、責任歸屬及驗證流程產生疑慮。消費者、外送員、餐廳商家及平台營運管理者均強調需明確標示驗收標準、處理流程與責任分界，以提升信任與可追蹤性。討論已收斂至所有需求條目必須於驗收欄位明確列出各情境及相關標準。</p>
+<h2 id="決議">決議</h2>
+<p>決議所有需求條目必須於驗收欄位明確列出成功、失敗及例外情境，並對每一情境標明驗收標準、處理流程及責任歸屬。此決議將影響 R3-I17 相關需求，後續需依此原則補齊現有需求的驗收欄位內容。</p>
+<h2 id="討論紀錄">討論紀錄</h2>
+<h3 id="analyst">analyst</h3>
+<p>針對「釐清並補齊既有需求的可驗收欄位定義」這一議題，從目前專案資料來看，並沒有明確列出任何現有需求（例如 REQ-* 條目）或相關需求的具體驗收條件內容。也因此，我們無法評估現有需求是否具備足夠的可驗證性、可追蹤性以及明確的驗收標準。</p>
+<p>常見的問題包括：</p>
+<ul>
+<li>若需求條目只有期望效果或動作描述，但缺乏明確的驗收標準（例如：具體的行為結果、測試步驟或驗證數據），則無法判斷該需求何時算實現、哪些情境下會被驗收不合格。</li>
+<li>部分需求內容即使有明確目標，若未標註出處或責任歸屬，也可能在驗證時產生爭議。</li>
+</ul>
+<p>建議處理步驟如下：</p>
+<ol>
+<li>系統性盤點所有現有需求條目，針對每一條檢查是否至少具備以下欄位：需求說明、可驗收結果描述、驗收方法（含測試或檢查步驟）、來源追蹤欄，以及需求類型註記（功能/非功能/限制）。</li>
+<li>若現有需求缺少驗收欄位或描述含糊，應優先補齊，再考慮是否需轉為更細緻的子需求，或將模糊處升級為 open question。</li>
+<li>所有疑義或不易驗證的條目，應於需求文件（或對應 artifact）註記為未決問題，明確標註待回覆責任角色，避免驗收時出現解讀歧異。</li>
+</ol>
+<p>目前因缺乏明確的現有需求條目資料，因此應先取得現有 REQ 列表並核查需求欄位後再展開細查填補。如果現有需求條目本身是來自第三方或用戶故事，則更需強化驗收標準與可追蹤連結。</p>
+<p>依流程，建議先做需求盤點和驗收欄位review，確認缺口再逐一補上或提升問題透明度。只有在具體需求被盤點且盤點表現出驗收/可追蹤性缺口後，才能提出具體的修正建議或草案修改路徑。</p>
+<h3 id="消費者">消費者</h3>
+<p>目前並沒有看到具體列出的消費者相關需求，也看不到每個需求能不能明確驗收，這讓我其實很沒安全感。我需要每個功能（像是餐廳瀏覽、下單、追蹤訂單、投訴或退款等）都要有明確的成功結果，以及遇到問題時的平台處理規則。如果只能大概描述功能，但沒有說清楚什麼情形算使用成功、什麼情況能保障我的權益，會讓我不敢相信這個平台。</p>
+<h3 id="外送員">外送員</h3>
+<p>對我來說，最怕需求語意太模糊，例如配送路線、損失補償、薪資核算這些，只要『怎麼算、怎麼賠』的規則不確定，每次遇到例外都很麻煩。所以我強烈需要每一條跟我權益有關的流程，驗收條件必須寫清楚場景、行為結果，以及出現爭議時平臺會怎麼判斷、不把風險全都丟給外送員。如果意外沒被列入驗收情境，或是處理流程沒寫出來，我會覺得很不安。</p>
+<h3 id="平台營運管理者">平台營運管理者</h3>
+<p>從營運角度，所有和統計報表、糾紛追蹤、註冊驗證、成本控管相關的需求，一定要有明確的驗收標準，這樣才能保證系統能穩定運作、出問題能追查、應付審計或管理。尤其合規、調整規則彈性的需求沒被細寫驗收條件，會導致未來改版、內控或市場變化時造成管理漏洞或無法即時調整。我也希望看到每項需求都標明來源、責任邊界和可驗收結果。</p>
+<h3 id="餐廳商家">餐廳商家</h3>
+<p>我很在意菜單管理、訂單明確性、結帳金額的需求有沒有寫清楚驗收方法，像是『收到訂單通知的時間』、『正確結帳』、『申訴流程』，只要驗收條件寫模糊，我就容易吃虧或造成糾紛。平台如果沒把這些明確驗收情境補上或解釋清楚，根本談不上長期合作，也很難信任分潤、抽成或是賠償機制。</p>
+<p>總結來說，不管是哪個角色，沒有明確驗收標準和相關欄位，都會影響我們對平台流程和權益的信心。我建議應該要把每個需求的應用場景、期望結果、例外流程和驗收方式都補齊，否則不容易在有爭議時分辨誰該負責，也難以落實保障。</p>
+<h3 id="analyst-2">analyst</h3>
+<p>根據目前議題與盤點結果，這次針對『補齊既有需求的可驗收欄位定義』，我發現多條需求雖已納入驗收標準欄位，但從角色實際關切來看，條文中容易缺漏以下重要內容：一是功能成功與失敗的明確場景說明（例如消費者下單成功與失敗、外送員遇到問題時的分責與補償），二是非功能需求缺少異常流程下的驗收方法（如合規、資安稽核實作細則），三是來源脈絡與責任分界不夠詳盡，容易導致爭議時難以溯源。因此目前雖然大部分需求達到了形式上的驗收標準，但就利害關係人的信心與實務追蹤要求來看，條文中『具體行為驗證、例外處理流程、查核依據』等項目仍需補充。例如：消費者、外送員明確提到『權益保障與處理規則』，平台端則強調審計追蹤與流程回溯，都需要在驗收條件中明確表述。針對這些需求條目，我建議未具體列出例外、查核或補償流程者，應補充為明確可執行、落地的驗收案例，不適用於可操作驗收的欄位應標為 open question，以利後續釐清。</p>
+<h3 id="消費者-2">消費者</h3>
+<p>我覺得這次釐清需求驗收欄位的方向算是有顧慮到我的核心擔憂——平台到底有沒有明確訂出什麼狀況下，我的消費權益能獲得保障？像是下單、退款、餐點出問題的處理標準，條文太籠統會讓我沒信心。如果每項功能（像瀏覽、下單、投訴、退款）都能寫出清楚的驗收場景（不只成功，還要有失敗怎麼處理），並標明有哪些依據可以查、誰要負責，那我才會覺得平台可信，每個消費流程的風險都可以事前預期。</p>
+<h3 id="外送員-2">外送員</h3>
+<p>之前我遇過需求文件寫得不明不白，例外狀況或責任歸屬沒寫清楚，結果發生爭議的時候，平台就說不出個所以然讓我自己承擔。這次專案文件補充驗收欄位要納入例外流程、損失補償、薪資計算細節，對我來說很重要。我要確定：遇到外送過程中的特殊情況（像餐廳取消、消費者臨時改單）時，平台怎麼判斷賠償或責任？如果驗收條件有寫清楚異常場景跟補償補救流程，我才會安心去執行、配合平台規則。</p>
+<h3 id="平台營運管理者-2">平台營運管理者</h3>
+<p>我的立場是，只要這次釐清欄位時有把需求的來源、可以驗證的標準，還有例外狀況和責任邊界都明確補上，日後遇到查帳、審計或市場變化，我們營運才能順利應對、追蹤，並且能保證每個流程出錯時都查得到出問題的位置。如果任何驗收欄未補齊（尤其是非功能和例外流程），就會有審計風險和管理斷點。就目前的說明，這個方向有考慮到我們的營運需求，只要後續條目能徹底補齊，我認為是可接受的。</p>
+<h3 id="餐廳商家-2">餐廳商家</h3>
+<p>從我的角度，最怕訂單流程說明不清，明明不是我疏失卻要我承擔損失。希望這次需求跟驗收條件檢查時，能確保像訂單通知、菜單修改、結帳與分潤這些，都清楚列出怎樣算成功、什麼情形要被保護、如果消費者無理取消該怎麼申訴和理賠。只要驗收流程和責任劃分有寫清楚，遇到事情才能講理、不會被平台或消費端推來推去。這次的補充方向我可以接受，只要落實進所有相關欄位。</p>
+<h3 id="analyst-3">analyst</h3>
+<p>目前針對『釐清並補齊既有需求的可驗收欄位定義』這一議題，經過實際盤點與多方利害關係人回饋，目前的需求文件在需求描述、來源及初步驗收標準格式上已基本具備系統化結構。不過，從消費者、外送員、餐廳商家和平台營運管理者的觀點出發，驗收條件區塊仍有三個核心待補足之處：</p>
+<ol>
+<li>各條需求實際的『失敗／例外情境』及其驗收方法尚不全面。特別是流程例外、爭議成立與補償責任，容易僅見高層說明，卻缺乏能實地驗證的可操作步驟或案例化驗收。</li>
+<li>非功能性需求（如安全、合規、數據透明、查核等）部份，只列舉結果目標（如達標、合格），但少有異常處理、例外觸發時的明細驗證標準。</li>
+<li>欄位裡來源脈絡、角色責任分界的交代，針對多方權益與異常應對尚未完整，導致後續一旦發生爭議、審查時不易追溯與歸責。</li>
+</ol>
+<p>以目前資訊而言：</p>
+<ul>
+<li>需求主要內容尚可辨識，但驗收標準及相關欄位對應多數情境、異常或爭議處理須擴寫。</li>
+<li>消費者、外送員和商家在發言中明確提出需求：希望看到完整成功失敗場景描述、責任判斷與處理規則，這也是可驗收性的關鍵。</li>
+<li>營運管理端強調來源與責任透明性、流程可追蹤，可對應審計——這類細節目前僅形式支持，細節未明會有風險。</li>
+</ul>
+<p>建議：後續補充驗收欄時，所有需求應通盤檢視：1) 成功與失敗情境是否明載；2) 異常例外是否納入驗收方法和數據依據；3) 欄位權責與溯源是否具體。哪些需求現階段無法或不宜直接補齊細節者，應逐條標示 open question 追蹤釐清，或拆分為獨立 non-functional 條目細化驗收基準，確保後續作業透明與可追溯。</p>
+<p>如無進一步特殊異議或新的約束輸入，這個補充方向已能回應各方主要訴求，可作為既有需求驗收欄位補齊原則。</p>
+<h3 id="消費者-3">消費者</h3>
+<p>我覺得這次釐清需求驗收欄位的補充方向，已經有顧及我們最擔心的問題：就是每個消費功能到底遇到哪些狀況平台要怎麼負責？之前其實很多時候遇到問題，沒辦法分辨該怎麼處理、什麼才算平台應該要處理的範圍。有把各種成功、失敗、例外的場景跟驗收標準補上，我會比較有信心。底線是要讓我一看就明白是誰負責跟有沒有依據查證。這部份現在的處理方案我覺得可以接受。</p>
+<h3 id="外送員-3">外送員</h3>
+<p>平台如果能把每條涉及外送流程或損失責任的驗收條件、例外狀況和分責規則補清楚，對我來說壓力就小很多。之前驗收寫不細，外送過程出事時我們最常被模糊帶過，直接變成自己賠。這次加強這些欄位，像補償判斷、薪資細節、特殊異常流程，真的就是我們最需要的。底線是平台不能用模糊的描述讓我們多擔責任。整體方案目前我可以接受，重點是後續一定要確實補上每個場景。</p>
+<h3 id="平台營運管理者-3">平台營運管理者</h3>
+<p>我看目前需求驗收欄位的釐清方向，基本上已能滿足我們營運端最核心的管控需求。不管是報表查核、流程合規、申訴爭議或成本條件，有標明來源、可驗收數據、例外處理和責任歸屬，我們才能面對查帳審計和規則異動，不怕抓不到問題根源。現階段補充原則明確，建議就是要確保真正在每條關鍵需求都能落實。底線就是不能只寫形式、要真的可查可驗證。</p>
+<h3 id="餐廳商家-3">餐廳商家</h3>
+<p>我如果能看到每一條跟訂單通知、菜單管理、結帳或申訴有關的需求，在驗收欄位裡都有明確成功、失敗、例外情境和追責方式，就會很放心。這樣遇到糾紛才不會都推給餐廳。我接受這次補齊方式，但要強調不能只抓部分案例應付，尤其申訴補償和分潤計算要夠細，才容易持續合作。</p>
+<h3 id="analyst-4">analyst</h3>
+<p>依我分析師的立場綜整本議題現況：針對『釐清並補齊既有需求的可驗收欄位定義』，目前各利害關係人已充分確認底線，包括：消費者希望功能（如瀏覽、下單、投訴、退款）每一條都明寫成功、失敗、例外、查核條件及責任歸屬；外送員及餐廳訴求例外流程、損失、分責與補償機制明確可驗證，不被模糊條件規避；平台管理者重點在於來源、查核與責任透明化（方便日後審計調整與歸因）。</p>
+<p>現有條目普遍已具備初階驗收欄結構，但在『負面案例、例外判斷、查證依據、異常與補救流程、明確追蹤來源與責任』等細節還有待逐條補齊。這段缺口會直接影響日後事務決策與爭議處理，也與各角色核心信任需求緊密關聯。</p>
+<p>依據現有回覆，各方訴求與補充方向現已聚焦一致，沒出現無法調和的需求或取捨爭議；後續只需督促將每項需求之驗收標準、例外場景、責任與審核條件逐一明列，針對短期內無法操作或細化者，明確標誌為 open question 持續追蹤。</p>
+<p>因此，我認為本議題現階段原則、補充細節與執行底線皆已明確，資訊已足以收斂進入 artifact 更新階段，可讓決策/需求小組推動細部落實。</p>
+<h3 id="消費者-4">消費者</h3>
+<p>以我消費者的角度來說，現在這個補齊需求驗收欄位的方向，已經有具體回應到我的擔憂——像下單、訂單追蹤、退款等功能，不只是成功的流程，連遇到失敗或異常的時候，處理規則跟責任歸屬都有說清楚。而且驗收條件補得愈全面，我才有信心這些功能遇到問題會被妥善處理。我的底線就是：要讓我一看就明白，發生問題時是誰要負責、平台會怎麼查證，不能曖昧不明。我覺得目前的修正方向可以接受。</p>
+<h3 id="外送員-4">外送員</h3>
+<p>從外送員的實際工作情境來說，我看到現在驗收欄位會補上分責規則、例外狀況（像臨時取消、取餐異常、薪資結算異常）及實際補償流程，這點很重要。以前最怕遇到模糊帶過的狀況，發生損失卻找不到解釋。現在只要後續細節能確實落實，遇到特殊或例外事件時都能有清楚依據，誰該負責、怎麼賠，都透明公開，就不會讓我們一線外送員吃悶虧。我的底線是：驗收標準必須明確規定哪些情境是誰負責，平台也要公開處理流程。這樣的修正方案目前可接受。</p>
+<h3 id="平台營運管理者-4">平台營運管理者</h3>
+<p>就營運管理來說，本次條目的補充方式有做到我最介意的重點——來源明確、可驗證、責任分界清楚。這關係到後續查帳、審計還有規則調整的靈活性，只要需求條目每一項都能明確寫出例外、異常、查核依據與責任歸屬，我們就可以安心管理整個平台，減少後續爭議。底線是：不能只有形式，關鍵欄位都要實地可驗證、可查。現行修正方向只要真正落實所有案例，對我來說是可以接受的。</p>
+<h3 id="餐廳商家-4">餐廳商家</h3>
+<p>以餐廳商家來說，我最重視訂單通知、結帳和申訴這些流程，都要寫得清楚：怎樣才算成功、失敗會怎麼處理、例外怎麼申訴、平台跟消費者、外送員之間的分責。過去驗收要求沒寫到這麼細，常遇到平台推給我們或與消費者、外送員互推責任，造成傷害。這次補足驗收標準能明確反映出場景細節、分責規則，有助於保障餐廳權益。我唯一要再強調的是：驗收欄位不能只寫一般成功流程，連細微的例外處理、補償細則都要補全，這樣才會讓我們長期合作有信心。目前這方向我接受。</p>
+<h2 id="開放問題">開放問題</h2>
+<p><strong>消費者</strong>: 目前有哪些現有需求沒有明確可驗收欄位？依各個實際使用情境，哪些欄位最常缺失？</p>
+<p>未回答，待 analyst 回覆</p>
+<hr />
+<p><strong>外送員</strong>: 目前有哪些現有需求沒有明確可驗收欄位？依各個實際使用情境，哪些欄位最常缺失？</p>
+<p>未回答，待 analyst 回覆</p>
+<hr />
+<p><strong>平台營運管理者</strong>: 目前有哪些現有需求沒有明確可驗收欄位？依各個實際使用情境，哪些欄位最常缺失？</p>
+<p>未回答，待 analyst 回覆</p>
+<hr />
+<p><strong>餐廳商家</strong>: 目前有哪些現有需求沒有明確可驗收欄位？依各個實際使用情境，哪些欄位最常缺失？</p>
+<p>未回答，待 analyst 回覆</p>
+<hr />
+<p><strong>user</strong>: 目前有哪些現有需求沒有明確可驗收欄位？依各個實際使用情境，哪些欄位最常缺失？</p>
+<p><strong>analyst</strong>: 經查閱現有 35 條 REQ 條目，絕大多數需求已明列描述、來源、驗收標準（acceptance_criteria），多數也附帶潛在風險與假設。但依據分析及常見實務，以下幾類驗收欄位最容易缺失或表述不足：</p>
+<ol>
+<li>部分功能面需求（如與第三方合約約定、派單策略、流程責任分界）雖有高層敘述，但細節驗收情境（如各例外流程、損失歸屬細則、數據同步異常時狀態等）易模糊，較少明列具體可測行為結果。</li>
+<li>非功能性需求（如合規性、資安、效率、透明度等）雖有 metric/validation 欄，但部分條目只寫目標（如“違規事件為零”、“通過稽核”），較少拆解出具體驗收步驟、異常發生時的處理流程細節。</li>
+<li>例外流與申訴流程，通常高層說明有驗收目標，但詳細的『爭議如何分辨、結果何時歸屬誰』這些須透過驗收案例測試的條款，描述仍略顯不足，常見於外送員損失補償、餐廳臨時取消、消費者退款標準判斷等情境。</li>
+<li>來源欄大多指向 URL、會議，但若未補充決策脈絡、責任邊界或異常版本追蹤，仍難完全應付後續審核與驗證爭議。</li>
+</ol>
+<p>綜整需求角色觀點：</p>
+<ul>
+<li>消費者、外送員、餐廳與營運管理者最在意『明確可驗證場景、例外身分判定、流程結果、風險分界、查帳/追蹤條件』等條件的明列。
+尤其主張需要補齊：
+<ul>
+<li>使用流程成功失敗的完整情境（不只成功案例）</li>
+<li>處理異常時分責、申訴與賠償機制</li>
+<li>驗收時的參考數據、可用查核依據/紀錄規格</li>
+<li>項目來源與異動責任歸屬</li>
+</ul>
+</li>
+</ul>
+<p>建議後續以此方向盤點：所有需求應保證『驗收標準可操作，可回溯責任流程』，並明確列舉於驗收欄位，對不易操作或無法明確落實之條目則標註為 open question 或補充驗收案例。</p>
+</div>
+
+</body>
+</html>

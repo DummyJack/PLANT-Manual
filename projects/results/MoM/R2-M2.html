@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>R2-M2</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, "Noto Sans TC", sans-serif; margin: 24px; }
+    body.has-floating-toc { margin-right: 292px; }
+    .md-body { max-width: 1200px; margin: 0 auto; }
+    .plant-floating-toc {
+      position: fixed;
+      top: 24px;
+      right: 24px;
+      z-index: 20;
+      width: 236px;
+      max-height: calc(100vh - 48px);
+      overflow-y: auto;
+      scrollbar-width: none;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.96);
+      box-shadow: 0 14px 35px rgba(15, 23, 42, 0.12);
+      padding: 10px;
+    }
+    .plant-floating-toc::-webkit-scrollbar { display: none; }
+    .plant-floating-toc__title { margin: 0 0 6px; min-height: 20px; font-size: 13px; font-weight: 700; color: #1e293b; }
+    .plant-floating-toc__title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      list-style: none;
+      user-select: none;
+    }
+    .plant-floating-toc__title::-webkit-details-marker { display: none; }
+    .plant-floating-toc__title::after {
+      content: "收起";
+      padding: 2px 0;
+      color: #64748b;
+      font-size: 11px;
+      font-weight: 650;
+    }
+    .plant-floating-toc:not([open]) {
+      width: auto;
+      overflow: visible;
+      padding: 8px 10px;
+    }
+    .plant-floating-toc:not([open]) .plant-floating-toc__title { margin: 0; }
+    .plant-floating-toc:not([open]) .plant-floating-toc__title::after { content: "目錄"; }
+    .plant-floating-toc__items { display: flex; flex-direction: column; gap: 2px; }
+    .plant-floating-toc__link {
+      display: block;
+      border-radius: 7px;
+      padding: 6px 8px;
+      color: #475569;
+      font-size: 12px;
+      line-height: 1.35;
+      text-decoration: none;
+    }
+    .plant-floating-toc__link:hover { background: #f1f5f9; color: #0f172a; }
+    .plant-floating-toc__link.is-active {
+      background: #e5e7eb;
+      color: #1f2937;
+      font-weight: 700;
+    }
+    .plant-floating-toc__link--level-3 { padding-left: 18px; color: #64748b; }
+    .plant-floating-toc__link--level-4,
+    .plant-floating-toc__link--level-5,
+    .plant-floating-toc__link--level-6 { padding-left: 28px; color: #64748b; }
+    .table-wrap { width: 100%; overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; table-layout: fixed; margin: 12px 0; }
+    th, td { border: 1px solid #d0d0d0; padding: 8px; text-align: left; vertical-align: top; }
+    .table-compact th, .table-compact td { white-space: normal; overflow-wrap: anywhere; word-break: break-word; }
+    .table-readable th, .table-readable td { white-space: normal; overflow-wrap: anywhere; word-break: break-word; }
+    .table-traceability { table-layout: fixed; }
+    .table-traceability th:first-child, .table-traceability td:first-child { width: 128px; white-space: nowrap; }
+    .table-traceability th:nth-child(2), .table-traceability td:nth-child(2) { width: auto; }
+    .table-traceability th:nth-child(3), .table-traceability td:nth-child(3) { width: 260px; white-space: normal; overflow-wrap: anywhere; word-break: normal; }
+    .table-traceability td:nth-child(3) a { display: inline-block; margin: 0 4px 4px 0; white-space: nowrap; }
+    .dr-trace-feedback-table { table-layout: fixed; width: 100%; }
+    .dr-trace-feedback-table th,
+    .dr-trace-feedback-table td { white-space: normal; overflow-wrap: anywhere; word-break: break-word; }
+    .dr-trace-feedback-table th:nth-child(1), .dr-trace-feedback-table td:nth-child(1) { width: 72px; }
+    .dr-trace-feedback-table th:nth-child(2), .dr-trace-feedback-table td:nth-child(2) { width: 120px; }
+    .dr-trace-feedback-table th:nth-child(3), .dr-trace-feedback-table td:nth-child(3) { width: 190px; }
+    .dr-trace-source-chip {
+      display: inline-block;
+      margin: 0 4px 4px 0;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: #eef2f7;
+      color: #475569;
+      font-size: 0.86em;
+      line-height: 1.45;
+      white-space: nowrap;
+    }
+    .table-user-requirements th:first-child, .table-user-requirements td:first-child { width: 96px; white-space: nowrap; }
+    .table-user-requirements th:nth-child(2), .table-user-requirements td:nth-child(2),
+    .table-user-requirements th:nth-child(4), .table-user-requirements td:nth-child(4) { width: 180px; }
+    .table-open-questions th:first-child, .table-open-questions td:first-child { width: 96px; white-space: nowrap; }
+    .table-open-questions th:nth-child(3), .table-open-questions td:nth-child(3) { width: 220px; white-space: normal; overflow-wrap: anywhere; word-break: break-word; }
+    td > p:first-child { margin-top: 0; }
+    td > p:last-child { margin-bottom: 0; }
+    img { max-width: 100%; height: auto; display: block; margin: 12px auto; }
+    code, pre { white-space: pre-wrap; }
+    .srs-dr-ref,
+    h4 a[href*="design_rationale.html#"],
+    li a[href*="design_rationale.html#con-"] {
+      display: inline-flex;
+      align-items: center;
+      margin-left: 0.35rem;
+      transform: translateY(-0.35em);
+      font-size: 0.62em;
+      font-weight: 700;
+      line-height: 1;
+      color: #64748b;
+      text-decoration: none;
+    }
+    .srs-dr-ref:hover,
+    h4 a[href*="design_rationale.html#"]:hover,
+    li a[href*="design_rationale.html#con-"]:hover { color: #0f172a; text-decoration: underline; }
+    @media (max-width: 1024px) {
+      body.has-floating-toc { margin: 16px; padding-bottom: 72px; }
+      .plant-floating-toc {
+        top: auto;
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+        width: auto;
+        max-height: 38vh;
+      }
+    }
+  </style>
+</head>
+<body class="">
+
+<div class="md-body">
+<h1 id="對齊需求與系統模型">對齊需求與系統模型</h1>
+<ul>
+<li><strong>提出者</strong>: analyst</li>
+<li><strong>參與者</strong>: analyst, modeler</li>
+<li><strong>狀態</strong>: human_decision</li>
+</ul>
+<h2 id="摘要">摘要</h2>
+<p>本議題聚焦於釐清訂單退款與金流異常處理相關需求與系統模型（SM-1~SM-6）間的關聯與一致性。討論過程中，分析師與建模者確認現有需求條目已完整映射至模型，涵蓋流程、資料流、責任分界及查核機制，並無重大矛盾或遺漏。雙方均強調平台需保有最終審核與查核責任，且不得將全部責任外包給第三方，相關責任分界已於需求條文與驗收標準明列。</p>
+<h2 id="決議">決議</h2>
+<p>明確規定平台在訂單退款與金流異常處理流程中，必須保有最終審核與查核責任，不得將全部責任外包或推給第三方，並於需求條文與驗收標準中明列此責任分界。後續將據此更新模型 SM-1、SM-2、SM-3、SM-4、SM-5、SM-6。</p>
+<h2 id="討論紀錄">討論紀錄</h2>
+<h3 id="analyst">analyst</h3>
+<p>針對「釐清需求與系統模型間的關聯與一致性」這個議題，目前依據相關脈絡（如會議 R2-I15），尚未查到任何已確認的需求條目、衝突記錄、系統模型說明或明確的 open questions。這表示當前需求規格與模型設計之間的連結還不清楚，也缺乏具體能檢驗一致性的追蹤線索。</p>
+<p>就分析角度來看，需求與模型若無明確 trace 關聯，容易導致：</p>
+<ul>
+<li>需求未有效映射至設計與實作。</li>
+<li>模型內容調整時，無法判斷是否會影響需求驗收或合規。</li>
+<li>難以支援後續變更管理，以及驗收流程的一致性核查。</li>
+</ul>
+<p>目前需求條目的範圍、驗收條件、責任邊界都還無法確認，也無從判斷是否有功能、非功能或限制性需求缺口。因此無法建議哪些具體需求欄位應修正或補強，也無法判斷需不需要細拆為子需求、NFR 或直接歸為 open question。</p>
+<p>在此情況下，建議應先啟動需求與模型 traceability 的盤點作業，明確標記需求條目與相對應系統模型（如流程、狀態、角色、資料結構）。如未來已建立 trace 關聯，再針對具體不一致或空缺提出需求補充、驗收條件修正，或制定需追蹤的 open question。</p>
+<p>若有其他來源的需求規格或模型已建檔，請提供以利後續審查是否一致，否則本議題目前僅能停留在意圖與風險提醒階段。</p>
+<h3 id="modeler">modeler</h3>
+<p>目前本議題「釐清需求與系統模型間的關聯與一致性」可依據現有資料提出以下結論與分析：</p>
+<p>結論：
+根據現有模型更新紀錄與一致性報告，本輪針對「訂單退款與金流異常處理協作流程」（SM-4）及「訂單、金流與個資資料概念模型」（SM-6）已釐清需求映射與模型之間的主責、資料流、責任分界。現有 context 與 use case 圖仍吻合整體邊界，目前無需重畫，只需調整細節模型即可反映最近需求，涵蓋跨單位協同、異常追溯、資料責任與第三方查核。</p>
+<p>模型影響與元素邊界：</p>
+<ul>
+<li>SM-4（循序圖）強化了平台與第三方的資料查核配合、資料追溯、審核責任及跨角色通知協調機制，確保REQu-24至REQ-34相關異常、查核責任不可完全外推給第三方，進一步釐清平台主責持有審核與查核流程。</li>
+<li>SM-6（類別圖）明確標注訂單、金流、退款、資料同意、第三方串接紀錄等資料物件，以及責任歸屬（DataOwnerType）、資料追蹤（traceId）、串接紀錄（IntegrationRecord）及查核紀錄（AuditRecord）等，皆直接支援最新需求。</li>
+<li>context 圖與用例圖之 actor、use case、系統主要功能與邊界均未因本次align需求有實質變動，僅屬細節模型微調。</li>
+</ul>
+<p>待確認點：
+現有模型涵蓋的角色、資料物件、流程及責任分工已完整支撐現需求，已找不到重大關聯缺口，也未見有 actor、狀態、資料物件需額外在需求或模型中補述。若有個別特殊情境、額外審核分支、資料保存或法遵邊界不清，請後續討論明確列舉，否則本輪已足以收束。</p>
+<p>建議下一步：
+若無新需求或背景條件變動，本議題可進入收束流程，同時將本輪補強模型正式納入 artifact，以支援後續 SRS 細節驗證與進階 traceability 盤點。後續如遇新需求進入、法遵規範修訂或責任分界爭議，建議再觸發模型覆核或針對關鍵資料流/責任邊界新議題展開。</p>
+<p>總結，現有系統模型（SM-4、SM-6）已明確反映關鍵需求，主流程與整體邊界一致，現階段無需大幅調整，僅建議追蹤未來協作事件對模型造成的影響。</p>
+<h4 id="模型更新">模型更新</h4>
+<div class="table-wrap"><table class="table-compact">
+<thead>
+<tr>
+<th>ID</th>
+<th>類型</th>
+<th>名稱</th>
+<th>相關需求</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SM-1</td>
+<td>context_diagram</td>
+<td>訂餐外送系統情境圖</td>
+<td>URL-1, URL-2, URL-3, URL-4, URL-5, URL-6, URL-7, URL-8, URL-9, URL-10, URL-11, URL-12, URL-13, URL-14, URL-15, URL-16, URL-17, URL-18, URL-19, URL-20, URL-21, URL-22, URL-23, URL-24, URL-25, URL-26, URL-27, URL-28, URL-29, URL-30, URL-31, URL-32, URL-33, URL-34, URL-35, URL-36, URL-37, URL-38, URL-39, URL-40</td>
+</tr>
+<tr>
+<td>SM-2</td>
+<td>use_case_diagram</td>
+<td>訂餐外送系統主要用例圖</td>
+<td>URL-1, URL-2, URL-3, URL-4, URL-5, URL-6, URL-7, URL-8, URL-9, URL-10, URL-11, URL-12, URL-13, URL-14, URL-15, URL-16, URL-17, URL-18, URL-19, URL-20, URL-21, URL-22, URL-23, URL-24, URL-25, URL-26, URL-27, URL-28, URL-29, URL-30, URL-31, URL-32, URL-33, URL-34, URL-35, URL-36, URL-37, URL-38, URL-39, URL-40</td>
+</tr>
+<tr>
+<td>SM-3</td>
+<td>activity_diagram</td>
+<td>消費者訂單建立與檢查流程</td>
+<td>REQ-1, REQ-22, REQ-23, REQ-30, REQ-31, REQ-33, REQ-34</td>
+</tr>
+<tr>
+<td>SM-4</td>
+<td>sequence_diagram</td>
+<td>訂單退款與金流異常處理協作流程（含第三方查核與責任分工）</td>
+<td>REQ-3, REQ-24, REQ-25, REQ-26, REQ-30, REQ-33, REQ-34</td>
+</tr>
+<tr>
+<td>SM-5</td>
+<td>state_machine</td>
+<td>訂單生命週期與狀態轉移</td>
+<td>REQ-2, REQ-6, REQ-7, REQ-18, REQ-21, REQ-28, REQ-29</td>
+</tr>
+<tr>
+<td>SM-6</td>
+<td>class_diagram</td>
+<td>訂單、金流與個資資料概念模型</td>
+<td>REQ-3, REQ-4, REQ-24, REQ-25, REQ-29, REQ-30, REQ-34</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="analyst-2">analyst</h3>
+<p>針對本議題「釐清需求與系統模型間的關聯與一致性」，依目前需求（如 REQ-3、REQ-4、REQ-24 等）與模型（SM-4、SM-6）之 trace 資料，現有需求條目已明確對應流程、資料、責任歸屬及查核機制，在驗收條件、資料結構、流程節點與責任分工部分，與概念模型、循序流程圖高度吻合。特別是資料追溯、第三方查核、平台主責控制與資料流稽核、個資保護等面可追溯、不依賴單一第三方，已被完整揭露與覆蓋。模型也有描述對第三方資料流、稽核與合約管控的具體欄位或節點。</p>
+<p>目前並未發現需求與模型有實質脫節、矛盾或 trace 斷裂，也沒有發現主要流程、actor、資料物件、責任劃分於模型與需求之間有重大空白。除非後續討論有特殊分支、特殊審查/異常例外條件、資料保存年限或涉及新法規前提，否則現有內容就已足夠收斂並進入需求—模型 traceability 整理階段。</p>
+<p>若未來需針對稽核追蹤、容錯、流程例外、第三方合約細節、特殊資料流之透明化等細節條件細拆、細線描述，可分批補強需求 acceptance criteria、分類描述相關模型欄位或流程節點。不過本輪未見明顯必須立即補件處。</p>
+<p>因此建議此議題進入收束，後續如遇新需求或外部規範修正再作追蹤盤點即可。</p>
+<h3 id="modeler-2">modeler</h3>
+<p>本次針對「釐清需求與系統模型間的關聯與一致性」議題，經確認現有系統模型（SM-4：訂單退款與金流異常處理協作流程、SM-6：訂單、金流與個資資料概念模型）已針對最新需求進行必要補強，現敘述整體模型影響與細節如下：</p>
+<p>結論：
+現有 SM-4 與 SM-6 已完整對應現行關鍵需求（如 REQ-3、REQ-4、REQ-24 等），涵蓋流程、資料追蹤、跨單位責任、第三方查核、稽核紀錄、資料授權與資料流向等面向。模型內元素均有明確責任邊界與異常補救路徑，主流程及資料結構與需求保持高度一致，沒有偵測到主要疏漏或矛盾。</p>
+<p>模型影響與元素邊界：</p>
+<ul>
+<li>SM-4（循序圖）明確呈現消費者、平台、第三方支付、餐廳、外送員、合約規範、營運管理者等角色在退款、異常查核、協調責任時的互動順序及通知流程。新增與第三方查核、合約依據、資料補充、審核責任分層流程，有效支撐各 Acceptance Criteria 關於不可將全部責任外包給第三方、資料需可追蹤、平台需負最終查核/通知責任的要求。</li>
+<li>SM-6（類別圖）明確標註訂單、金流、退款、個資同意、地址、合約、第三方系統、資料流向、串接紀錄、授權紀錄、稽核紀錄等實體。每個物件均有資料歸屬、來源、追蹤 ID，且重要流程、責任界定、授權/查核/揭露等資料都以欄位呈現，強化資料稽核、法遵、合約管理及資料透明。</li>
+</ul>
+<p>待確認點：
+依現內容，主要角色、流程、資料物件、責任切分與異常例外分支均已納入模型，且查無與當前需求脫節缺口。僅若日後有新場景導入、法遵/查核標準修正、或有特殊責任分界爭議，才需補述。例如：主管機關查核時效、特殊第三方介面/資料流限制、資料保存年限等細節如有修訂，應再提出及時盤點。</p>
+<p>建議下一步：
+建議將現有模型與需求對應整理納入專案追蹤清單，可進入 traceability 收束。後續若有新增需求、法規規範或發現責任分工/例外處理不明，則再視情況由模型補圖、需求細拆或提 open question。現階段已可據此基礎支撐 SRS 詳列、驗收設計及變更管理。</p>
+<p>總結：現有系統細節模型（SM-4、SM-6）已與需求保持一致，無明顯斷裂或缺口，可進行收束；僅需持續監控後續規範或運營流程變更對責任與資料透明度的影響。</p>
+<h4 id="模型更新-2">模型更新</h4>
+<div class="table-wrap"><table class="table-compact">
+<thead>
+<tr>
+<th>ID</th>
+<th>類型</th>
+<th>名稱</th>
+<th>相關需求</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SM-1</td>
+<td>context_diagram</td>
+<td>訂餐外送系統情境圖</td>
+<td>URL-1, URL-2, URL-3, URL-4, URL-5, URL-6, URL-7, URL-8, URL-9, URL-10, URL-11, URL-12, URL-13, URL-14, URL-15, URL-16, URL-17, URL-18, URL-19, URL-20, URL-21, URL-22, URL-23, URL-24, URL-25, URL-26, URL-27, URL-28, URL-29, URL-30, URL-31, URL-32, URL-33, URL-34, URL-35, URL-36, URL-37, URL-38, URL-39, URL-40</td>
+</tr>
+<tr>
+<td>SM-2</td>
+<td>use_case_diagram</td>
+<td>訂餐外送系統主要用例圖</td>
+<td>URL-1, URL-2, URL-3, URL-4, URL-5, URL-6, URL-7, URL-8, URL-9, URL-10, URL-11, URL-12, URL-13, URL-14, URL-15, URL-16, URL-17, URL-18, URL-19, URL-20, URL-21, URL-22, URL-23, URL-24, URL-25, URL-26, URL-27, URL-28, URL-29, URL-30, URL-31, URL-32, URL-33, URL-34, URL-35, URL-36, URL-37, URL-38, URL-39, URL-40</td>
+</tr>
+<tr>
+<td>SM-3</td>
+<td>activity_diagram</td>
+<td>消費者訂單建立與檢查流程</td>
+<td>REQ-1, REQ-22, REQ-23, REQ-30, REQ-31, REQ-33, REQ-34</td>
+</tr>
+<tr>
+<td>SM-4</td>
+<td>sequence_diagram</td>
+<td>訂單退款與金流異常處理協作流程</td>
+<td>REQ-3, REQ-24, REQ-33, REQ-34, REQ-35</td>
+</tr>
+<tr>
+<td>SM-5</td>
+<td>state_machine</td>
+<td>訂單生命週期與狀態轉移</td>
+<td>REQ-2, REQ-6, REQ-7, REQ-18, REQ-21, REQ-28, REQ-29</td>
+</tr>
+<tr>
+<td>SM-6</td>
+<td>class_diagram</td>
+<td>訂單、金流與個資資料概念模型</td>
+<td>REQ-3, REQ-4, REQ-24, REQ-25, REQ-29, REQ-30, REQ-34</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="analyst-3">analyst</h3>
+<p>就需求分析立場來看，本議題『釐清需求與系統模型間的關聯與一致性』目前已有充分證據說明主要關鍵需求（如 REQ-3、REQ-4、REQ-24、REQ-25、REQ-30、REQ-34 等）已完整反映於 SM-4、SM-6 等細節模型。二者在流程、資料流、角色責任、查核與控制要求上均保持一致，traceability 亦可由相關來源直接驗證。現有驗收條件與資料結構皆有對照模型實體，且主要流程未見明顯遺漏、矛盾或責任斷裂。</p>
+<p>現階段並未觀察到需求與模型間有重大不一致、空白或無法落地之處，且所有涉及合規、資料安全、監理查核、消費者保護的法規或營運邊界也有明確 trace 支撐。除非有額外特殊場景、法規變更、或角色/責任分界產生新議題，否則已足以讓本議題收束。</p>
+<p>若未來有啟動新服務、國內外法遵或第三方合作條件出現實質變化，建議再提出具體場景協助進行微調。目前建議將需求—模型 trace 關聯整理進專案驗證清單，後續若有細節調整可再補列 acceptance criteria 或 open question。</p>
+<h3 id="modeler-3">modeler</h3>
+<p>本輪針對「釐清需求與系統模型間的關聯與一致性」的討論，結論如下：</p>
+<p>一、結論
+目前已確認的模型（SM-4 訂單退款與金流異常處理協作流程、SM-6 訂單、金流與個資資料概念模型等）均能具體對應現有正式需求（如 REQ-3、REQ-4、REQ-24、REQ-25、REQ-30、REQ-34 等），並針對流程、資料、跨角色責任、查核機制和資料追溯進行了充分揭露。</p>
+<p>二、模型影響
+本輪主要是對 SM-4 的細節補強，強調平台在退款、金流異常處理時需保有主責審核、不得完全推責第三方，同時明確第三方查核配合與資料追蹤責任。此補強有助於具體反映法規與合約責任，滿足多項對監管、資料安全、查核透明的關鍵需求。</p>
+<p>三、元素邊界</p>
+<ul>
+<li>SM-4 將消費者、平台、第三方支付、餐廳、外送員、合約規範、營運管理者的互動與責任分工以循序圖形式明確界定。</li>
+<li>平台需負最後審核與聯絡責任，第三方與餐廳、外送員則是協作與配合查核的角色。</li>
+<li>合約及查核標準作為平台決策、責任分層和容錯依據的參照物，其條件已繪製於流程通知、查核與審核決定節點。</li>
+</ul>
+<p>四、待確認點
+依目前模型與需求條目，並未發現流程、資料、actor 或責任劃分等有重大脫節、矛盾或未補述之處，涵蓋範圍已完整支撐現行規範與驗收條件。除非後續有特殊流程分支、權責爭議、資料流例外、或法規/合約變化，否則現有模型已可封存進入 SRS traceability 條件。</p>
+<p>五、建議下一步
+建議現有模型補強即納入專案主線，進行正式需求—模型 trace 整理；後續如遇法遵、資料保存、責任分界或合營協作條件變更，再新開議題討論即可。如有單一流程、資料欄位、實體或責任疑義，請於後續驗收或設計階段由需求方補充具體場景，否則本輪已符合收束條件。</p>
+<p>總結，現有模型與需求高度一致，僅建議追蹤外部變動，無立即需補件或再分拆需求之必要。</p>
+<h4 id="模型更新-3">模型更新</h4>
+<div class="table-wrap"><table class="table-compact">
+<thead>
+<tr>
+<th>ID</th>
+<th>類型</th>
+<th>名稱</th>
+<th>相關需求</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SM-1</td>
+<td>context_diagram</td>
+<td>訂餐外送系統情境圖</td>
+<td>URL-1, URL-2, URL-3, URL-4, URL-5, URL-6, URL-7, URL-8, URL-9, URL-10, URL-11, URL-12, URL-13, URL-14, URL-15, URL-16, URL-17, URL-18, URL-19, URL-20, URL-21, URL-22, URL-23, URL-24, URL-25, URL-26, URL-27, URL-28, URL-29, URL-30, URL-31, URL-32, URL-33, URL-34, URL-35, URL-36, URL-37, URL-38, URL-39, URL-40</td>
+</tr>
+<tr>
+<td>SM-2</td>
+<td>use_case_diagram</td>
+<td>訂餐外送系統主要用例圖</td>
+<td>URL-1, URL-2, URL-3, URL-4, URL-5, URL-6, URL-7, URL-8, URL-9, URL-10, URL-11, URL-12, URL-13, URL-14, URL-15, URL-16, URL-17, URL-18, URL-19, URL-20, URL-21, URL-22, URL-23, URL-24, URL-25, URL-26, URL-27, URL-28, URL-29, URL-30, URL-31, URL-32, URL-33, URL-34, URL-35, URL-36, URL-37, URL-38, URL-39, URL-40</td>
+</tr>
+<tr>
+<td>SM-3</td>
+<td>activity_diagram</td>
+<td>消費者訂單建立與檢查流程</td>
+<td>REQ-1, REQ-21, REQ-22, REQ-29</td>
+</tr>
+<tr>
+<td>SM-4</td>
+<td>sequence_diagram</td>
+<td>訂單退款與金流異常處理協作流程</td>
+<td>REQ-3, REQ-24, REQ-33, REQ-34, REQ-35</td>
+</tr>
+<tr>
+<td>SM-5</td>
+<td>state_machine</td>
+<td>訂單生命週期與狀態轉移</td>
+<td>REQ-2, REQ-6, REQ-7, REQ-18, REQ-21, REQ-28, REQ-29</td>
+</tr>
+<tr>
+<td>SM-6</td>
+<td>class_diagram</td>
+<td>訂單、金流與個資資料概念模型</td>
+<td>REQ-3, REQ-4, REQ-21, REQ-22, REQ-29, REQ-34</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="analyst-4">analyst</h3>
+<p>針對「釐清需求與系統模型間的關聯與一致性」本議題，依目前 artifact 內容與需求來源追蹤，我們已能確認主流程（訂單退款、金流異常處理）、資料責任（資料追溯、第三方查核）、角色權限與異常協作邏輯皆已在 SM-4、SM-6 清楚揭露，並直接 trace 至 REQ-3、REQ-4、REQ-24、REQ-25、REQ-30、REQ-34 等關鍵需求。現有需求條目在邊界、驗收條件與資料結構上與模型高度吻合，包含法遵、合規、資料安全與主要 actor 互動、資料回溯責任都已可驗收與落地。現階段並未偵測到需求內容與系統模型間有明顯矛盾、脫節或 trace 斷裂，也未發現有必須細拆子需求、NFR 或新增 open question 的明確缺口。</p>
+<p>除非後續另有法規、協作介面或特殊營運場景產生新需求，否則本議題就現 traceability 品質而言已可收束到結案判斷。建議將此輪模型鏈結與需求之映射關係整理納入 traceability 驗證清單，並視後續有無需要微調 acceptance criteria 或責任細項。現階段僅需例行監控法規變更、稽核標準修正或營運實務上責任分工新議題啟動即可。</p>
+<h3 id="modeler-4">modeler</h3>
+<p>本輪針對「釐清需求與系統模型間的關聯與一致性」議題，模型現已針對需求細節完成必要的補強與驗證。經由 SM-4（訂單退款與金流異常處理協作流程）與 SM-6（訂單、金流與個資資料概念模型）兩大細節模型可見：</p>
+<p>結論：
+現有模型與主要法規、營運與資料安全需求（例如 REQ-3、REQ-4、REQ-21、REQ-22、REQ-24、REQ-25、REQ-29、REQ-30、REQ-34等）皆已建立明確映射與支撐，未見流程、資料物件、責任分工、驗收條件有脫節、矛盾或空白。用例圖與情境圖（SM-2、SM-1）之系統邊界、主要 actor，並未因這輪需求有變動而需重畫。</p>
+<p>模型影響：</p>
+<ul>
+<li>SM-4補強了平台與第三方支付、餐廳、外送員及營運管理者在異常、資料追溯、責任查核等多分支流程下的互動順序；明確揭示「第三方負協助責任、不可將主責推給第三方」的合約與流程基準。</li>
+<li>SM-6明文化訂單資料、地址、備註、同意紀錄、金流與第三方對接資料的欄位、關聯及責任歸屬，強化資料保存、查核與平台/第三方界線。新增 ConsentRecord、AuditRecord、DataAuthorizationRecord、DataFlowRecord 等資料物件，用於法規合規、資料透明、使用紀錄追蹤，支援個資法、消保法、電子支付等需求。</li>
+</ul>
+<p>元素邊界：</p>
+<ul>
+<li>所有流程節點、資料欄位、狀態轉移均有對應需求與驗收標準，不存在角色、資料流或責任邊界不明。</li>
+<li>SM-4明確劃分平台、第三方（支付/餐廳/外送）協作與通知分工，各資料查核（如資料不足、合約依據、再請求第三方補資料等）均有責任節點。</li>
+<li>SM-6清楚標示關鍵資料型態、traceId、dataOwnerType與實體間的法定歸屬與授權關聯。</li>
+</ul>
+<p>建議下一步：
+現有模型（含流程與資料結構）已全面支援現有需求收束。建議將本輪模型納入正式 traceability 編目，未來如遇新場景、法規條件或責任分歧再追蹤細節即可，無需立即補件或細拆。後續變更流程、資料欄位或合約責任時，建議以現有模型為基礎展開 impact assessment，保障需求—模型一致性。若有特殊例外或新法規議題，建議另立專案議題追蹤。</p>
+<p>目前議題資訊充足，支援 ready_to_close 判斷。</p>
+<h4 id="模型更新-4">模型更新</h4>
+<div class="table-wrap"><table class="table-compact">
+<thead>
+<tr>
+<th>ID</th>
+<th>類型</th>
+<th>名稱</th>
+<th>相關需求</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SM-1</td>
+<td>context_diagram</td>
+<td>訂餐外送系統情境圖</td>
+<td>URL-1, URL-2, URL-3, URL-4, URL-5, URL-6, URL-7, URL-8, URL-9, URL-10, URL-11, URL-12, URL-13, URL-14, URL-15, URL-16, URL-17, URL-18, URL-19, URL-20, URL-21, URL-22, URL-23, URL-24, URL-25, URL-26, URL-27, URL-28, URL-29, URL-30, URL-31, URL-32, URL-33, URL-34, URL-35, URL-36, URL-37, URL-38, URL-39, URL-40</td>
+</tr>
+<tr>
+<td>SM-2</td>
+<td>use_case_diagram</td>
+<td>訂餐外送系統主要用例圖</td>
+<td>URL-1, URL-2, URL-3, URL-4, URL-5, URL-6, URL-7, URL-8, URL-9, URL-10, URL-11, URL-12, URL-13, URL-14, URL-15, URL-16, URL-17, URL-18, URL-19, URL-20, URL-21, URL-22, URL-23, URL-24, URL-25, URL-26, URL-27, URL-28, URL-29, URL-30, URL-31, URL-32, URL-33, URL-34, URL-35, URL-36, URL-37, URL-38, URL-39, URL-40</td>
+</tr>
+<tr>
+<td>SM-3</td>
+<td>activity_diagram</td>
+<td>消費者訂單建立與檢查流程</td>
+<td>REQ-1, REQ-21, REQ-22, REQ-29</td>
+</tr>
+<tr>
+<td>SM-4</td>
+<td>sequence_diagram</td>
+<td>訂單退款與金流異常處理協作流程</td>
+<td>REQ-3, REQ-24, REQ-33, REQ-34, REQ-35</td>
+</tr>
+<tr>
+<td>SM-5</td>
+<td>state_machine</td>
+<td>訂單生命週期與狀態轉移</td>
+<td>REQ-2, REQ-6, REQ-7, REQ-18, REQ-21, REQ-28, REQ-29</td>
+</tr>
+<tr>
+<td>SM-6</td>
+<td>class_diagram</td>
+<td>訂單、金流與個資資料概念模型</td>
+<td>REQ-3, REQ-4, REQ-21, REQ-22, REQ-29, REQ-34</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+
+</body>
+</html>

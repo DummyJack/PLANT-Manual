@@ -1,0 +1,386 @@
+[
+  {
+    "id": "SM-1",
+    "name": "訂餐外送系統情境圖",
+    "type": "context_diagram",
+    "plantuml": "@startuml\nleft to right direction\nactor \"消費者\" as Consumer\nactor \"外送員\" as Courier\nactor \"餐廳商家\" as Restaurant\nactor \"平台營運管理者\" as Operator\nrectangle \"訂餐外送系統\" as System\n\nConsumer --> System : 訂單建立、查詢、付款、退款、地址與個資管理、異常反映\nSystem --> Consumer : 訂單狀態通知、退款進度、餐廳資訊、付款安全揭示\n\nCourier --> System : 配送接單、路線查詢、收入查詢、異常回報\nSystem --> Courier : 配送通知、訂單詳情、薪資與規則揭示、即時支援\n\nRestaurant --> System : 菜單管理、訂單接收、缺貨/異常通知、分潤查詢\nSystem --> Restaurant : 訂單通知、外送員狀態、分潤與結帳資訊、申訴處理\n\nOperator --> System : 營運管理、報表查詢、規則調整、資料稽核、合規監控\nSystem --> Operator : 營運數據、異常警示、查核紀錄、合約/責任界定\n@enduml",
+    "image_path": "../models/訂餐外送系統情境圖.png",
+    "related_requirement_ids": [
+      "URL-1",
+      "URL-10",
+      "URL-11",
+      "URL-12",
+      "URL-13",
+      "URL-14",
+      "URL-15",
+      "URL-16",
+      "URL-17",
+      "URL-18",
+      "URL-19",
+      "URL-2",
+      "URL-20",
+      "URL-21",
+      "URL-22",
+      "URL-23",
+      "URL-24",
+      "URL-25",
+      "URL-26",
+      "URL-27",
+      "URL-28",
+      "URL-29",
+      "URL-3",
+      "URL-30",
+      "URL-31",
+      "URL-32",
+      "URL-33",
+      "URL-34",
+      "URL-35",
+      "URL-36",
+      "URL-37",
+      "URL-38",
+      "URL-39",
+      "URL-4",
+      "URL-40",
+      "URL-5",
+      "URL-6",
+      "URL-7",
+      "URL-8",
+      "URL-9"
+    ],
+    "description": "此情境圖用來釐清訂餐外送系統的系統邊界，明確呈現消費者、外送員、餐廳商家與平台營運管理者四大利害關係人，及其與系統間的主要資料流、事件流與責任互動。",
+    "source": ""
+  },
+  {
+    "id": "SM-2",
+    "name": "訂餐外送系統主要用例圖",
+    "type": "use_case_diagram",
+    "plantuml": "@startuml\nleft to right direction\n\nactor 消費者\nactor 外送員\nactor 餐廳商家\nactor 平台營運管理者\n\nrectangle \"訂餐外送系統\" {\n  usecase \"瀏覽餐廳與餐點\" as UC1\n  usecase \"建立與管理訂單\" as UC2\n  usecase \"付款與退款\" as UC3\n  usecase \"查詢訂單進度\" as UC4\n  usecase \"訂單異常申訴\" as UC5\n  usecase \"管理收餐地址與個人資料\" as UC6\n  usecase \"配送任務管理\" as UC7\n  usecase \"查詢配送路線與資訊\" as UC8\n  usecase \"配送收入與規則查詢\" as UC9\n  usecase \"外送異常支援\" as UC10\n  usecase \"菜單與商品管理\" as UC11\n  usecase \"訂單通知與出餐管理\" as UC12\n  usecase \"缺貨與取消處理\" as UC13\n  usecase \"商家申訴與權益維護\" as UC14\n  usecase \"分潤與結帳查詢\" as UC15\n  usecase \"營運報表與統計\" as UC16\n  usecase \"平台規則與價格調整\" as UC17\n  usecase \"平台安全與合規管理\" as UC18\n  usecase \"第三方串接與資料查核\" as UC19\n}\n\n消費者 --> UC1\n消費者 --> UC2\n消費者 --> UC3\n消費者 --> UC4\n消費者 --> UC5\n消費者 --> UC6\n\n外送員 --> UC7\n外送員 --> UC8\n外送員 --> UC9\n外送員 --> UC10\n\n餐廳商家 --> UC11\n餐廳商家 --> UC12\n餐廳商家 --> UC13\n餐廳商家 --> UC14\n餐廳商家 --> UC15\n\n平台營運管理者 --> UC15\n平台營運管理者 --> UC16\n平台營運管理者 --> UC17\n平台營運管理者 --> UC18\n平台營運管理者 --> UC19\n\n@enduml",
+    "image_path": "../models/訂餐外送系統主要用例圖.png",
+    "related_requirement_ids": [
+      "URL-1",
+      "URL-10",
+      "URL-11",
+      "URL-12",
+      "URL-13",
+      "URL-14",
+      "URL-15",
+      "URL-16",
+      "URL-17",
+      "URL-18",
+      "URL-19",
+      "URL-2",
+      "URL-20",
+      "URL-21",
+      "URL-22",
+      "URL-23",
+      "URL-24",
+      "URL-25",
+      "URL-26",
+      "URL-27",
+      "URL-28",
+      "URL-29",
+      "URL-3",
+      "URL-30",
+      "URL-31",
+      "URL-32",
+      "URL-33",
+      "URL-34",
+      "URL-35",
+      "URL-36",
+      "URL-37",
+      "URL-38",
+      "URL-39",
+      "URL-4",
+      "URL-40",
+      "URL-5",
+      "URL-6",
+      "URL-7",
+      "URL-8",
+      "URL-9"
+    ],
+    "description": "此用例圖用來釐清訂餐外送系統中消費者、外送員、餐廳商家與平台營運管理者等主要角色，與系統間的核心互動能力與責任分工，協助明確界定各角色可使用的系統功能。",
+    "text": [
+      {
+        "id": "UC1",
+        "actor": "消費者",
+        "name": "瀏覽餐廳與餐點",
+        "purpose": "讓消費者可以瀏覽平台上可供選擇的餐廳與其餐點資訊，作為下單前的查詢與比較依據。",
+        "related_requirement_ids": [
+          "URL-1",
+          "URL-4"
+        ],
+        "interface": "餐廳列表頁、餐廳詳細頁、餐點菜單頁"
+      },
+      {
+        "id": "UC2",
+        "actor": "消費者",
+        "name": "建立與管理訂單",
+        "purpose": "協助消費者建立新訂單、檢查訂單內容、修改或取消訂單，並管理歷史訂單紀錄。",
+        "related_requirement_ids": [
+          "URL-1",
+          "URL-22",
+          "URL-23",
+          "URL-30",
+          "URL-33"
+        ],
+        "interface": "訂單建立頁、訂單檢查頁、訂單明細頁、訂單歷史紀錄頁"
+      },
+      {
+        "id": "UC3",
+        "actor": "消費者",
+        "name": "付款與退款",
+        "purpose": "提供消費者選擇付款方式、完成付款、查詢退款進度與申請退款的功能，並保障金流安全。",
+        "related_requirement_ids": [
+          "URL-3",
+          "URL-34",
+          "URL-35",
+          "URL-36",
+          "URL-40",
+          "URL-5"
+        ],
+        "interface": "付款方式選擇頁、付款流程頁、退款進度查詢頁、退款申請頁"
+      },
+      {
+        "id": "UC4",
+        "actor": "消費者",
+        "name": "查詢訂單進度",
+        "purpose": "讓消費者即時查詢訂單處理、配送進度與預計送達時間。",
+        "related_requirement_ids": [
+          "URL-2"
+        ],
+        "interface": "訂單進度查詢頁、即時配送追蹤頁"
+      },
+      {
+        "id": "UC5",
+        "actor": "消費者",
+        "name": "訂單異常申訴",
+        "purpose": "讓消費者針對訂單遲到、缺漏、錯誤等異常情形提出申訴，並追蹤處理進度。",
+        "related_requirement_ids": [
+          "URL-2",
+          "URL-3"
+        ],
+        "interface": "訂單申訴頁、申訴進度查詢頁"
+      },
+      {
+        "id": "UC6",
+        "actor": "消費者",
+        "name": "管理收餐地址與個人資料",
+        "purpose": "讓消費者新增、編輯、刪除常用收餐地址，管理個人資料並設定隱私權限。",
+        "related_requirement_ids": [
+          "URL-22",
+          "URL-23",
+          "URL-31",
+          "URL-5"
+        ],
+        "interface": "地址管理頁、個人資料設定頁"
+      },
+      {
+        "id": "UC7",
+        "actor": "外送員",
+        "name": "配送任務管理",
+        "purpose": "協助外送員接收、管理、完成配送任務，並查閱任務詳情。",
+        "related_requirement_ids": [
+          "URL-6",
+          "URL-7"
+        ],
+        "interface": "配送任務列表頁、配送任務詳情頁"
+      },
+      {
+        "id": "UC8",
+        "actor": "外送員",
+        "name": "查詢配送路線與資訊",
+        "purpose": "讓外送員查詢最佳配送路線、取餐與送達資訊，提升配送效率。",
+        "related_requirement_ids": [
+          "URL-6"
+        ],
+        "interface": "外送員配送任務頁、取餐資訊頁、路線地圖頁"
+      },
+      {
+        "id": "UC9",
+        "actor": "外送員",
+        "name": "配送收入與規則查詢",
+        "purpose": "讓外送員查詢每次配送的收入明細、薪資計算、獎勵與罰則規則。",
+        "related_requirement_ids": [
+          "URL-8"
+        ],
+        "interface": "收入明細頁、薪資規則查詢頁"
+      },
+      {
+        "id": "UC10",
+        "actor": "外送員",
+        "name": "外送異常支援",
+        "purpose": "外送員遇到訂單異常、找不到人或需協助時，能快速聯絡平台取得即時支援。",
+        "related_requirement_ids": [
+          "URL-9"
+        ],
+        "interface": "外送員配送任務頁、配送狀態回報頁、異常回報頁"
+      },
+      {
+        "id": "UC11",
+        "actor": "餐廳商家",
+        "name": "菜單與商品管理",
+        "purpose": "讓餐廳商家管理菜單、商品上下架與價格調整，確保消費者看到正確資訊。",
+        "related_requirement_ids": [
+          "URL-16"
+        ],
+        "interface": "菜單管理頁、商品編輯頁"
+      },
+      {
+        "id": "UC12",
+        "actor": "餐廳商家",
+        "name": "訂單通知與出餐管理",
+        "purpose": "協助餐廳商家即時接收訂單通知、管理出餐流程並追蹤外送員到達狀態。",
+        "related_requirement_ids": [
+          "URL-17",
+          "URL-19"
+        ],
+        "interface": "訂單通知頁、出餐管理頁、外送員到達狀態頁"
+      },
+      {
+        "id": "UC13",
+        "actor": "餐廳商家",
+        "name": "缺貨與取消處理",
+        "purpose": "讓餐廳商家即時處理商品缺貨，通知消費者並協助更換或取消缺貨項目。",
+        "related_requirement_ids": [
+          "URL-28",
+          "URL-29"
+        ],
+        "interface": "缺貨處理頁、消費者通知頁、缺貨自動處理設定頁"
+      },
+      {
+        "id": "UC14",
+        "actor": "餐廳商家",
+        "name": "商家申訴與權益維護",
+        "purpose": "讓餐廳商家針對消費者臨時取消、評分不公等情形提出申訴，維護自身權益。",
+        "related_requirement_ids": [
+          "URL-18"
+        ],
+        "interface": "商家申訴頁、申訴進度查詢頁"
+      },
+      {
+        "id": "UC15",
+        "actor": "餐廳商家、平台營運管理者",
+        "name": "分潤與結帳查詢",
+        "purpose": "讓餐廳商家與平台營運管理者查詢分潤、抽成標準與結帳明細，確保收益透明。",
+        "related_requirement_ids": [
+          "URL-20",
+          "URL-21"
+        ],
+        "interface": "分潤查詢頁、結帳明細頁"
+      },
+      {
+        "id": "UC16",
+        "actor": "平台營運管理者",
+        "name": "營運報表與統計",
+        "purpose": "讓平台營運管理者查詢每日訂單量、交易金額、熱門時段等營運統計報表。",
+        "related_requirement_ids": [
+          "URL-11"
+        ],
+        "interface": "營運報表頁、統計分析頁"
+      },
+      {
+        "id": "UC17",
+        "actor": "平台營運管理者",
+        "name": "平台規則與價格調整",
+        "purpose": "讓平台營運管理者調整營運規則、價格與服務範圍，以因應經營需求。",
+        "related_requirement_ids": [
+          "URL-15"
+        ],
+        "interface": "規則設定頁、價格調整頁"
+      },
+      {
+        "id": "UC18",
+        "actor": "平台營運管理者",
+        "name": "平台安全與合規管理",
+        "purpose": "協助平台營運管理者管理用戶註冊、身份驗證、金流結算、資料安全與合規性。",
+        "related_requirement_ids": [
+          "URL-13",
+          "URL-31",
+          "URL-32",
+          "URL-38"
+        ],
+        "interface": "用戶管理頁、身份驗證管理頁、金流結算管理頁、資料安全設定頁"
+      },
+      {
+        "id": "UC19",
+        "actor": "平台營運管理者",
+        "name": "第三方串接與資料查核",
+        "purpose": "讓平台營運管理者管理與第三方餐飲、支付、配送系統的串接，並查核資料流向、用途與責任歸屬。",
+        "related_requirement_ids": [
+          "URL-24",
+          "URL-25",
+          "URL-26",
+          "URL-27",
+          "URL-37",
+          "URL-39"
+        ],
+        "interface": "第三方串接管理頁、資料查核頁、合約條款管理頁"
+      }
+    ],
+    "source": ""
+  },
+  {
+    "id": "SM-3",
+    "name": "消費者訂單建立與檢查流程",
+    "type": "activity_diagram",
+    "plantuml": "@startuml\nstart\n:選擇收餐地址（可從常用地址、或自動定位帶入）;\n:如需，新增、編輯或刪除常用地址;\n:填寫或編輯地址備註（如樓層、門牌、特殊說明）;\n:瀏覽餐廳與選擇餐點;\n:檢查餐點明細與金額;\n:進入最終訂單檢查畫面;\n:顯示外送地址、餐點、金額、備註;\n:允許於最終檢查畫面直接編輯地址、餐點、備註;\n:揭露個資蒐集告知、資料用途、第三方流向;\n:取得消費者同意並記錄;\nif (必要資訊皆已填寫且同意已取得?) then (是)\n  :選擇付款方式;\n  :顯示付款安全政策與個資保障措施;\n  if (資訊揭露合規?) then (是)\n    :消費者確認送出訂單;\n    stop\n  else (否)\n    :阻止交易並提示資訊不足;\n    stop\n  endif\nelse (否)\n  :提示補齊必要資訊或同意;\n  stop\nendif\n@enduml",
+    "image_path": "../models/消費者訂單建立與檢查流程.png",
+    "related_requirement_ids": [
+      "REQ-1",
+      "REQ-21",
+      "REQ-22",
+      "REQ-29"
+    ],
+    "description": "**用途**：釐清消費者於訂單建立流程中，如何選擇或管理多個收餐地址、利用自動定位、填寫地址備註，以及於最終檢查畫面揭露個資告知、用途與同意紀錄，確保流程合規且降低誤下單風險。\n**反映需求**：本圖支援 REQ-1（下單與餐廳瀏覽體驗）、REQ-21（多地址管理與自動定位填寫）、REQ-22（收餐地址詳細備註記錄）、REQ-29（個人資料處理告知、用途說明與同意紀錄）等需求面向。",
+    "source": "R4-M2"
+  },
+  {
+    "id": "SM-4",
+    "name": "訂單退款與金流異常協作責任分工流程",
+    "type": "sequence_diagram",
+    "plantuml": "@startuml\n' 訂單退款與金流異常處理協作流程（含第三方查核、責任分工與補救機制）\nactor 消費者\nparticipant \"訂餐外送平台\" as 平台\nparticipant \"第三方支付/串接系統\" as 第三方支付\nparticipant \"餐廳商家\" as 餐廳\nparticipant \"外送員\" as 外送員\nparticipant \"合作合約/查核規範\" as 合約規範\nparticipant \"平台營運管理者\" as 營運管理者\n\n== 訂單退款申請 ==\n消費者 -> 平台: 發起退款/金流異常申請\nactivate 平台\n\n平台 -> 平台: 驗證訂單與金流紀錄（含資料追溯鏈結）\n\nalt 訂單/金流異常\n    平台 -> 第三方支付: 查詢/請求退款或異常協調（要求提供完整金流追蹤資料與資料流向揭露）\n    activate 第三方支付\n    第三方支付 --> 平台: 回覆處理進度/結果（含資料追溯鏈結、資料流向、查核協助）\n    deactivate 第三方支付\n\n    alt 涉及餐點問題\n        平台 -> 餐廳: 通知退款/異常處理\n        activate 餐廳\n        餐廳 --> 平台: 回覆處理進度/說明\n        deactivate 餐廳\n    end\n\n    alt 涉及配送問題\n        平台 -> 外送員: 通知異常/協調處理\n        activate 外送員\n        外送員 --> 平台: 回覆處理進度/說明\n        deactivate 外送員\n    end\n\n    ' 平台查核第三方資料與責任歸屬\n    平台 -> 合約規範: 依合約/規範查核第三方資料流向、責任、容錯與稽核標準\n    合約規範 --> 平台: 提供查核依據/責任界定/容錯標準/資料稽核規範\n\n    ' 平台主責審核最終退款與責任歸屬（平台不可完全推責第三方）\n    平台 -> 平台: 審核最終退款/責任歸屬（平台保留主責，第三方僅協助）\n    平台 -> 消費者: 通知退款/異常處理進度與結果（含聯絡窗口、資料流向揭露）\n    \n    ' 若資料異常或查核需求\n    alt 發現資料異常或需查核\n        平台 -> 第三方支付: 請求配合查核/補充資料（依合約時效，須有查核紀錄）\n        第三方支付 --> 平台: 提供查核協助/補充資料（含存取紀錄、資料流向）\n        平台 -> 合約規範: 記錄查核過程與結果\n        合約規範 --> 平台: 查核紀錄/合規確認\n        平台 -> 營運管理者: 通知異常查核進度與結果\n        營運管理者 --> 平台: 查詢/確認查核紀錄\n        ' 第三方支付未依合約時效配合查核時的補救\n        alt 第三方支付未依時效配合\n            平台 -> 營運管理者: 通報第三方未配合查核\n            平台 -> 平台: 啟動內部升級與異常揭露流程\n            平台 -> 平台: 記錄補救行動與異常原因\n            平台 -> 營運管理者: 主動揭露異常原因與補救措施\n        end\n    end\nelse 無異常\n    平台 -> 消費者: 通知無異常/不符退款條件\nend\n\ndeactivate 平台\n@enduml",
+    "image_path": "../models/訂單退款與金流異常協作責任分工流程.png",
+    "related_requirement_ids": [
+      "REQ-3",
+      "REQ-24",
+      "REQ-33",
+      "REQ-34"
+    ],
+    "description": "**用途**：釐清訂餐外送平台於訂單退款與金流異常處理時，與消費者、第三方支付、餐廳、外送員、合約規範及營運管理者間的協作流程、責任分工、查核配合與補救機制。\n**反映需求**：本圖支援 REQ-3（訂單金流安全、退款與支付流程保障）、REQ-24（第三方對接訂單與金流查核配合）、REQ-33（金流與支付異常查核與協調處理）、REQ-34（金流資料追溯性與平台控制責任）等需求，明確呈現平台主責、第三方協助、查核流程、異常通報與補救行動。",
+    "source": "R5-M2"
+  },
+  {
+    "id": "SM-5",
+    "name": "訂單生命週期與狀態轉移",
+    "type": "state_machine",
+    "plantuml": "@startuml\nstate \"訂單建立中\" as Draft\nstate \"已成立待備餐\" as Placed\nstate \"備餐中\" as Preparing\nstate \"待外送員取餐\" as ReadyForPickup\nstate \"配送中\" as Delivering\nstate \"已送達\" as Delivered\nstate \"已完成\" as Completed\nstate \"訂單取消\" as Cancelled\nstate \"缺貨處理中\" as OutOfStockHandling\nstate \"異常處理中\" as ExceptionHandling\nstate \"申訴/暫緩損失歸屬\" as DisputePending\nstate \"退款中\" as Refunding\nstate \"已退款\" as Refunded\n\n[*] --> Draft : 建立訂單\nDraft --> Placed : 送出訂單並通過檢查\nPlaced --> Preparing : 餐廳接單\nPreparing --> ReadyForPickup : 餐點備妥\nReadyForPickup --> Delivering : 外送員取餐\nDelivering --> Delivered : 完成配送\nDelivered --> Completed : 訂單確認無異常\n\nPlaced --> OutOfStockHandling : 餐廳標記缺貨\nOutOfStockHandling --> Placed : 消費者選擇更換/保留\nOutOfStockHandling --> Cancelled : 消費者選擇取消或逾時未回應\n\nPlaced --> Cancelled : 消費者取消\nPreparing --> Cancelled : 消費者或餐廳取消\nReadyForPickup --> Cancelled : 消費者或餐廳取消\nDelivering --> Cancelled : 消費者取消（特殊情境）\n\nDelivered --> ExceptionHandling : 消費者申報異常（遲到/缺漏等）\nExceptionHandling --> DisputePending : 進入申訴或暫緩損失歸屬\nDisputePending --> Completed : 申訴結案/損失分攤決定\nExceptionHandling --> Completed : 異常處理結束\n\nCancelled --> Refunding : 已付款需退款\nRefunding --> Refunded : 退款完成\nExceptionHandling --> Refunding : 決議退款\n\nCompleted --> [*]\nRefunded --> [*]\nCancelled --> [*]\n@enduml",
+    "image_path": "../models/訂單生命週期與狀態轉移.png",
+    "related_requirement_ids": [
+      "REQ-2",
+      "REQ-6",
+      "REQ-7",
+      "REQ-18",
+      "REQ-21",
+      "REQ-28",
+      "REQ-29"
+    ],
+    "description": "**用途**：釐清訂單在訂餐外送系統中的完整生命週期，明確界定從建立、備餐、配送、異常、缺貨、申訴、取消、退款到結案等狀態及其轉移規則，支援異常處理、缺貨分支與暫緩損失歸屬等例外情境。\n**反映需求**：本狀態機支援 REQ-2（訂單進度查詢與異常反映）、REQ-6（配送路線與訂單詳情導引）、REQ-7（異常情境造成損失的減緩機制）、REQ-18（訂單詳細資訊與到達狀態查詢）、REQ-21（訂單處理與結帳金額一致性）、REQ-28（缺貨通知與消費者選擇處理機制）、REQ-29（缺貨處理流程標準與損失歸屬機制）等需求所述之訂單狀態、異常分支與責任分工。",
+    "source": "R1-M2"
+  },
+  {
+    "id": "SM-6",
+    "name": "訂單、金流與資料責任追蹤模型",
+    "type": "class_diagram",
+    "plantuml": "@startuml\nskinparam classAttributeIconSize 0\n\n' 主要資料物件\nclass 訂單 {\n  +orderId: UUID\n  +consumerId: UUID\n  +restaurantId: UUID\n  +deliveryAddressId: UUID\n  +orderStatus: OrderStatus\n  +totalAmount: Decimal\n  +createdAt: DateTime\n  +updatedAt: DateTime\n  +dataOwnerType: DataOwnership\n  +sourceSystem: String\n  +consentRecordId: UUID\n  +note: String\n}\n\nclass 訂單明細 {\n  +orderItemId: UUID\n  +orderId: UUID\n  +productId: UUID\n  +productName: String\n  +quantity: Int\n  +unitPrice: Decimal\n  +lineTotal: Decimal\n}\n\nclass 金流交易紀錄 {\n  +transactionId: UUID\n  +orderId: UUID\n  +amount: Decimal\n  +currency: String\n  +transactionType: TransactionType\n  +status: TransactionStatus\n  +createdAt: DateTime\n  +updatedAt: DateTime\n  +dataOwnerType: DataOwnership\n  +sourceSystem: String\n  +traceId: String\n  +auditRecordId: UUID\n  +responsibleParty: String\n  +auditRight: Boolean\n  +traceChain: String\n  +thirdPartyCooperation: Boolean\n  +platformControlStatus: PlatformControlStatus\n  +remediationActionId: UUID\n  +thirdPartyAuditStatus: ThirdPartyAuditStatus\n  +platformDisclosureStatus: PlatformDisclosureStatus\n  +platformFinalReview: Boolean\n  +remediationDisclosureId: UUID\n  +paymentProviderType: PaymentProviderType\n  +platformAuditTraceable: Boolean\n  +contractId: UUID\n  +faultToleranceStandardId: UUID\n  +dataFlowDirection: DataFlowDirection\n  +auditAccessLogId: UUID\n}\n\nclass 退款紀錄 {\n  +refundId: UUID\n  +orderId: UUID\n  +amount: Decimal\n  +status: RefundStatus\n  +requestedAt: DateTime\n  +completedAt: DateTime\n  +dataOwnerType: DataOwnership\n  +sourceSystem: String\n  +traceId: String\n  +auditRecordId: UUID\n  +responsibleParty: String\n  +auditRight: Boolean\n  +traceChain: String\n  +thirdPartyCooperation: Boolean\n  +platformControlStatus: PlatformControlStatus\n  +remediationActionId: UUID\n  +thirdPartyAuditStatus: ThirdPartyAuditStatus\n  +platformDisclosureStatus: PlatformDisclosureStatus\n  +platformFinalReview: Boolean\n  +remediationDisclosureId: UUID\n  +paymentProviderType: PaymentProviderType\n  +platformAuditTraceable: Boolean\n  +contractId: UUID\n  +faultToleranceStandardId: UUID\n  +dataFlowDirection: DataFlowDirection\n  +auditAccessLogId: UUID\n}\n\nclass 異常事件 {\n  +exceptionId: UUID\n  +relatedTransactionId: UUID\n  +relatedRefundId: UUID\n  +exceptionType: ExceptionType\n  +reportedAt: DateTime\n  +status: ExceptionStatus\n  +responsibleParty: String\n  +platformControlStatus: PlatformControlStatus\n  +remediationActionId: UUID\n  +platformDisclosureStatus: PlatformDisclosureStatus\n  +disclosureTimestamp: DateTime\n}\n\nclass 補救行動 {\n  +remediationActionId: UUID\n  +actionType: RemediationActionType\n  +initiatedBy: String\n  +initiatedAt: DateTime\n  +status: RemediationStatus\n  +description: String\n  +disclosureStatus: PlatformDisclosureStatus\n  +disclosureTimestamp: DateTime\n}\n\nclass 稽核紀錄 {\n  +auditId: UUID\n  +targetType: String\n  +targetId: UUID\n  +action: String\n  +performedBy: UUID\n  +performedAt: DateTime\n  +result: String\n  +sourceSystem: String\n  +traceId: String\n  +responsibleParty: String\n  +auditRight: Boolean\n  +platformAuditTraceable: Boolean\n  +faultToleranceStandardId: UUID\n}\n\nclass 第三方系統 {\n  +systemId: UUID\n  +systemName: String\n  +systemType: ThirdPartySystemType\n}\n\nclass 合約紀錄 {\n  +contractId: UUID\n  +partyA: String\n  +partyB: String\n  +effectiveDate: Date\n  +expiryDate: Date\n  +dataScope: String\n  +auditRight: Boolean\n  +revenueShareRule: String\n  +faultToleranceStandardId: UUID\n  +dataAuditStandardId: UUID\n  +dataAuditStandard: String\n  +responsibilityAssignment: String\n  +thirdPartyAuditRight: Boolean\n  +dataFlowDirection: DataFlowDirection\n}\n\nclass 授權紀錄 {\n  +authorizationId: UUID\n  +objectType: String\n  +objectId: UUID\n  +grantedTo: String\n  +grantedAt: DateTime\n  +purpose: String\n  +scope: String\n  +consentId: UUID\n  +contractId: UUID\n  +responsibleParty: String\n  +auditRight: Boolean\n}\n\nclass 資料流紀錄 {\n  +flowId: UUID\n  +objectType: String\n  +objectId: UUID\n  +fromSystem: String\n  +toSystem: String\n  +flowType: String\n  +createdAt: DateTime\n  +traceId: String\n  +responsibleParty: String\n  +auditRight: Boolean\n  +traceChain: String\n  +thirdPartyCooperation: Boolean\n  +contractId: UUID\n  +dataFlowDirection: DataFlowDirection\n}\n\nclass 同意紀錄 {\n  +consentRecordId: UUID\n  +subjectId: UUID\n  +objectType: String\n  +objectId: UUID\n  +purpose: String\n  +grantedAt: DateTime\n  +expiredAt: DateTime\n  +disclosureContent: String\n  +disclosureTimestamp: DateTime\n  +isWithdrawn: Boolean\n  +withdrawnAt: DateTime\n}\n\nclass 容錯與稽核標準 {\n  +faultToleranceStandardId: UUID\n  +description: String\n  +quantitativeCriteria: String\n  +applicableScope: String\n  +auditMechanism: String\n  +effectiveDate: Date\n  +expiryDate: Date\n}\n\nclass 稽核存取紀錄 {\n  +auditAccessLogId: UUID\n  +accessedObjectType: String\n  +accessedObjectId: UUID\n  +accessedBy: String\n  +accessedAt: DateTime\n  +accessType: AuditAccessType\n  +sourceSystem: String\n  +contractId: UUID\n}\n\n' 新增：資料揭露紀錄，支援同意、揭露、查核可追溯性\nclass 資料揭露紀錄 {\n  +disclosureId: UUID\n  +objectType: String\n  +objectId: UUID\n  +disclosedTo: String\n  +disclosureContent: String\n  +disclosureTimestamp: DateTime\n  +purpose: String\n  +consentRecordId: UUID\n  +contractId: UUID\n  +responsibleParty: String\n}\n\n' 狀態與型別\nenum OrderStatus {\n  Draft\n  Submitted\n  Paid\n  Preparing\n  Delivering\n  Delivered\n  Cancelled\n  Refunding\n  Refunded\n  Exception\n}\n\nenum TransactionType {\n  Payment\n  Refund\n  Adjustment\n}\n\nenum TransactionStatus {\n  Pending\n  Completed\n  Failed\n  Cancelled\n}\n\nenum RefundStatus {\n  Requested\n  Processing\n  Completed\n  Failed\n}\n\nenum DataOwnership {\n  Platform\n  ThirdParty\n}\n\nenum ThirdPartySystemType {\n  Payment\n  Restaurant\n  Delivery\n}\n\nenum ExceptionType {\n  PaymentFailure\n  RefundDelay\n  DuplicateCharge\n  DataMismatch\n  ThirdPartyUnresponsive\n}\n\nenum ExceptionStatus {\n  Reported\n  Investigating\n  Resolved\n  Escalated\n}\n\nenum PlatformControlStatus {\n  FullControl\n  ThirdPartyPending\n  EscalatedToAuthority\n  RemediationInProgress\n  Closed\n}\n\nenum RemediationActionType {\n  NotifyAuthority\n  InternalEscalation\n  Compensation\n  DataCorrection\n  ThirdPartyCoordination\n}\n\nenum RemediationStatus {\n  Initiated\n  InProcess\n  Completed\n  Failed\n}\n\nenum ThirdPartyAuditStatus {\n  NotRequested\n  Requested\n  InProcess\n  Completed\n  Refused\n}\n\nenum PlatformDisclosureStatus {\n  NotDisclosed\n  Disclosed\n  DisclosedToAuthority\n  DisclosedToUser\n}\n\nenum PaymentProviderType {\n  Platform\n  ThirdParty\n}\n\nenum DataFlowDirection {\n  PlatformToThirdParty\n  ThirdPartyToPlatform\n  Internal\n}\n\nenum AuditAccessType {\n  Read\n  Write\n  Update\n  Delete\n  Export\n}\n\n' 關聯\n訂單 \"1\" *-- \"0..*\" 訂單明細 : contains\n訂單 \"1\" o-- \"0..*\" 金流交易紀錄 : generates\n訂單 \"1\" o-- \"0..*\" 退款紀錄 : triggers\n訂單 --> 同意紀錄 : requiresConsent\n訂單 --> 資料揭露紀錄 : discloses\n金流交易紀錄 --> TransactionType\n金流交易紀錄 --> TransactionStatus\n金流交易紀錄 --> 稽核紀錄 : auditedBy\n金流交易紀錄 --> 第三方系統 : flowsTo\n金流交易紀錄 --> 資料流紀錄 : flows\n金流交易紀錄 --> 合約紀錄 : governedBy\n金流交易紀錄 --> 授權紀錄 : authorizedBy\n金流交易紀錄 --> 補救行動 : remediatedBy\n金流交易紀錄 --> PlatformControlStatus\n金流交易紀錄 --> 異常事件 : exceptionOf\n金流交易紀錄 --> ThirdPartyAuditStatus\n金流交易紀錄 --> PlatformDisclosureStatus\n金流交易紀錄 --> 補救行動 : remediationDisclosure\n金流交易紀錄 --> PaymentProviderType\n金流交易紀錄 --> 稽核紀錄 : platformAudit\n金流交易紀錄 --> DataOwnership\n金流交易紀錄 --> 合約紀錄 : contract\n金流交易紀錄 --> 容錯與稽核標準 : faultToleranceStandard\n金流交易紀錄 --> 稽核存取紀錄 : accessLog\n金流交易紀錄 --> 資料揭露紀錄 : discloses\n退款紀錄 --> RefundStatus\n退款紀錄 --> 稽核紀錄 : auditedBy\n退款紀錄 --> 第三方系統 : flowsTo\n退款紀錄 --> 資料流紀錄 : flows\n退款紀錄 --> 合約紀錄 : governedBy\n退款紀錄 --> 授權紀錄 : authorizedBy\n退款紀錄 --> 補救行動 : remediatedBy\n退款紀錄 --> PlatformControlStatus\n退款紀錄 --> 異常事件 : exceptionOf\n退款紀錄 --> ThirdPartyAuditStatus\n退款紀錄 --> PlatformDisclosureStatus\n退款紀錄 --> 補救行動 : remediationDisclosure\n退款紀錄 --> PaymentProviderType\n退款紀錄 --> 稽核紀錄 : platformAudit\n退款紀錄 --> DataOwnership\n退款紀錄 --> 合約紀錄 : contract\n退款紀錄 --> 容錯與稽核標準 : faultToleranceStandard\n退款紀錄 --> 稽核存取紀錄 : accessLog\n退款紀錄 --> 資料揭露紀錄 : discloses\n異常事件 --> ExceptionType\n異常事件 --> ExceptionStatus\n異常事件 --> 補救行動 : remediatedBy\n異常事件 --> PlatformControlStatus\n異常事件 --> PlatformDisclosureStatus\n異常事件 --> 補救行動 : remediationDisclosure\n異常事件 --> 資料揭露紀錄 : discloses\n稽核紀錄 --> 金流交易紀錄 : audits\n稽核紀錄 --> 退款紀錄 : audits\n稽核紀錄 --> 合約紀錄 : audits\n稽核紀錄 --> 資料流紀錄 : audits\n稽核紀錄 --> 容錯與稽核標準 : faultToleranceStandard\n稽核紀錄 --> 資料揭露紀錄 : auditsDisclosure\n合約紀錄 --> 第三方系統 : governs\n合約紀錄 --> DataOwnership : defines\n合約紀錄 --> 稽核紀錄 : governs\n合約紀錄 --> 金流交易紀錄 : governs\n合約紀錄 --> 退款紀錄 : governs\n合約紀錄 --> 授權紀錄 : governs\n合約紀錄 --> 資料流紀錄 : governs\n合約紀錄 --> 容錯與稽核標準 : definesFaultTolerance\n合約紀錄 --> 稽核存取紀錄 : governsAccessLog\n合約紀錄 --> 資料揭露紀錄 : governsDisclosure\n授權紀錄 --> 合約紀錄 : basedOn\n授權紀錄 --> 資料流紀錄 : logs\n資料流紀錄 --> 第三方系統 : to\n資料流紀錄 --> 合約紀錄 : governedBy\n資料流紀錄 --> 容錯與稽核標準 : faultToleranceStandard\n資料流紀錄 --> 稽核存取紀錄 : accessLog\n資料流紀錄 --> 資料揭露紀錄 : discloses\n補救行動 --> 異常事件 : forException\n補救行動 --> 金流交易紀錄 : forTransaction\n補救行動 --> 退款紀錄 : forRefund\n補救行動 --> PlatformDisclosureStatus\n同意紀錄 --> 訂單 : forOrder\n同意紀錄 --> 授權紀錄 : logs\n同意紀錄 --> 資料揭露紀錄 : logsDisclosure\n稽核存取紀錄 --> 合約紀錄 : contract\n資料揭露紀錄 --> 合約紀錄 : governedBy\n資料揭露紀錄 --> 同意紀錄 : basedOnConsent\n@enduml",
+    "image_path": "../models/訂單金流與資料責任追蹤模型.png",
+    "related_requirement_ids": [
+      "REQ-3",
+      "REQ-24",
+      "REQ-29",
+      "REQ-30",
+      "REQ-34"
+    ],
+    "description": "**用途**：本圖用於釐清訂單、金流、資料流、授權、同意紀錄、第三方串接紀錄、查核紀錄等資料物件間的關聯、責任歸屬與查核權限，支援資料追溯、合規查核與平台責任界定。\n**反映需求**：本模型支撐 REQ-3（訂單金流安全、退款與支付流程保障）、REQ-24（第三方對接訂單與金流查核配合）、REQ-29（個人資料處理告知、用途說明與同意紀錄）、REQ-30（資料流、授權與訂單紀錄稽核與即時查核）、REQ-34（金流資料追溯性與平台控制責任）等需求面向。",
+    "source": "R5-M2"
+  }
+]

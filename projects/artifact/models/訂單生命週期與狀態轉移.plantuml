@@ -1,0 +1,45 @@
+@startuml
+state "訂單建立中" as Draft
+state "已成立待備餐" as Placed
+state "備餐中" as Preparing
+state "待外送員取餐" as ReadyForPickup
+state "配送中" as Delivering
+state "已送達" as Delivered
+state "已完成" as Completed
+state "訂單取消" as Cancelled
+state "缺貨處理中" as OutOfStockHandling
+state "異常處理中" as ExceptionHandling
+state "申訴/暫緩損失歸屬" as DisputePending
+state "退款中" as Refunding
+state "已退款" as Refunded
+
+[*] --> Draft : 建立訂單
+Draft --> Placed : 送出訂單並通過檢查
+Placed --> Preparing : 餐廳接單
+Preparing --> ReadyForPickup : 餐點備妥
+ReadyForPickup --> Delivering : 外送員取餐
+Delivering --> Delivered : 完成配送
+Delivered --> Completed : 訂單確認無異常
+
+Placed --> OutOfStockHandling : 餐廳標記缺貨
+OutOfStockHandling --> Placed : 消費者選擇更換/保留
+OutOfStockHandling --> Cancelled : 消費者選擇取消或逾時未回應
+
+Placed --> Cancelled : 消費者取消
+Preparing --> Cancelled : 消費者或餐廳取消
+ReadyForPickup --> Cancelled : 消費者或餐廳取消
+Delivering --> Cancelled : 消費者取消（特殊情境）
+
+Delivered --> ExceptionHandling : 消費者申報異常（遲到/缺漏等）
+ExceptionHandling --> DisputePending : 進入申訴或暫緩損失歸屬
+DisputePending --> Completed : 申訴結案/損失分攤決定
+ExceptionHandling --> Completed : 異常處理結束
+
+Cancelled --> Refunding : 已付款需退款
+Refunding --> Refunded : 退款完成
+ExceptionHandling --> Refunding : 決議退款
+
+Completed --> [*]
+Refunded --> [*]
+Cancelled --> [*]
+@enduml

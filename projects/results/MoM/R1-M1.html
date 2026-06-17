@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>R1-M1</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, "Noto Sans TC", sans-serif; margin: 24px; }
+    body.has-floating-toc { margin-right: 292px; }
+    .md-body { max-width: 1200px; margin: 0 auto; }
+    .plant-floating-toc {
+      position: fixed;
+      top: 24px;
+      right: 24px;
+      z-index: 20;
+      width: 236px;
+      max-height: calc(100vh - 48px);
+      overflow-y: auto;
+      scrollbar-width: none;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.96);
+      box-shadow: 0 14px 35px rgba(15, 23, 42, 0.12);
+      padding: 10px;
+    }
+    .plant-floating-toc::-webkit-scrollbar { display: none; }
+    .plant-floating-toc__title { margin: 0 0 6px; min-height: 20px; font-size: 13px; font-weight: 700; color: #1e293b; }
+    .plant-floating-toc__title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      list-style: none;
+      user-select: none;
+    }
+    .plant-floating-toc__title::-webkit-details-marker { display: none; }
+    .plant-floating-toc__title::after {
+      content: "收起";
+      padding: 2px 0;
+      color: #64748b;
+      font-size: 11px;
+      font-weight: 650;
+    }
+    .plant-floating-toc:not([open]) {
+      width: auto;
+      overflow: visible;
+      padding: 8px 10px;
+    }
+    .plant-floating-toc:not([open]) .plant-floating-toc__title { margin: 0; }
+    .plant-floating-toc:not([open]) .plant-floating-toc__title::after { content: "目錄"; }
+    .plant-floating-toc__items { display: flex; flex-direction: column; gap: 2px; }
+    .plant-floating-toc__link {
+      display: block;
+      border-radius: 7px;
+      padding: 6px 8px;
+      color: #475569;
+      font-size: 12px;
+      line-height: 1.35;
+      text-decoration: none;
+    }
+    .plant-floating-toc__link:hover { background: #f1f5f9; color: #0f172a; }
+    .plant-floating-toc__link.is-active {
+      background: #e5e7eb;
+      color: #1f2937;
+      font-weight: 700;
+    }
+    .plant-floating-toc__link--level-3 { padding-left: 18px; color: #64748b; }
+    .plant-floating-toc__link--level-4,
+    .plant-floating-toc__link--level-5,
+    .plant-floating-toc__link--level-6 { padding-left: 28px; color: #64748b; }
+    .table-wrap { width: 100%; overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; table-layout: fixed; margin: 12px 0; }
+    th, td { border: 1px solid #d0d0d0; padding: 8px; text-align: left; vertical-align: top; }
+    .table-compact th, .table-compact td { white-space: normal; overflow-wrap: anywhere; word-break: break-word; }
+    .table-readable th, .table-readable td { white-space: normal; overflow-wrap: anywhere; word-break: break-word; }
+    .table-traceability { table-layout: fixed; }
+    .table-traceability th:first-child, .table-traceability td:first-child { width: 128px; white-space: nowrap; }
+    .table-traceability th:nth-child(2), .table-traceability td:nth-child(2) { width: auto; }
+    .table-traceability th:nth-child(3), .table-traceability td:nth-child(3) { width: 260px; white-space: normal; overflow-wrap: anywhere; word-break: normal; }
+    .table-traceability td:nth-child(3) a { display: inline-block; margin: 0 4px 4px 0; white-space: nowrap; }
+    .dr-trace-feedback-table { table-layout: fixed; width: 100%; }
+    .dr-trace-feedback-table th,
+    .dr-trace-feedback-table td { white-space: normal; overflow-wrap: anywhere; word-break: break-word; }
+    .dr-trace-feedback-table th:nth-child(1), .dr-trace-feedback-table td:nth-child(1) { width: 72px; }
+    .dr-trace-feedback-table th:nth-child(2), .dr-trace-feedback-table td:nth-child(2) { width: 120px; }
+    .dr-trace-feedback-table th:nth-child(3), .dr-trace-feedback-table td:nth-child(3) { width: 190px; }
+    .dr-trace-source-chip {
+      display: inline-block;
+      margin: 0 4px 4px 0;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: #eef2f7;
+      color: #475569;
+      font-size: 0.86em;
+      line-height: 1.45;
+      white-space: nowrap;
+    }
+    .table-user-requirements th:first-child, .table-user-requirements td:first-child { width: 96px; white-space: nowrap; }
+    .table-user-requirements th:nth-child(2), .table-user-requirements td:nth-child(2),
+    .table-user-requirements th:nth-child(4), .table-user-requirements td:nth-child(4) { width: 180px; }
+    .table-open-questions th:first-child, .table-open-questions td:first-child { width: 96px; white-space: nowrap; }
+    .table-open-questions th:nth-child(3), .table-open-questions td:nth-child(3) { width: 220px; white-space: normal; overflow-wrap: anywhere; word-break: break-word; }
+    td > p:first-child { margin-top: 0; }
+    td > p:last-child { margin-bottom: 0; }
+    img { max-width: 100%; height: auto; display: block; margin: 12px auto; }
+    code, pre { white-space: pre-wrap; }
+    .srs-dr-ref,
+    h4 a[href*="design_rationale.html#"],
+    li a[href*="design_rationale.html#con-"] {
+      display: inline-flex;
+      align-items: center;
+      margin-left: 0.35rem;
+      transform: translateY(-0.35em);
+      font-size: 0.62em;
+      font-weight: 700;
+      line-height: 1;
+      color: #64748b;
+      text-decoration: none;
+    }
+    .srs-dr-ref:hover,
+    h4 a[href*="design_rationale.html#"]:hover,
+    li a[href*="design_rationale.html#con-"]:hover { color: #0f172a; text-decoration: underline; }
+    @media (max-width: 1024px) {
+      body.has-floating-toc { margin: 16px; padding-bottom: 72px; }
+      .plant-floating-toc {
+        top: auto;
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+        width: auto;
+        max-height: 38vh;
+      }
+    }
+  </style>
+</head>
+<body class="">
+
+<div class="md-body">
+<h1 id="釐清系統邊界與責任">釐清系統邊界與責任</h1>
+<ul>
+<li><strong>提出者</strong>: mediator</li>
+<li><strong>參與者</strong>: mediator, 消費者, 外送員, 平台營運管理者, 餐廳商家, analyst</li>
+<li><strong>狀態</strong>: agreed</li>
+</ul>
+<h2 id="摘要">摘要</h2>
+<p>本議題聚焦於解決平台訂單流程、資訊揭露、責任分工等多方需求衝突。消費者、外送員、餐廳商家及平台營運管理者均強調資訊透明、流程簡潔、責任明確與異常處理彈性。經討論後，針對七項主要衝突，已依據各方回饋採納具體解法，兼顧操作體驗、合規性與營運彈性。各方關切已獲平衡，決議內容可作為後續需求落實依據。</p>
+<h2 id="決議">決議</h2>
+<p>本次會議決議採用 conflict report 中 7 筆既有推薦解法處理需求衝突：1. 訂單檢查流程將預設提供必須檢查資訊，選填項目如備註置於明顯位置但不強制填寫，以兼顧正確性與流程簡潔。2. 退款與協助流程以自動化為主，遇異常時強制專人介入並明確揭示聯絡窗口。3. 透明資訊需求將依角色分開揭露，明確查詢邊界，避免資料混用。4. 申訴與例外情境將先行規則梳理，明確定義後再規劃技術與制度。5. 第三方資料揭露採條件邏輯，主動揭露資料流與用途，兼顧合規與彈性。6. 第三方合作將依能力與風險分層控管，搭配內部審查機制。7. 異常查核與平台責任分層處理，兼顧驗收一致性與彈性。上述決議將作為後續需求分析與系統設計依據。</p>
+<h2 id="討論紀錄">討論紀錄</h2>
+<h3 id="cr-1">CR-1</h3>
+<h4 id="消費者">消費者</h4>
+<p>消費者強調下單前必須看到明確且完整的訂單內容（如外送地址、備註、餐點、金額等），但流程需簡潔，不希望被強迫填寫額外欄位。對於將重點檢查資訊預設顯示、選填項目不強制填寫的方案可接受，反對多層提醒或強制填寫，認為會影響體驗。</p>
+<h4 id="平台營運管理者">平台營運管理者</h4>
+<p>平台營運管理者建議採用主要資訊必須確認、不強迫填寫額外欄位的方案，認為可降低客服申訴與誤操作，同時保留訂單重要細節易於查驗。</p>
+<h4 id="餐廳商家">餐廳商家</h4>
+<p>餐廳商家表示雖不直接參與下單檢查，但流程簡化、能降低消費者誤下單對商家有利。</p>
+<h4 id="analyst">Analyst</h4>
+<p>Analyst 建議優先採用將檢查步驟分為預設必填資料、選填項目可展開的方式，認為此方案兼顧資訊完整性與操作流暢性，能同時滿足主要使用者、營運與合規需求。</p>
+<h3 id="cr-2">CR-2</h3>
+<h4 id="消費者-2">消費者</h4>
+<p>消費者表示遇到問題時希望有人協助，流程需簡單。一般退款可自動推送進度，但若訂單出問題或超時，必須能主動聯絡專人協助，且通知要明確。反對僅有自動訊息卻無後續處理。</p>
+<h4 id="平台營運管理者-2">平台營運管理者</h4>
+<p>平台營運管理者認為自動化退款流程可減少人工資源負擔，但在特殊狀況下需強制開啟人工協助，對金流安全、責任切分與服務品質都有幫助。</p>
+<h4 id="analyst-2">Analyst</h4>
+<p>Analyst 建議採用自動推送退款進度，異常時強制專人介入並明確揭示聯絡窗口，認為此方案可兼顧消費者需求與平台營運成本。</p>
+<h3 id="cr-3">CR-3</h3>
+<h4 id="外送員">外送員</h4>
+<p>外送員強調需即時看到每筆送單後的收入，系統規則必須明確，收入規則與餐廳分潤抽成需分開揭露，避免資訊混淆與外洩。</p>
+<h4 id="平台營運管理者-3">平台營運管理者</h4>
+<p>平台營運管理者認為資訊揭露必須分角色分區，防止機敏資訊散漏與無謂糾紛，易於合規。</p>
+<h4 id="餐廳商家-2">餐廳商家</h4>
+<p>餐廳商家要求平台分潤、抽成資訊公開透明且穩定，不能與外送員規則混在一起，便於預估收入與合作規劃。</p>
+<h4 id="analyst-3">Analyst</h4>
+<p>Analyst 建議將外送員與餐廳分潤/薪資資訊分拆不同揭露區塊，認為此舉可維持資訊分界，減少資料混用與權限誤用風險。</p>
+<h3 id="cr-4">CR-4</h3>
+<h4 id="平台營運管理者-4">平台營運管理者</h4>
+<p>平台營運管理者認為損失分攤與申訴流程需有標準流程並公開，涵蓋餐廳保護機制與例外狀況申訴門檻，並強調條件彈性與制度化。</p>
+<h4 id="餐廳商家-3">餐廳商家</h4>
+<p>餐廳商家強調需有申訴及保護機制、標準流程公開，不能讓所有損失都由餐廳承擔，只要流程設計有明確例外、公開申訴方式即可接受。</p>
+<h4 id="analyst-4">Analyst</h4>
+<p>Analyst 建議設計標準流程並公開，同時涵蓋餐廳保護機制與例外狀況申訴門檻，認為現有方案已符合雙方需求。</p>
+<h3 id="cr-5">CR-5</h3>
+<h4 id="消費者-3">消費者</h4>
+<p>消費者強調不能接受個資外洩或資料未經同意被用於其他用途，要求明確揭露政策並可選擇同意，否則不會繼續使用。</p>
+<h4 id="平台營運管理者-5">平台營運管理者</h4>
+<p>平台營運管理者認為必須清楚讓消費者看到所有個資流向與同意流程，並可因應法規要求彈性調整，不能有模糊地帶。</p>
+<h4 id="analyst-5">Analyst</h4>
+<p>Analyst 建議針對不同場景設定揭露、同意與第三方透明邏輯，認為此方案最能保證法規合規與彈性應對。</p>
+<h3 id="cr-6">CR-6</h3>
+<h4 id="平台營運管理者-6">平台營運管理者</h4>
+<p>平台營運管理者認為第三方合作資格、查核需責任明確，異常資訊能追溯，避免誤判與損失，支持條件型情境授權與分級查核。</p>
+<h4 id="餐廳商家-4">餐廳商家</h4>
+<p>餐廳商家表示只要平台能穩定配合規範、責任明確，異常資訊能追溯，依推薦方案可接受。</p>
+<h4 id="analyst-6">Analyst</h4>
+<p>Analyst 建議條件型情境授權與分級查核，認為可有效區分責任與資料保護層級。</p>
+<h3 id="cr-7">CR-7</h3>
+<h4 id="平台營運管理者-7">平台營運管理者</h4>
+<p>平台營運管理者強調金流異常查核需有查核、即時補救、防責任模糊，分層機制有助合規與即時反應。</p>
+<h4 id="餐廳商家-5">餐廳商家</h4>
+<p>餐廳商家表示只要異常資訊能追溯、避免誤判與損失，依推薦方案可接受。</p>
+<h4 id="analyst-7">Analyst</h4>
+<p>Analyst 建議異常分類處理與責任層級追溯，認為分層機制有助合規與即時反應。</p>
+<h3 id="總結">總結</h3>
+<p>本次會議針對七項需求衝突，逐一討論各利害關係人觀點，並就每項衝突確認可行解法。多數議題均採用推薦方案，例如：將訂單檢查步驟分為預設必填資料、選填項目可展開（選項 B）；自動推送退款進度，異常時強制專人介入並明確揭示聯絡窗口（選項 A）；外送員與餐廳分潤/薪資資訊分拆不同揭露區塊（選項 A）；設計標準流程並公開，同時涵蓋餐廳保護機制與例外狀況申訴門檻（選項 A）；針對不同場景設定揭露、同意與第三方透明邏輯（選項 A）；條件型情境授權與分級查核（選項 A）；異常分類處理與責任層級追溯（選項 A）。各方對於資訊透明、流程簡化、責任明確及合規彈性均有共識，細部差異可於後續需求撰寫階段細化，不影響本輪核心方案結論。</p>
+</div>
+
+</body>
+</html>
