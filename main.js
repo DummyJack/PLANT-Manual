@@ -408,7 +408,11 @@ function manifestFileList(manifest, key) {
       .sort((left, right) => left.version - right.version);
     const maxVersion = versioned.length ? Math.max(...versioned.map((item) => item.version)) : -1;
     return versioned
-      .filter((item) => (key === "conflict_reports_initial" ? item.version < maxVersion : item.version > 0))
+      .filter((item) =>
+        key === "conflict_reports_initial"
+          ? versioned.length === 1 || item.version < maxVersion
+          : item.version > 0
+      )
       .map(({ file, version }) => {
         return {
           ...file,
