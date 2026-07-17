@@ -442,6 +442,7 @@ function createFileLink(file) {
 
 function syncFileList(list, files) {
   if (!files.length) {
+    removeAdjacentFileListSeparator(list);
     list.remove();
     return;
   }
@@ -450,6 +451,21 @@ function syncFileList(list, files) {
     return;
   }
   renderFileList(list, files);
+}
+
+function removeAdjacentFileListSeparator(list) {
+  const next = list.nextSibling;
+  if (next?.nodeType === Node.TEXT_NODE && /^\s*、/.test(next.textContent || "")) {
+    next.textContent = (next.textContent || "").replace(/^\s*、\s*/, "");
+    if (!next.textContent) next.remove();
+    return;
+  }
+
+  const previous = list.previousSibling;
+  if (previous?.nodeType === Node.TEXT_NODE && /、\s*$/.test(previous.textContent || "")) {
+    previous.textContent = (previous.textContent || "").replace(/、\s*$/, "");
+    if (!previous.textContent) previous.remove();
+  }
 }
 
 function renderFileList(list, files) {
