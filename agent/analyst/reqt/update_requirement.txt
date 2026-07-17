@@ -197,15 +197,15 @@ Quality Attributes:
   "current_URL": [
     {
       "id": "URL-1",
-      "text": "消費者能完成線上訂餐",
-      "stakeholder": "消費者",
+      "text": "使用者能完成資料提交",
+      "stakeholder": "使用者",
       "source": "initial"
     }
   ],
   "current_REQ": [],
   "scope": {
     "in_scope": [
-      "線上訂餐"
+      "線上服務管理"
     ],
     "out_of_scope": []
   },
@@ -224,14 +224,11 @@ Quality Attributes:
 
 # Action Boundary
 - action=update_requirement
-- mode=create
-- create：根據 current_URL 建立初步 REQ-*。
-- update：根據 current_URL 與 current_REQ 更新 REQ-*；若有清楚未覆蓋內容，新增 REQ。
-- 本 action 只負責 URL / User Requirements → REQ，不修單一議題、不更新 draft、不跑衝突辨識。
+- 本 action 只生成 REQ、remove_REQ 與 reason；coverage 由下一階段根據已配置的正式 REQ ID 處理。
+- mode=create；create 建立初步 REQ-*，update 更新既有 REQ-* 並補清楚未覆蓋內容。
 - 若發現單一 REQ 需要拆分功能、品質或限制，或需要合併/調整粒度，只標記為後續 refine_requirement 的清理對象；不要在本 action 內做議題式精修。
 - 明確且有來源支持的 NFR 直接寫成 type=non-functional；只有 metric、validation、適用範圍、FR/NFR priority 或品質取捨需要決策時，才留作 open_questions、risks 或後續會議。
-- 不直接更新 artifact；runtime 會驗證 requirement_update 後才寫入 artifact.REQ / artifact.coverage。
-- 最外層只能輸出 requirement_update。
+- runtime 會先驗證並寫入 artifact.REQ，再獨立建立 artifact.coverage。
 - update 模式若發現既有多筆 REQ 其實只是同一能力、同一限制或同一品質面向的細節拆分，請保留最合適的一筆既有 REQ id，將來源合併到該 REQ.source，並在 remove_REQ 列出被合併移除的舊 REQ id。
 
 # Input
@@ -274,18 +271,18 @@ Quality Attributes:
 - 每筆 REQ 只能表達一種主要性質：functional、non-functional 或 constraint。
 - 若來源同時包含系統能力、品質要求與限制，且各自可獨立驗收或追蹤，請拆成多筆 REQ；不是因 URL 筆數拆分。
 - 若品質或限制只是該功能的驗收條件，且不能獨立追蹤，可保留在 acceptance_criteria，不必拆。
-- 若多個來源使用相同名詞、資料物件或功能名稱，但系統責任、業務目的、觸發情境、受影響角色或完成邊界不同，應拆成不同 REQ；不得只因共同名詞而合併成泛化 description。
-- 若多個來源描述的是相同系統責任、相同業務目的、相同主要角色與相同可驗收結果，即使措辭不同，也應合併或更新同一筆 REQ；不得因來源句數不同而機械式拆成多筆。
+- 若多個來源使用相同名詞、資料物件或功能名稱，但系統責任、業務目的、觸發情境、受影響使用者群體或完成邊界不同，應拆成不同 REQ；不得只因共同名詞而合併成泛化 description。
+- 若多個來源描述的是相同系統責任、相同業務目的、相同主要使用者群體與相同可驗收結果，即使措辭不同，也應合併或更新同一筆 REQ；不得因來源句數不同而機械式拆成多筆。
 - 明確且有來源支持的 non-functional 需求應直接寫入 type=non-functional，不要只因為它是 NFR 就留待會議。
 - NFR 只有在 metric、validation、適用範圍或 FR/NFR priority 需要決策，或會造成品質/成本/設計/模型取捨時，才放入 open_questions、risks 或正式會議處理。
-- title 是 brief description：用短詞概括需求核心，不寫完整句；title 應命名系統能力、限制、品質屬性或政策本體，不用利害關係人角色作為開頭。
-- 若需求只是在描述某角色提出的目標，角色資訊放在 description、source 或 trace，不放在 title 前綴。
+- title 是 brief description：用短詞概括需求核心，不寫完整句；title 應命名系統能力、限制、品質屬性或政策本體，不用利害關係人名稱作為開頭。
+- 若需求只是在描述某利害關係人提出的目標，該資訊放在 description、source 或 trace，不放在 title 前綴。
 - priority 只用於 functional 與 non-functional 需求，討論 FR/NFR 的實作、品質或版本優先順序；constraint 是限制或底線，不做 priority 取捨，也不要輸出 priority。
 - functional / non-functional 的 priority 只使用 must、should、could；沒有足夠依據就省略。
 - description 是正式需求敘述，應以系統可履行的行為、限制或品質要求撰寫。
 - description 必須寫成可直接放入 SRS 的完整需求敘述；不得只寫功能名稱、短摘要、會議結論或「系統應提供...功能」這類空泛句。
-- description 應在一段文字中交代：適用情境或觸發條件、主要使用者或受影響角色、系統責任、必要資訊或處理內容，以及可驗證的完成邊界。若某項沒有來源支持，省略該項，不得臆測。
-- description 應在來源支持範圍內盡可能具體完整；不得為了增加細節而加入來源未支持的功能、流程、資料欄位、角色、權限、例外處理或驗收條件。
+- description 應在一段文字中交代：適用情境或觸發條件、主要使用者或受影響使用者群體、系統責任、必要資訊或處理內容，以及可驗證的完成邊界。若某項沒有來源支持，省略該項，不得臆測。
+- description 應在來源支持範圍內盡可能具體完整；不得為了增加細節而加入來源未支持的功能、流程、資料欄位、使用者群體、權限、例外處理或驗收條件。
 - description 說明系統責任與完成結果；具體可測試條件、輸入輸出檢查、狀態驗證、錯誤處理驗收方式應放入 acceptance_criteria，不要全部塞進 description。
 - 若來源暗示某細節但不足以正式寫入 description，應將該細節寫入 assumptions、risks 或 open_questions，而不是在 description 中用模糊語氣包裝。
 - functional description 應清楚描述系統在什麼情境下為誰完成什麼業務結果；例外處理、通知內容、資料揭露、狀態更新或權限邊界若有來源支持，應寫入同一段 description 或 acceptance_criteria。
@@ -302,46 +299,36 @@ Quality Attributes:
 
 # Generation Rules
 - 只回傳本次新增或需要更新的 REQ；已完整且未變更的既有 REQ 不要重複回傳。
+- 本階段不輸出 coverage。
 - REQ title 必須是需求本體名稱，聚焦系統能力、限制或品質面向；不要把 current_URL 的 stakeholder 名稱放在 title 開頭。
 - reason 只用一句話說明本次整理結果。
 
 # Output JSON
 {
-  "requirement_update": {
-    "REQ": [
-      {
-        "type": "functional | non-functional | constraint",
-        "id": "既有 REQ-*；新增時省略或留空",
-        "title": "短標題",
-        "description": "系統應...",
-        "priority": "functional / non-functional 才填 must | should | could；constraint 不填",
-        "category": "non-functional 才填 ISO/IEC 25010 品質特性",
-        "metric": "non-functional 才填從 acceptance_criteria 或需求內容萃取出的可觀察或可測量條件",
-        "validation": "non-functional 才填依 Requirement Validation 判斷的可執行驗證方式",
-        "source": ["URL-1", "R1-M1"],
-        "acceptance_criteria": [],
-        "rationale": "為何需要此需求",
-        "dependencies": [],
-        "risks": [],
-        "assumptions": []
-      }
-    ],
-  "remove_REQ": ["update 模式才可填；列出已被合併進其他 REQ 的舊 REQ-*"],
-    "coverage": [
-      {
-        "source_id": "URL-1 或 R1-M1",
-        "status": "covered | needs_clarification | assumption | risk | excluded",
-        "covered_by": ["REQ-1"],
-        "reason": "為何已覆蓋或為何暫不能形成 REQ"
-      }
-    ],
-    "reason": "一句說明"
-  }
+  "REQ": [
+    {
+      "type": "functional | non-functional | constraint",
+      "id": "既有 REQ-*；新增時省略或留空",
+      "title": "短標題",
+      "description": "系統應...",
+      "priority": "functional / non-functional 才填 must | should | could；constraint 不填",
+      "category": "non-functional 才填 ISO/IEC 25010 品質特性",
+      "metric": "non-functional 才填可觀察或可測量條件",
+      "validation": "non-functional 才填可執行驗證方式",
+      "source": ["URL-1", "R1-M1"],
+      "acceptance_criteria": [],
+      "rationale": "為何需要此需求",
+      "dependencies": [],
+      "risks": [],
+      "assumptions": []
+    }
+  ],
+  "remove_REQ": [],
+  "reason": "一句說明"
 }
 
 # Forbidden Output
 - 不輸出 Markdown 說明。
 - 不輸出 draft_plan、scope_updates、conflicts 或 system_models。
-- 不輸出 artifact 全文。
-- 不輸出舊格式，例如最外層直接使用 REQ。
+- 不輸出 coverage；coverage 由下一階段獨立處理。
 - 不從 feedback、system_models 或 discussion 單獨創造 stakeholder 未支持的新 REQ。

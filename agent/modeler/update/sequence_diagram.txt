@@ -114,17 +114,15 @@ sequenceDiagram
 
 # Action Boundary
 - action=modeler.update_model
-- 本 action 只修訂一個既有 system model JSON。
-- 不產生 model_plan。
-- 不更新 REQ、URL、scope、feedback 或 draft。
-- 不裁決需求衝突。
+- 本 action 根據更新後的需求輸入修訂一個既有 system model JSON。
+- system model JSON 包含模型名稱、diagram type、PlantUML、related_requirement_ids 與說明欄位。
 - artifact 寫回由 runtime 負責。
 
 # Current PlantUML
 @startuml
-actor 消費者
-participant 訂餐系統
-消費者 -> 訂餐系統: 提交訂單
+actor 使用者
+participant 服務管理系統
+使用者 -> 服務管理系統: 提交資料
 @enduml
 
 # Input
@@ -132,8 +130,8 @@ participant 訂餐系統
 [
   {
     "id": "URL-1",
-    "text": "消費者能完成線上訂餐",
-    "stakeholder": "消費者",
+    "text": "使用者能完成資料提交",
+    "stakeholder": "使用者",
     "source": "initial"
   }
 ]
@@ -143,14 +141,14 @@ participant 訂餐系統
 {
   "scope": {
     "in_scope": [
-      "線上訂餐"
+      "線上服務管理"
     ]
   },
   "feedback": {}
 }
 
 
-本專案限制：一張圖聚焦一個主要情境流程；lifeline 使用需求層級角色/系統，不要放入低階 service/database 實作。
+本專案限制：一張圖聚焦一個主要情境流程；lifeline 使用需求層級 actor/系統，不要放入低階 service/database 實作。
 sequence_diagram 只描述一個互動情境的訊息順序；不要同時塞入多個不相關流程，也不要把資料結構或狀態機畫成訊息序列。
 同一個參與者、系統或外部服務只能有一條 lifeline；若多筆需求指向同一參與者，必須合併成同一 participant，不得重複畫同名或同義 lifeline。
 
@@ -177,6 +175,9 @@ sequence_diagram 只描述一個互動情境的訊息順序；不要同時塞入
 - **反映需求**：說明此圖支撐哪些需求面向或已存在的 REQ-* / FR-*；只能使用已存在的需求 ID 或需求面向，不得虛構。
 - description 只能描述圖中已呈現的內容，不得加入新需求；不要輸出 **讀圖重點** 或 **限制**。
 
+# Output
+輸出 schema 如下：
+
 # Output JSON
 {"name": "簡短直觀的模型名稱", "type": "sequence_diagram", "plantuml": "@startuml\n...\n@enduml", "related_requirement_ids": ["REQ-1"], "description": "**用途**：...\n**反映需求**：..."}
 
@@ -184,6 +185,5 @@ sequence_diagram 只描述一個互動情境的訊息順序；不要同時塞入
 - 不輸出 Markdown 說明。
 - 不輸出 model_plan。
 - 不輸出多個模型。
-- 不輸出 artifact 全文。
 - 不因格式整理改變原圖需求語意。
 - 不新增未被需求輸入支持的 actor、use case、流程、狀態、message 或資料物件。

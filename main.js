@@ -326,9 +326,25 @@ async function loadFileManifest() {
       const files = manifestFileList(manifest, key);
       syncFileList(list, files);
     });
+    syncLatestDraftLinks(manifest);
   } catch {
     // Keep the static fallback links when the manifest is unavailable.
   }
+}
+
+function syncLatestDraftLinks(manifest) {
+  const drafts = Array.isArray(manifest.drafts) ? manifest.drafts : [];
+  const latest = drafts
+    .map((file) => ({
+      file,
+      version: Number(String(file.label || file.href || "").match(/draft_v(\d+)/i)?.[1] ?? -1),
+    }))
+    .filter((item) => item.version >= 0)
+    .sort((left, right) => right.version - left.version)[0]?.file;
+  if (!latest?.href) return;
+  document.querySelectorAll("[data-latest-draft]").forEach((link) => {
+    link.href = latest.href;
+  });
 }
 
 function manifestFileList(manifest, key) {
@@ -487,6 +503,10 @@ fileModal?.addEventListener("close", syncModalLock);
 
 function isImageFile(href) {
   return /\.(png|jpe?g|webp|gif)$/i.test(href);
+}
+
+function isPdfFile(href) {
+  return /\.pdf(?:[?#].*)?$/i.test(href);
 }
 
 function isPlantUmlFile(href) {
@@ -1086,6 +1106,11 @@ async function previewFile(file, sourceButton, previewContent) {
       return;
     }
 
+    if (isPdfFile(href) || fileName.toLowerCase().endsWith(".pdf")) {
+      renderPdfPreview(href, previewContent);
+      return;
+    }
+
     const response = await fetch(href);
     if (!response.ok) {
       throw new Error(`HTTP ${response.status}`);
@@ -1129,6 +1154,17 @@ function renderHtmlPreview(href, previewContent = filePreviewContent) {
   const frame = document.createElement("iframe");
   frame.src = href;
   frame.title = "HTML file preview";
+  previewContent.appendChild(frame);
+}
+
+function renderPdfPreview(href, previewContent = filePreviewContent) {
+  if (!previewContent) return;
+
+  previewContent.className = "file-preview-content pdf";
+  previewContent.textContent = "";
+  const frame = document.createElement("iframe");
+  frame.src = href;
+  frame.title = "PDF file preview";
   previewContent.appendChild(frame);
 }
 

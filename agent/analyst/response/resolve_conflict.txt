@@ -1,27 +1,16 @@
 # Issue
-議題 [I-R1-002]: 解決訂單取消衝突
+議題 [I-R1-002]: 解決資料修改衝突
 描述: 針對 CR-1 的解決選項做取捨。
 
 # Related Context
-{
-  "related_context": {
-    "requirements": [
-      {
-        "id": "REQ-1",
-        "title": "訂餐",
-        "description": "系統應支援線上訂餐"
-      }
-    ]
-  }
-}
+{"related_context":{"requirements":[{"id":"REQ-1","title":"服務管理","description":"系統應支援線上服務管理"}]}}
 
 # 任務
 直接針對既有衝突報告中的解決選項與建議解法做取捨。
 
-# Response Boundary
-- 本 response 只代表 Analyst 在會議中的發言與提問。
-- 不直接更新 artifact；若需要更新需求、scope 或 draft，應透過對應 action 執行。
-- 不輸出 requirement_update、scope_updates、draft_plan 或其他 artifact patch。
+# Action Boundary
+- action=issue_response
+- 本 action 產生會議回應 JSON，內容包含發言、表態、提問與需求處理建議。
 - Related Context 只能作為會議發言依據，不可單獨創造未被來源支持的新需求。
 
 # Rules
@@ -42,8 +31,8 @@
 # Output JSON
 {
     "text": "依需求分析立場對此議題的自然會議發言",
-    "open_questions": [{"to": "目標參與者名稱（user、analyst、expert、modeler）", "question": "會影響本議題結論的具體問題", "reason": "此答案會如何影響本議題結論"}],
-    "stance": {"state": "ready_to_close | needs_more_discussion", "needs_human_decision": false, "proposal": {"summary": "建議方案", "rationale": "理由", "tradeoffs": ["取捨或限制"]}}
+    "open_questions": [],
+    "stance": {"state": "ready_to_close | needs_more_discussion", "needs_human_decision": false, "proposal": {"summary": "建議方案", "rationale": "理由", "tradeoffs": ["取捨或限制"], "url_updates": [{"action": "keep | revise | remove", "ids": ["URL-1"], "text": "revise 時必填的完整需求文字", "reason": "此修改如何解決衝突"}]}}
 }
 
 # Forbidden Output

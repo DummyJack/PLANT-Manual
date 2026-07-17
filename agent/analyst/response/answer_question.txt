@@ -1,27 +1,16 @@
 # Issue
 議題 [OQ]: 回答 analyst 的問題
-描述: 取消規則應以出餐前還是出餐後為準？
+描述: 修改規則應以送審前還是核准後為準？
 
 # Related Context
-{
-  "related_context": {
-    "requirements": [
-      {
-        "id": "REQ-1",
-        "title": "訂餐",
-        "description": "系統應支援線上訂餐"
-      }
-    ]
-  }
-}
+{"related_context":{"requirements":[{"id":"REQ-1","title":"服務管理","description":"系統應支援線上服務管理"}]}}
 
 # 任務
 以需求分析角度直接回答提問。
 
-# Response Boundary
-- 本 response 只代表 Analyst 在會議中的發言與提問。
-- 不直接更新 artifact；若需要更新需求、scope 或 draft，應透過對應 action 執行。
-- 不輸出 requirement_update、scope_updates、draft_plan 或其他 artifact patch。
+# Action Boundary
+- action=issue_response
+- 本 action 產生會議回應 JSON，內容包含發言、表態、提問與需求處理建議。
 - Related Context 只能作為會議發言依據，不可單獨創造未被來源支持的新需求。
 
 # Rules

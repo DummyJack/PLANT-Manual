@@ -42,47 +42,15 @@ For early requirements modeling:
 | Infrastructure | Deployment Diagram |
 
 # 任務
-
 分析需求輸入與現有模型，決定本輪 system_modeling 是否需要建立或更新 high-value system model。
 
+# Action Boundary
+- action=modeler.plan_system_modeling
+- 本 action 規劃本輪 system_modeling 的 model_targets。
+- model_targets 指定要 create 或 update 的 system model 類型、名稱、理由與需求來源。
+
 # 建模情境
-{
-  "issue": {
-    "id": "I-R1-001",
-    "title": "訂單狀態規則是否一致",
-    "category": "clarify_requirement",
-    "description": "消費者、餐廳與外送員對訂單取消條件的理解是否一致？",
-    "meeting_id": "R1-M1"
-  },
-  "scenario": "訂餐外送系統",
-  "stakeholders": [
-    {
-      "name": "消費者",
-      "type": "primary_user",
-      "text": []
-    }
-  ],
-  "URL": [
-    {
-      "id": "URL-1",
-      "text": "消費者能完成線上訂餐",
-      "stakeholder": "消費者",
-      "source": "initial"
-    }
-  ],
-  "REQ": [],
-  "scope": {
-    "in_scope": [
-      "線上訂餐"
-    ],
-    "out_of_scope": []
-  },
-  "feedback": {},
-  "open_questions": [],
-  "current_models": [],
-  "model_revision_context": {},
-  "requirement_source": "URL"
-}
+{"issue":{"id":"I-R1-001","title":"資料修改規則是否一致","category":"clarify_requirement","description":"使用者、審核人員與管理者對資料修改條件的理解是否一致？","meeting_id":"R1-M1"},"scenario":"線上服務管理系統","stakeholders":[{"name":"使用者","type":"primary_user","text":[]}],"URL":[{"id":"URL-1","text":"使用者能完成資料提交","stakeholder":"使用者","source":"initial"}],"REQ":[],"scope":{"in_scope":["線上服務管理"],"out_of_scope":[]},"feedback":{},"open_questions":[],"current_models":[],"model_revision_context":{},"requirement_source":"URL"}
 
 - model_targets：需處理的模型目標；同一 type 可有多張模型。
 - modeling_phase 控制本輪產圖時機、偏好的圖型與最大數量；必須遵守 context.modeling_policy.allowed_types 與 max_targets。
@@ -121,7 +89,7 @@ For early requirements modeling:
 - 若 detail 圖已經涵蓋多個不相關情境，應 create 新的聚焦圖或 update 後縮小範圍，不要把所有情境塞進同一張圖。
 - 圖型選擇優先順序：
   1. 若需求重點是狀態、生命週期、狀態轉移、完成/取消/失敗/審核中/待補件/已結案等狀態規則，優先選 state_machine，不要用 activity_diagram 取代。
-  2. 若需求重點是多角色或系統間的互動順序、通知、回覆、等待、申訴審核、補償決策或跨方協作責任，優先選 sequence_diagram，不要用 activity_diagram 取代。
+  2. 若需求重點是多角色或系統間的互動順序、通知、回覆、等待、審核決策、例外處理決策或跨方協作責任，優先選 sequence_diagram，不要用 activity_diagram 取代。
   3. 若需求重點是資料物件、欄位、紀錄保存、查詢權限、關聯、責任資料或需求層級 domain concept，優先選 class_diagram，不要用 activity_diagram 取代。
   4. 若需求重點是某角色可執行哪些系統能力，才選 use_case_diagram。
   5. 若需求重點是單一角色或系統內流程步驟、分支、例外流程與責任交接，才選 activity_diagram。
@@ -159,4 +127,6 @@ For early requirements modeling:
     "gaps": ["缺口或不一致項目1", "缺口或不一致項目2"]
   }
 }
-只輸出 JSON。
+# 輸出契約
+- 只輸出符合指定 schema 的合法 JSON。
+- 不輸出 Markdown 說明、程式碼區塊、前言或額外文字。

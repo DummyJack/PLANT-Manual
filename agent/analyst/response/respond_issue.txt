@@ -1,27 +1,16 @@
 # Issue
-議題 [I-R1-001]: 訂單狀態規則是否一致
-描述: 消費者、餐廳與外送員對訂單取消條件的理解是否一致？
+議題 [I-R1-001]: 資料修改規則是否一致
+描述: 使用者、審核人員與管理者對資料修改條件的理解是否一致？
 
 # Related Context
-{
-  "related_context": {
-    "requirements": [
-      {
-        "id": "REQ-1",
-        "title": "訂餐",
-        "description": "系統應支援線上訂餐"
-      }
-    ]
-  }
-}
+{"related_context":{"requirements":[{"id":"REQ-1","title":"服務管理","description":"系統應支援線上服務管理"}]}}
 
 # 任務
 聚焦需求意圖、需求範圍、需求條目品質、驗收條件、來源追蹤與未決缺口。
 
-# Response Boundary
-- 本 response 只代表 Analyst 在會議中的發言與提問。
-- 不直接更新 artifact；若需要更新需求、scope 或 draft，應透過對應 action 執行。
-- 不輸出 requirement_update、scope_updates、draft_plan 或其他 artifact patch。
+# Action Boundary
+- action=issue_response
+- 本 action 產生會議回應 JSON，內容包含發言、表態、提問與需求處理建議。
 - Related Context 只能作為會議發言依據，不可單獨創造未被來源支持的新需求。
 
 # Rules
@@ -31,11 +20,11 @@
 - 若提出需求修正，必須指出要改哪個欄位：需求文字、優先級、驗收條件或來源追蹤。
 - 若資訊不足，請說明缺少哪個可寫入需求的必要訊號，而不是只說需要更多資訊。
 - 若需要他人補資訊，才在 open_questions 中提出能直接支援需求修正的具體問題。
-- open_questions 的 to 欄位只能用系統角色名：user、analyst、expert、modeler；禁止用利害關係人名稱。
+- open_questions 的 to 欄位只能用 participants 代號：user、analyst、expert、modeler；禁止用利害關係人名稱。
 - 若建議新增或修改需求，請說明應落在需求、驗收條件或未決問題哪一類。
 # response.text 規則
 - text 是會議中的自然發言，不是 action 結果、JSON、報告或專案資料內容貼上。
-- text 必須依本 agent / speaking_as 的立場發言，說明此立場會關心的需求、風險、限制、模型影響、取捨或底線。
+- text 必須依目前發言身份或 speaking_as 的立場發言，說明此立場會關心的需求、風險、限制、模型影響、取捨或底線。
 - text 可使用短段落、條列或簡短表格輔助說明；只有在比較方案、列出缺口、限制、風險、模型不一致或衝突處理時才使用表格。
 - 不要在 text 中輸出 JSON、schema、程式碼區塊、大型表格或長篇報告。
 - 若本輪先執行 action，text 只用自然語言說明該 action 對本議題立場的影響；完整 action 產物會由 conversation 的 analysis / feedback / system_models 欄位保存。

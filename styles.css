@@ -636,6 +636,7 @@ dd {
 }
 
 .file-preview-content.html,
+.file-preview-content.pdf,
 .file-preview-content.image {
   padding: 0;
 }

@@ -31,7 +31,7 @@
 符合以下條件時應提出；接近門檻、證據尚不完整但可能影響 SRS 品質時，也可以提出交由 Mediator triage：
 - 會阻礙需求規格定稿、需求可驗收性、scope 穩定或來源追蹤。
 - 需要正式會議中的至少兩方觀點、取捨、確認或決策；若 analyst 可直接修稿或整理，不要提出。
-- sources.evidence 必須指出 draft 中的具體缺口、弱欄位、矛盾、未決問題、角色衝突、限制、模型缺口或來源 id。
+- sources.evidence 必須指出 draft 中的具體缺口、弱欄位、矛盾、未決問題、參與者衝突、限制、模型缺口或來源 id。
 - 單一 REQ 的 acceptance criteria、NFR category、metric、validation、rationale、risks、assumptions、source trace 或模型關聯若影響 SRS 可驗收性或可追蹤性，可以提出。
 - NFR 不另開專屬會議類型；只有在品質要求不明確、不可驗收、metric/validation 缺失、priority 會影響 FR/NFR 版本取捨、或品質要求會影響設計/成本/模型/外部限制時才提出。
 - 明確且已有來源支持的 NFR 不要只因為是 NFR 就提出會議；應由 update_requirement 或 refine_requirement 直接寫回 type=non-functional。

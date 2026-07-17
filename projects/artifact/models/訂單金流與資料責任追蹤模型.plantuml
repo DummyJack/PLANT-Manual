@@ -52,10 +52,6 @@ class 金流交易紀錄 {
   +remediationDisclosureId: UUID
   +paymentProviderType: PaymentProviderType
   +platformAuditTraceable: Boolean
-  +contractId: UUID
-  +faultToleranceStandardId: UUID
-  +dataFlowDirection: DataFlowDirection
-  +auditAccessLogId: UUID
 }
 
 class 退款紀錄 {
@@ -81,10 +77,6 @@ class 退款紀錄 {
   +remediationDisclosureId: UUID
   +paymentProviderType: PaymentProviderType
   +platformAuditTraceable: Boolean
-  +contractId: UUID
-  +faultToleranceStandardId: UUID
-  +dataFlowDirection: DataFlowDirection
-  +auditAccessLogId: UUID
 }
 
 class 異常事件 {
@@ -125,7 +117,6 @@ class 稽核紀錄 {
   +responsibleParty: String
   +auditRight: Boolean
   +platformAuditTraceable: Boolean
-  +faultToleranceStandardId: UUID
 }
 
 class 第三方系統 {
@@ -143,12 +134,8 @@ class 合約紀錄 {
   +dataScope: String
   +auditRight: Boolean
   +revenueShareRule: String
-  +faultToleranceStandardId: UUID
-  +dataAuditStandardId: UUID
+  +faultToleranceStandard: String
   +dataAuditStandard: String
-  +responsibilityAssignment: String
-  +thirdPartyAuditRight: Boolean
-  +dataFlowDirection: DataFlowDirection
 }
 
 class 授權紀錄 {
@@ -178,60 +165,10 @@ class 資料流紀錄 {
   +auditRight: Boolean
   +traceChain: String
   +thirdPartyCooperation: Boolean
-  +contractId: UUID
-  +dataFlowDirection: DataFlowDirection
-}
-
-class 同意紀錄 {
-  +consentRecordId: UUID
-  +subjectId: UUID
-  +objectType: String
-  +objectId: UUID
-  +purpose: String
-  +grantedAt: DateTime
-  +expiredAt: DateTime
-  +disclosureContent: String
-  +disclosureTimestamp: DateTime
-  +isWithdrawn: Boolean
-  +withdrawnAt: DateTime
-}
-
-class 容錯與稽核標準 {
-  +faultToleranceStandardId: UUID
-  +description: String
-  +quantitativeCriteria: String
-  +applicableScope: String
-  +auditMechanism: String
-  +effectiveDate: Date
-  +expiryDate: Date
-}
-
-class 稽核存取紀錄 {
-  +auditAccessLogId: UUID
-  +accessedObjectType: String
-  +accessedObjectId: UUID
-  +accessedBy: String
-  +accessedAt: DateTime
-  +accessType: AuditAccessType
-  +sourceSystem: String
-  +contractId: UUID
-}
-
-' 新增：資料揭露紀錄，支援同意、揭露、查核可追溯性
-class 資料揭露紀錄 {
-  +disclosureId: UUID
-  +objectType: String
-  +objectId: UUID
-  +disclosedTo: String
-  +disclosureContent: String
-  +disclosureTimestamp: DateTime
-  +purpose: String
-  +consentRecordId: UUID
-  +contractId: UUID
-  +responsibleParty: String
 }
 
 ' 狀態與型別
+
 enum OrderStatus {
   Draft
   Submitted
@@ -334,26 +271,10 @@ enum PaymentProviderType {
   ThirdParty
 }
 
-enum DataFlowDirection {
-  PlatformToThirdParty
-  ThirdPartyToPlatform
-  Internal
-}
-
-enum AuditAccessType {
-  Read
-  Write
-  Update
-  Delete
-  Export
-}
-
 ' 關聯
 訂單 "1" *-- "0..*" 訂單明細 : contains
 訂單 "1" o-- "0..*" 金流交易紀錄 : generates
 訂單 "1" o-- "0..*" 退款紀錄 : triggers
-訂單 --> 同意紀錄 : requiresConsent
-訂單 --> 資料揭露紀錄 : discloses
 金流交易紀錄 --> TransactionType
 金流交易紀錄 --> TransactionStatus
 金流交易紀錄 --> 稽核紀錄 : auditedBy
@@ -367,13 +288,11 @@ enum AuditAccessType {
 金流交易紀錄 --> ThirdPartyAuditStatus
 金流交易紀錄 --> PlatformDisclosureStatus
 金流交易紀錄 --> 補救行動 : remediationDisclosure
+金流交易紀錄 --> PlatformControlStatus
+金流交易紀錄 --> 合約紀錄 : governedBy
 金流交易紀錄 --> PaymentProviderType
 金流交易紀錄 --> 稽核紀錄 : platformAudit
 金流交易紀錄 --> DataOwnership
-金流交易紀錄 --> 合約紀錄 : contract
-金流交易紀錄 --> 容錯與稽核標準 : faultToleranceStandard
-金流交易紀錄 --> 稽核存取紀錄 : accessLog
-金流交易紀錄 --> 資料揭露紀錄 : discloses
 退款紀錄 --> RefundStatus
 退款紀錄 --> 稽核紀錄 : auditedBy
 退款紀錄 --> 第三方系統 : flowsTo
@@ -389,23 +308,16 @@ enum AuditAccessType {
 退款紀錄 --> PaymentProviderType
 退款紀錄 --> 稽核紀錄 : platformAudit
 退款紀錄 --> DataOwnership
-退款紀錄 --> 合約紀錄 : contract
-退款紀錄 --> 容錯與稽核標準 : faultToleranceStandard
-退款紀錄 --> 稽核存取紀錄 : accessLog
-退款紀錄 --> 資料揭露紀錄 : discloses
 異常事件 --> ExceptionType
 異常事件 --> ExceptionStatus
 異常事件 --> 補救行動 : remediatedBy
 異常事件 --> PlatformControlStatus
 異常事件 --> PlatformDisclosureStatus
 異常事件 --> 補救行動 : remediationDisclosure
-異常事件 --> 資料揭露紀錄 : discloses
 稽核紀錄 --> 金流交易紀錄 : audits
 稽核紀錄 --> 退款紀錄 : audits
 稽核紀錄 --> 合約紀錄 : audits
 稽核紀錄 --> 資料流紀錄 : audits
-稽核紀錄 --> 容錯與稽核標準 : faultToleranceStandard
-稽核紀錄 --> 資料揭露紀錄 : auditsDisclosure
 合約紀錄 --> 第三方系統 : governs
 合約紀錄 --> DataOwnership : defines
 合約紀錄 --> 稽核紀錄 : governs
@@ -413,24 +325,12 @@ enum AuditAccessType {
 合約紀錄 --> 退款紀錄 : governs
 合約紀錄 --> 授權紀錄 : governs
 合約紀錄 --> 資料流紀錄 : governs
-合約紀錄 --> 容錯與稽核標準 : definesFaultTolerance
-合約紀錄 --> 稽核存取紀錄 : governsAccessLog
-合約紀錄 --> 資料揭露紀錄 : governsDisclosure
 授權紀錄 --> 合約紀錄 : basedOn
 授權紀錄 --> 資料流紀錄 : logs
 資料流紀錄 --> 第三方系統 : to
 資料流紀錄 --> 合約紀錄 : governedBy
-資料流紀錄 --> 容錯與稽核標準 : faultToleranceStandard
-資料流紀錄 --> 稽核存取紀錄 : accessLog
-資料流紀錄 --> 資料揭露紀錄 : discloses
 補救行動 --> 異常事件 : forException
 補救行動 --> 金流交易紀錄 : forTransaction
 補救行動 --> 退款紀錄 : forRefund
 補救行動 --> PlatformDisclosureStatus
-同意紀錄 --> 訂單 : forOrder
-同意紀錄 --> 授權紀錄 : logs
-同意紀錄 --> 資料揭露紀錄 : logsDisclosure
-稽核存取紀錄 --> 合約紀錄 : contract
-資料揭露紀錄 --> 合約紀錄 : governedBy
-資料揭露紀錄 --> 同意紀錄 : basedOnConsent
 @enduml

@@ -105,8 +105,8 @@
     img { max-width: 100%; height: auto; display: block; margin: 12px auto; }
     code, pre { white-space: pre-wrap; }
     .srs-dr-ref,
-    h4 a[href*="design_rationale.html#"],
-    li a[href*="design_rationale.html#con-"] {
+    h4 a[href*="dr#"],
+    li a[href*="dr#con-"] {
       display: inline-flex;
       align-items: center;
       margin-left: 0.35rem;
@@ -118,8 +118,8 @@
       text-decoration: none;
     }
     .srs-dr-ref:hover,
-    h4 a[href*="design_rationale.html#"]:hover,
-    li a[href*="design_rationale.html#con-"]:hover { color: #0f172a; text-decoration: underline; }
+    h4 a[href*="dr#"]:hover,
+    li a[href*="dr#con-"]:hover { color: #0f172a; text-decoration: underline; }
     @media (max-width: 1024px) {
       body.has-floating-toc { margin: 16px; padding-bottom: 72px; }
       .plant-floating-toc {
@@ -1421,8 +1421,8 @@
 </table></div>
 <h3 id="sm-3-消費者訂單建立與檢查流程-activitydiagram">SM-3 消費者訂單建立與檢查流程 (activity_diagram)</h3>
 <p><img src="../models/%E6%B6%88%E8%B2%BB%E8%80%85%E8%A8%82%E5%96%AE%E5%BB%BA%E7%AB%8B%E8%88%87%E6%AA%A2%E6%9F%A5%E6%B5%81%E7%A8%8B.png" alt="消費者訂單建立與檢查流程" /></p>
-<p><strong>用途</strong>：釐清消費者於訂單建立流程中，如何選擇或管理多個收餐地址、利用自動定位、填寫地址備註，以及於最終檢查畫面揭露個資告知、用途與同意紀錄，確保流程合規且降低誤下單風險。
-<strong>反映需求</strong>：本圖支援 REQ-1（下單與餐廳瀏覽體驗）、REQ-21（多地址管理與自動定位填寫）、REQ-22（收餐地址詳細備註記錄）、REQ-29（個人資料處理告知、用途說明與同意紀錄）等需求面向。</p>
+<p><strong>用途</strong>：釐清消費者於訂單建立流程中，如何選擇/管理多地址、填寫備註、進行最終檢查、個資告知與同意取得，確保流程合規且降低誤下單風險。
+<strong>反映需求</strong>：本圖支撐 REQ-1（下單與餐廳瀏覽體驗）、REQ-21（多地址管理與自動定位填寫）、REQ-22（收餐地址詳細備註記錄）、REQ-29（個人資料處理告知、用途說明與同意紀錄）之流程要求。</p>
 <h3 id="sm-4-訂單退款與金流異常協作責任分工流程-sequencediagram">SM-4 訂單退款與金流異常協作責任分工流程 (sequence_diagram)</h3>
 <p><img src="../models/%E8%A8%82%E5%96%AE%E9%80%80%E6%AC%BE%E8%88%87%E9%87%91%E6%B5%81%E7%95%B0%E5%B8%B8%E5%8D%94%E4%BD%9C%E8%B2%AC%E4%BB%BB%E5%88%86%E5%B7%A5%E6%B5%81%E7%A8%8B.png" alt="訂單退款與金流異常協作責任分工流程" /></p>
 <p><strong>用途</strong>：本圖用於釐清訂餐外送平台於訂單退款及金流異常處理時，與第三方支付、餐廳、外送員、合約規範及營運管理者間的協作流程、查核配合、責任分工與補救機制。
@@ -1433,8 +1433,8 @@
 <strong>反映需求</strong>：本狀態機支援 REQ-2（訂單進度查詢與異常反映）、REQ-6（配送路線與訂單詳情導引）、REQ-7（異常情境造成損失的減緩機制）、REQ-18（訂單詳細資訊與到達狀態查詢）、REQ-21（訂單處理與結帳金額一致性）、REQ-28（缺貨通知與消費者選擇處理機制）、REQ-29（缺貨處理流程標準與損失歸屬機制）等需求所述之訂單狀態、異常分支與責任分工。</p>
 <h3 id="sm-6-訂單-金流與資料責任追蹤模型-classdiagram">SM-6 訂單、金流與資料責任追蹤模型 (class_diagram)</h3>
 <p><img src="../models/%E8%A8%82%E5%96%AE%E9%87%91%E6%B5%81%E8%88%87%E8%B3%87%E6%96%99%E8%B2%AC%E4%BB%BB%E8%BF%BD%E8%B9%A4%E6%A8%A1%E5%9E%8B.png" alt="訂單、金流與資料責任追蹤模型" /></p>
-<p><strong>用途</strong>：本圖用於釐清訂單、金流、個資同意、資料流向、第三方串接紀錄及資料責任歸屬與查核權限等領域資料結構與責任分工，支援法規合規、資料查核、追蹤與異常責任界定。
-<strong>反映需求</strong>：本圖支撐 REQ-3（訂單金流安全、退款與支付流程保障）、REQ-4（個資與付款資訊保護）、REQ-29（個人資料處理告知、用途說明與同意紀錄）、REQ-30（資料流、授權與訂單紀錄稽核與即時查核）、REQ-34（金流資料追溯性與平台控制責任）等需求面向，明確呈現資料流、同意紀錄、金流追蹤、第三方串接及責任分工。</p>
+<p><strong>用途</strong>：本圖用於釐清訂單、金流、退款、異常事件等資料物件於平台與第三方支付合作下的責任歸屬、查核權限、資料追溯與合約約束關係，支援平台合規查核、異常處理與資料透明。
+<strong>反映需求</strong>：本模型反映 REQ-24（第三方對接訂單與金流查核配合）、REQ-33（金流與支付異常查核與協調處理）、REQ-34（金流資料追溯性與平台控制責任）等需求，明確呈現金流紀錄、退款紀錄等資料的責任屬性、查核鏈結與平台主責審核機制。</p>
 </div>
 
 </body>

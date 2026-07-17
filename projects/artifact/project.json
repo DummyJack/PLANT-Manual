@@ -110,5 +110,10 @@
         }
       ]
     }
-  ]
+  ],
+  "meta": {
+    "output_language": "zh-Hant",
+    "research_domain_completed": true,
+    "last_round": 0
+  }
 }

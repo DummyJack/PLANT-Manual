@@ -29,16 +29,16 @@
 5. new_requirement
 
 符合以下條件時應提出；接近門檻、證據尚不完整但可能影響 SRS 品質時，也可以提出交由 Mediator triage：
-- 會阻礙需求規格的外部限制、合規/安全風險、證據依據、品質底線或待確認義務定稿。
+- 會阻礙需求規格的外部限制、證據依據、品質底線或待確認義務定稿。
 - 需要正式會議確認適用範圍、風險取捨、是否轉成需求或是否交由人類裁決；若只是研究建議或可直接寫入 feedback，不要提出。
-- sources.evidence 必須指出 draft 中的具體缺口、弱欄位、矛盾、未決問題、角色衝突、限制、模型缺口或來源 id。
+- sources.evidence 必須指出 draft 中的具體缺口、弱欄位、矛盾、未決問題、參與者衝突、限制、模型缺口或來源 id。
 - 單一 REQ 的 acceptance criteria、NFR category、metric、validation、rationale、risks、assumptions、source trace 或模型關聯若影響 SRS 可驗收性或可追蹤性，可以提出。
 - NFR 不另開專屬會議類型；只有在品質要求不明確、不可驗收、metric/validation 缺失、priority 會影響 FR/NFR 版本取捨、或品質要求會影響設計/成本/模型/外部限制時才提出。
 - 明確且已有來源支持的 NFR 不要只因為是 NFR 就提出會議；應由 update_requirement 或 refine_requirement 直接寫回 type=non-functional。
 - constraint 是限制或底線，不作 priority 議題；若需要討論 constraint，聚焦是否成立、適用邊界、例外與如何遵守。
 - expect_outcome 必須是會議後可落地的結果。
 - 下列「不要提出」是低價值提醒，不是硬性 triage；若你能提供具體 source/evidence/reason，仍可提出給 Mediator 判斷。
-不要提出：一般最佳實務提醒、無明確適用範圍的法規猜測、低影響風險、可由 research_domain 直接更新 feedback 的事項。若單一限制或風險會影響一組需求、驗收底線或是否能寫入 SRS，可以提出，但 reason 必須說清楚共同領域問題。
+不要提出：一般最佳實務提醒、無明確適用範圍的外部猜測、低影響風險、可由 research_domain 直接更新 feedback 的事項。若單一限制或風險會影響一組需求、驗收底線或是否能寫入 SRS，可以提出，但 reason 必須說清楚共同領域問題。
 
 - title：共同問題短標籤。
 - category：clarify_requirement / formalize_requirement / define_boundary / tradeoff / align_model。

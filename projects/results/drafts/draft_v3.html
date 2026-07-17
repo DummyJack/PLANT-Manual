@@ -1,0 +1,1441 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>draft_v3</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, "Noto Sans TC", sans-serif; margin: 24px; }
+    body.has-floating-toc { margin-right: 292px; }
+    .md-body { max-width: 1200px; margin: 0 auto; }
+    .plant-floating-toc {
+      position: fixed;
+      top: 24px;
+      right: 24px;
+      z-index: 20;
+      width: 236px;
+      max-height: calc(100vh - 48px);
+      overflow-y: auto;
+      scrollbar-width: none;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.96);
+      box-shadow: 0 14px 35px rgba(15, 23, 42, 0.12);
+      padding: 10px;
+    }
+    .plant-floating-toc::-webkit-scrollbar { display: none; }
+    .plant-floating-toc__title { margin: 0 0 6px; min-height: 20px; font-size: 13px; font-weight: 700; color: #1e293b; }
+    .plant-floating-toc__title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      list-style: none;
+      user-select: none;
+    }
+    .plant-floating-toc__title::-webkit-details-marker { display: none; }
+    .plant-floating-toc__title::after {
+      content: "收起";
+      padding: 2px 0;
+      color: #64748b;
+      font-size: 11px;
+      font-weight: 650;
+    }
+    .plant-floating-toc:not([open]) {
+      width: auto;
+      overflow: visible;
+      padding: 8px 10px;
+    }
+    .plant-floating-toc:not([open]) .plant-floating-toc__title { margin: 0; }
+    .plant-floating-toc:not([open]) .plant-floating-toc__title::after { content: "目錄"; }
+    .plant-floating-toc__items { display: flex; flex-direction: column; gap: 2px; }
+    .plant-floating-toc__link {
+      display: block;
+      border-radius: 7px;
+      padding: 6px 8px;
+      color: #475569;
+      font-size: 12px;
+      line-height: 1.35;
+      text-decoration: none;
+    }
+    .plant-floating-toc__link:hover { background: #f1f5f9; color: #0f172a; }
+    .plant-floating-toc__link.is-active {
+      background: #e5e7eb;
+      color: #1f2937;
+      font-weight: 700;
+    }
+    .plant-floating-toc__link--level-3 { padding-left: 18px; color: #64748b; }
+    .plant-floating-toc__link--level-4,
+    .plant-floating-toc__link--level-5,
+    .plant-floating-toc__link--level-6 { padding-left: 28px; color: #64748b; }
+    .table-wrap { width: 100%; overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; table-layout: fixed; margin: 12px 0; }
+    th, td { border: 1px solid #d0d0d0; padding: 8px; text-align: left; vertical-align: top; }
+    .table-compact th, .table-compact td { white-space: normal; overflow-wrap: anywhere; word-break: break-word; }
+    .table-readable th, .table-readable td { white-space: normal; overflow-wrap: anywhere; word-break: break-word; }
+    .table-traceability { table-layout: fixed; }
+    .table-traceability th:first-child, .table-traceability td:first-child { width: 128px; white-space: nowrap; }
+    .table-traceability th:nth-child(2), .table-traceability td:nth-child(2) { width: auto; }
+    .table-traceability th:nth-child(3), .table-traceability td:nth-child(3) { width: 260px; white-space: normal; overflow-wrap: anywhere; word-break: normal; }
+    .table-traceability td:nth-child(3) a { display: inline-block; margin: 0 4px 4px 0; white-space: nowrap; }
+    .dr-trace-feedback-table { table-layout: fixed; width: 100%; }
+    .dr-trace-feedback-table th,
+    .dr-trace-feedback-table td { white-space: normal; overflow-wrap: anywhere; word-break: break-word; }
+    .dr-trace-feedback-table th:nth-child(1), .dr-trace-feedback-table td:nth-child(1) { width: 72px; }
+    .dr-trace-feedback-table th:nth-child(2), .dr-trace-feedback-table td:nth-child(2) { width: 120px; }
+    .dr-trace-feedback-table th:nth-child(3), .dr-trace-feedback-table td:nth-child(3) { width: 190px; }
+    .dr-trace-source-chip {
+      display: inline-block;
+      margin: 0 4px 4px 0;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: #eef2f7;
+      color: #475569;
+      font-size: 0.86em;
+      line-height: 1.45;
+      white-space: nowrap;
+    }
+    .table-user-requirements th:first-child, .table-user-requirements td:first-child { width: 96px; white-space: nowrap; }
+    .table-user-requirements th:nth-child(2), .table-user-requirements td:nth-child(2),
+    .table-user-requirements th:nth-child(4), .table-user-requirements td:nth-child(4) { width: 180px; }
+    .table-open-questions th:first-child, .table-open-questions td:first-child { width: 96px; white-space: nowrap; }
+    .table-open-questions th:nth-child(3), .table-open-questions td:nth-child(3) { width: 220px; white-space: normal; overflow-wrap: anywhere; word-break: break-word; }
+    td > p:first-child { margin-top: 0; }
+    td > p:last-child { margin-bottom: 0; }
+    img { max-width: 100%; height: auto; display: block; margin: 12px auto; }
+    code, pre { white-space: pre-wrap; }
+    .srs-dr-ref,
+    h4 a[href*="dr#"],
+    li a[href*="dr#con-"] {
+      display: inline-flex;
+      align-items: center;
+      margin-left: 0.35rem;
+      transform: translateY(-0.35em);
+      font-size: 0.62em;
+      font-weight: 700;
+      line-height: 1;
+      color: #64748b;
+      text-decoration: none;
+    }
+    .srs-dr-ref:hover,
+    h4 a[href*="dr#"]:hover,
+    li a[href*="dr#con-"]:hover { color: #0f172a; text-decoration: underline; }
+    @media (max-width: 1024px) {
+      body.has-floating-toc { margin: 16px; padding-bottom: 72px; }
+      .plant-floating-toc {
+        top: auto;
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+        width: auto;
+        max-height: 38vh;
+      }
+    }
+  </style>
+</head>
+<body class="">
+
+<div class="md-body">
+<h1 id="draft">Draft</h1>
+<h2 id="scope">Scope</h2>
+<h3 id="in-scope">In Scope</h3>
+<ul>
+<li>系統的主要互動流程，包括訂單建立、查詢、配送、異常處理與結算。</li>
+<li>訂餐外送系統對於用戶（消費者、外送員、餐廳商家）資料、金流、訂單與配送資訊的管理與保護責任。</li>
+<li>訂餐外送系統提供的營運管理、報表統計、規則調整與平台安全維護能力。</li>
+<li>訂餐外送系統與用戶端（消費者、外送員、餐廳商家）之間的資訊通知、即時溝通與支援機制。</li>
+<li>訂餐外送系統內部的分潤、抽成、薪資與結帳相關流程的透明化與正確性。</li>
+<li>訂餐外送系統與第三方支付、餐飲、配送等外部系統的資料流向、責任歸屬及查核機制之界面與管理</li>
+<li>訂餐外送系統對於第三方串接資料的合約規範、分潤抽成計算及資料稽核標準的設定與執行</li>
+<li>訂餐外送系統與第三方支付系統在金流資料查核、異常處理及責任歸屬的界面與管理</li>
+<li>平台於第三方支付未依合約時效配合查核時，需具備主動通報主管機關、內部升級及異常揭露的補救流程</li>
+<li>平台對於因第三方支付配合不足導致退款或結算延遲時，需明確揭露原因並記錄補救行動</li>
+</ul>
+<h3 id="out-of-scope">Out of Scope</h3>
+<ul>
+<li>第三方支付、餐飲或配送系統本身的內部運作、資料保存及非平台責任範圍內的異常處理</li>
+<li>第三方支付系統本身的金流異常處理流程及資料保存責任</li>
+<li>將第三方支付未配合查核時的最終責任完全移轉給第三方支付業者</li>
+<li>平台僅以第三方不配合為由免除自身查核、通報及異常揭露義務</li>
+</ul>
+<h2 id="user-requirements">User Requirements</h2>
+<div class="table-wrap"><table class="table-compact">
+<thead>
+<tr>
+<th>ID</th>
+<th>Stakeholder</th>
+<th>Requirement</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>URL-1</td>
+<td>消費者</td>
+<td>消費者需要能夠快速瀏覽鄰近餐廳並以簡單流程完成下單，以降低訂餐過程的複雜性。</td>
+<td>initial</td>
+</tr>
+<tr>
+<td>URL-2</td>
+<td>消費者</td>
+<td>消費者需要能夠即時查看訂單進度，並具備簡單反映餐點遲到或缺漏問題的能力，以提升外送體驗及處理訂單異常。</td>
+<td>initial</td>
+</tr>
+<tr>
+<td>URL-3</td>
+<td>消費者</td>
+<td>消費者需要付款過程具備安全保障，並要求退款流程明確且當遇到問題時有專人協助處理</td>
+<td>R1-M1</td>
+</tr>
+<tr>
+<td>URL-4</td>
+<td>消費者</td>
+<td>消費者在選擇餐廳時，需要具備多樣且合理價格的餐廳選擇，以提升外送系統的吸引力。</td>
+<td>initial</td>
+</tr>
+<tr>
+<td>URL-5</td>
+<td>消費者</td>
+<td>消費者在使用外送服務時，付款資訊與地址等個人資料需受到保障，避免資料外洩或個資被濫用</td>
+<td>R1-M1</td>
+</tr>
+<tr>
+<td>URL-6</td>
+<td>外送員</td>
+<td>外送員需要在地圖上清楚查看配送訂單的最佳路線，以及餐點取餐與送達的詳細資訊，以便安排送餐路線。</td>
+<td>initial</td>
+</tr>
+<tr>
+<td>URL-7</td>
+<td>外送員</td>
+<td>外送員需要外送系統能協助減少因餐廳備餐延遲或消費者臨時取消訂單而造成的時間與行程損失。</td>
+<td>initial</td>
+</tr>
+<tr>
+<td>URL-8</td>
+<td>外送員</td>
+<td>外送員需要能即時查閱每次送單後的收入資訊，以及薪資計算、獎勵、罰則的公開透明，以確保對收入及相關規則有明確了解</td>
+<td>R1-M1</td>
+</tr>
+<tr>
+<td>URL-9</td>
+<td>外送員</td>
+<td>外送員在遇到訂單異常、找不到人或需要協助的情況時，需要外送系統提供快速聯絡窗口或即時支援，以便及時解決問題。</td>
+<td>initial</td>
+</tr>
+<tr>
+<td>URL-10</td>
+<td>外送員</td>
+<td>外送員不可因系統設計繁瑣、無法控制的白跑、額外承擔非合理責任或遭遇不合理懲罰，導致工作體驗受損。</td>
+<td>initial</td>
+</tr>
+<tr>
+<td>URL-11</td>
+<td>平台營運管理者</td>
+<td>平台營運管理者需要具備能統計每日訂單量、交易金額及熱門時段的報表，以即時掌握營運狀況。</td>
+<td>initial</td>
+</tr>
+<tr>
+<td>URL-12</td>
+<td>平台營運管理者</td>
+<td>平台營運管理者需要系統具備能有效追蹤、處理及防範大量投訴、糾紛或詐欺行為的能力，以維護平台安全與服務品質</td>
+<td>R1-M1</td>
+</tr>
+<tr>
+<td>URL-13</td>
+<td>平台營運管理者</td>
+<td>平台營運管理者需要系統在用戶端和外送員註冊、身份驗證、金流結算及數據安全等基本流程上具備合規性與穩定性，以確保平台營運符合相關法規並維持正常運作。</td>
+<td>initial</td>
+</tr>
+<tr>
+<td>URL-14</td>
+<td>平台營運管理者</td>
+<td>平台營運管理者需要系統在運營過程中不得增加過多不必要的成本負擔，包括第三方抽成、伺服器運算量及客服資源分配效率，以利有效成本控管。</td>
+<td>initial</td>
+</tr>
+<tr>
+<td>URL-15</td>
+<td>平台營運管理者</td>
+<td>平台營運管理者需要系統具備彈性調整營運相關規則、價格及服務範圍的能力，以因應經營需求。</td>
+<td>initial</td>
+</tr>
+<tr>
+<td>URL-16</td>
+<td>餐廳商家</td>
+<td>餐廳商家需要簡便且直覺的菜單管理功能，以便快速調整商品價格與上下架商品。</td>
+<td>initial</td>
+</tr>
+<tr>
+<td>URL-17</td>
+<td>餐廳商家</td>
+<td>餐廳商家需要訂單通知明確且即時，以降低遺漏訂單情形。</td>
+<td>initial</td>
+</tr>
+<tr>
+<td>URL-18</td>
+<td>餐廳商家</td>
+<td>餐廳商家需要平台提供申訴或保護機制，以因應消費者臨時取消訂單或對餐點評分不公的情況，避免所有損失皆由餐廳承擔</td>
+<td>R1-M1</td>
+</tr>
+<tr>
+<td>URL-19</td>
+<td>餐廳商家</td>
+<td>餐廳商家需要能夠清楚查看每筆訂單的詳細內容及外送員的到達狀態，以協助順利安排出餐流程並避免外送或消費者延誤。</td>
+<td>initial</td>
+</tr>
+<tr>
+<td>URL-20</td>
+<td>餐廳商家</td>
+<td>餐廳商家需要平台的分潤和抽成標準具備透明且可查的特性，並且保持合理與穩定，以支持長期合作</td>
+<td>R1-M1</td>
+</tr>
+<tr>
+<td>URL-21</td>
+<td>餐廳商家</td>
+<td>餐廳商家在訂單處理及結帳金額必須確保與實際情形相符，以避免影響其收益。</td>
+<td>initial</td>
+</tr>
+<tr>
+<td>URL-22</td>
+<td>消費者</td>
+<td>消費者在訂餐時需要能夠方便地管理與選擇多個常用收餐地址，並可利用定位功能自動帶出當前位置，以提升填寫地址的便利性與正確性。</td>
+<td>elicitation_r1</td>
+</tr>
+<tr>
+<td>URL-23</td>
+<td>消費者</td>
+<td>消費者在填寫收餐地址時需要能夠加註門牌、樓層、社區大門通關方式或其他備註，以降低外送過程中送錯地點或聯絡困難的風險。</td>
+<td>elicitation_r1</td>
+</tr>
+<tr>
+<td>URL-24</td>
+<td>平台營運管理者</td>
+<td>平台營運管理者需要與第三方餐飲、支付及配送系統合作時，明確界定資料流向、用途、保存與交付規則，並以合約明文規範分潤、抽成計算流程及責任歸屬，以確保平台不需承擔非自身責任</td>
+<td>R1-M1</td>
+</tr>
+<tr>
+<td>URL-25</td>
+<td>平台營運管理者</td>
+<td>平台營運管理者需要能全面稽查及查核外部對接的訂單、金流與異常紀錄，並要求第三方配合查核流程，確保資料可追溯且流程透明</td>
+<td>R1-M1</td>
+</tr>
+<tr>
+<td>URL-26</td>
+<td>平台營運管理者</td>
+<td>平台營運管理者需要系統在缺乏明確法規規範時，於合約、SLA 或系統流程中設定最低容錯與資料稽核標準，以降低平台營運風險。</td>
+<td>elicitation_r1</td>
+</tr>
+<tr>
+<td>URL-27</td>
+<td>平台營運管理者</td>
+<td>平台營運管理者無法接受與不遵守合規指引、對帳不透明或資料有安全疑慮的第三方合作</td>
+<td>R1-M1</td>
+</tr>
+<tr>
+<td>URL-28</td>
+<td>餐廳商家</td>
+<td>餐廳商家在遇到商品臨時缺貨時，需要系統能即時通知消費者，並讓消費者可於平台上選擇更換商品或取消缺貨項目，且整個流程需簡單且即時，避免影響餐廳作業效率。</td>
+<td>elicitation_r1</td>
+</tr>
+<tr>
+<td>URL-29</td>
+<td>餐廳商家</td>
+<td>餐廳商家在缺貨處理過程中，需要平台訂有明確且公開的標準流程與規定，包括消費者未回應時的自動處理方式，以及相關評價或損失歸屬原則，確保雙方權益並避免餐廳單方面承擔損失或評分影響</td>
+<td>R1-M1</td>
+</tr>
+<tr>
+<td>URL-30</td>
+<td>消費者</td>
+<td>消費者在送出訂單前需要有一個簡單且明確的檢查畫面，能完整檢視訂單內容（如外送地址、備註、餐點明細、金額等），且流程不得繁瑣或強迫填寫額外資訊，以降低誤下單風險並提升使用意願</td>
+<td>R1-M1</td>
+</tr>
+<tr>
+<td>URL-31</td>
+<td>平台營運管理者</td>
+<td>平台營運管理者需要系統在訂單建立、地址儲存、訂單內容檢查與備註等個資處理過程中，能明確向消費者揭露法定告知、用途說明並取得蒐集同意紀錄，並對第三方串接的主要資料流與用途保持全程透明，以符合法規並降低營運風險</td>
+<td>R1-M1</td>
+</tr>
+<tr>
+<td>URL-32</td>
+<td>平台營運管理者</td>
+<td>平台營運管理者需要系統具備完整查核與即時佐證資料流、授權紀錄及訂單細節往來的能力，能隨時提供主管機關調閱後台資料處理紀錄與第三方合約條款，以確保平台營運合規並維護品牌信任。</td>
+<td>elicitation_r1</td>
+</tr>
+<tr>
+<td>URL-33</td>
+<td>消費者</td>
+<td>消費者在訂單送出前需要有一個明顯且完整的最終檢查畫面，能清楚檢視所有已選餐點、價格、數量、備註及收餐地址等詳細資訊，且此檢查步驟應為預設流程而非選擇性顯示，以確保訂單內容正確無誤</td>
+<td>R1-M1</td>
+</tr>
+<tr>
+<td>URL-34</td>
+<td>消費者</td>
+<td>消費者在訂餐付款時，需要能選擇多種主流電子支付方式，且不應被限制只能使用特定信用卡或需經過繁瑣驗證流程，以提升便利性與安全感。</td>
+<td>elicitation_r1</td>
+</tr>
+<tr>
+<td>URL-35</td>
+<td>消費者</td>
+<td>消費者在付款完成後，若訂單被取消或發生漏送，需能於短時間內獲得退款進度通知，並能清楚追蹤退款狀態，無需主動聯繫平台查詢</td>
+<td>R1-M1</td>
+</tr>
+<tr>
+<td>URL-36</td>
+<td>消費者</td>
+<td>消費者在選擇付款方式時，需能明確獲知平台對於付款安全與個資保障的政策，若無明確保障則不接受使用該平台</td>
+<td>R1-M1</td>
+</tr>
+<tr>
+<td>URL-37</td>
+<td>平台營運管理者</td>
+<td>平台營運管理者需要平台在金流與支付異常（如支付失敗但金額已扣、退款拖延、重複扣款）時，能即時查核並佐證交易流向，並主動協調第三方支付或商戶釐清責任，避免消費者、餐廳或外送員因異常而無法獲得即時處理</td>
+<td>R1-M1</td>
+</tr>
+<tr>
+<td>URL-38</td>
+<td>平台營運管理者</td>
+<td>平台營運管理者不可接受平台在金流資料出現無法追溯、資料缺漏或異常處理極度依賴第三方且平台無法即時掌控結果的情境，以避免營運合規風險</td>
+<td>R1-M1</td>
+</tr>
+<tr>
+<td>URL-39</td>
+<td>平台營運管理者</td>
+<td>平台營運管理者要求平台系統在處理消費者或合作對象的退款、退費或金流查證時，必須設有固定且明確的聯絡窗口與處理時效，並確保平台自有流程與責任明確，不可僅將問題轉交第三方即結案</td>
+<td>R1-M1</td>
+</tr>
+<tr>
+<td>URL-40</td>
+<td>消費者</td>
+<td>消費者在建立訂單時，需要平台提供多種主流且安全的付款選項，並確保付款過程安全透明且不涉及可疑頁面或不明資訊，且在結帳前明確揭示退款條款細節。</td>
+<td>elicitation_r1</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="system-requirement">System Requirement</h2>
+<h3 id="req-1-下單與餐廳瀏覽體驗">REQ-1: 下單與餐廳瀏覽體驗</h3>
+<ul>
+<li>Type: functional</li>
+<li>Priority: must</li>
+<li>Description: 當消費者使用訂餐外送系統時，系統應提供依據所在地或選定地點快速檢索並瀏覽鄰近餐廳（涵蓋多樣且具備合理價格餐廳），協助消費者順暢選餐、檢查訂單內容，並用不超過三個主要操作步驟（不含付款驗證）完成從選餐至訂單送出的流程。整個過程中應避免繁瑣步驟、重複資訊輸入及無必要要求，並於送單前提供不可省略的最終檢查畫面，預設顯示完整外送地址、各品項、數量、價格、金額及備註，讓消費者可再次編輯或確認所有關鍵內容，降低誤下單風險。</li>
+<li>Rationale: 整合消費者瀏覽、多樣餐廳選擇、價格資訊透明，以及快速流暢與可驗證的下單體驗，明確定義邊界並防止誤下單以契合真實情境底線。</li>
+<li>Source: URL-1, URL-4, URL-30, URL-33, R1-M2</li>
+<li>Acceptance Criteria:
+<ul>
+<li>消費者可於首頁瀏覽依地理位置或搜尋條件篩選的多家鄰近餐廳及其品項價格資訊。</li>
+<li>消費者可於同一流程內不超過三個主要步驟（排除付款驗證）完成選餐、訂單檢視與送單程序。</li>
+<li>所有訂單送出流程包含預設、不可省略之最終檢查畫面，內容涵蓋收餐地址、餐點明細（品項、數量、價格）、金額與備註，並允許於該畫面直接編輯、確認任一項目。</li>
+<li>消費者不需填寫任何非來源支持的強制性額外資訊，所有強制欄位僅限必要內容。</li>
+<li>送單流程若資訊未確認或缺漏，系統阻止誤下單，並以直覺提示處理，不可允許跳過檢查步驟。</li>
+</ul>
+</li>
+<li>Risks:
+<ul>
+<li>如檢查流程資訊未完整或檢查步驟落實不嚴，易引發誤下單、消費糾紛及客訴。</li>
+<li>『合理價格』之定義依通行市場標準，詳細需進一步界定具體參考基準。</li>
+</ul>
+</li>
+</ul>
+<h3 id="req-2-訂單進度查詢與異常反映">REQ-2: 訂單進度查詢與異常反映</h3>
+<ul>
+<li>Type: functional</li>
+<li>Priority: must</li>
+<li>Description: 消費者於訂餐後，系統應隨時提供訂單最新進度的查詢功能，並於餐點遲到、缺漏或異常時，提供消費者即時反映與申訴通道以利異常問題處理。</li>
+<li>Rationale: 強化訂單透明度及消費端異常處理能力，有助提升信任與體驗。</li>
+<li>Source: URL-2, R1-M2</li>
+<li>Acceptance Criteria:
+<ul>
+<li>消費者可在系統內查詢每筆訂單的處理狀態與配送進度。</li>
+<li>系統應於訂單配送過程中提供『遲到』或『缺漏』等異常選項供消費者即時申報。</li>
+<li>消費者提交異常後，系統應顯示確認與處理進度。</li>
+</ul>
+</li>
+</ul>
+<h3 id="req-3-訂單金流安全-退款與支付流程保障">REQ-3: 訂單金流安全、退款與支付流程保障</h3>
+<ul>
+<li>Type: functional</li>
+<li>Priority: must</li>
+<li>Description: 系統於消費者付款、訂單異常、退款及申訴處理時，必須確保全程金流資料安全，並於所有付款、退款與申訴流程提供明確資訊揭露、即時狀態查詢窗口與專責協助。每筆金流紀錄應完整可追溯，付款過程需經合法與加密通道處理，訂單取消或餐點異常時，消費者可於平台發起退款並獲知進度與聯絡協助，所有流程不得完全推責第三方，平台需負最終審核及責任。</li>
+<li>Rationale: 保障消費者金流安全、退款權益及申訴暢通，符合主管機關規範並提升服務信任。</li>
+<li>Source: URL-3, URL-35, URL-39, R1-M2</li>
+<li>Acceptance Criteria:
+<ul>
+<li>付款資訊經合法單位加密處理並有存取紀錄。</li>
+<li>每次金流處理、訂單異常與退款作業皆可於平台查詢完整追蹤進度（含金額、流程節點、預估完成時間與聯絡窗口）。</li>
+<li>退款事件發生後十分鐘內自動通知消費者進度，查詢免人工聯繫客服。</li>
+<li>平台自有專屬窗口、公告處理時效，不得僅轉交第三方即結案，並保留最終處理與責任。</li>
+<li>所有紀錄須完整追溯並保存，符合法定查核、調閱、資訊揭露標準。</li>
+</ul>
+</li>
+<li>Risks:
+<ul>
+<li>第三方處理效能或配合度不一，可能導致問題推諉或處理延遲。</li>
+<li>未落實流程責任與資訊揭露時將違法且損害消費者信任。</li>
+</ul>
+</li>
+</ul>
+<h3 id="req-4-個資與付款資訊保護">REQ-4: 個資與付款資訊保護</h3>
+<ul>
+<li>Type: non-functional</li>
+<li>Priority: must</li>
+<li>Description: 系統於處理消費者付款資訊及地址等個人資料時，需遵循個人資料保護法，並採取有效技術與管理措施，防止個資外洩、非法存取或濫用。</li>
+<li>Category: security</li>
+<li>Metric: 資料外洩與未經授權存取事件為零；合規稽核通過率達100%。</li>
+<li>Validation: 透過資安測試、內部稽核與主管機關審查比對個資資料安全狀態。</li>
+<li>Rationale: 確保消費者隱私與資安、符合法律與信任要求。</li>
+<li>Source: URL-5, R1-M2</li>
+<li>Acceptance Criteria:
+<ul>
+<li>全程加密保存及傳輸消費者付款資料與地址。</li>
+<li>僅授權人員或合法第三方可存取個資，並有存取紀錄。</li>
+<li>於發生資料外洩事件時，能即時通報並追蹤責任歸屬。</li>
+</ul>
+</li>
+<li>Risks:
+<ul>
+<li>未落實個資保護法，將受主管機關罰款並損害消費者信任。</li>
+</ul>
+</li>
+</ul>
+<h3 id="req-5-配送路線與訂單詳情導引">REQ-5: 配送路線與訂單詳情導引</h3>
+<ul>
+<li>Type: functional</li>
+<li>Priority: must</li>
+<li>Description: 當外送員收到新配送訂單時，系統應於地圖介面清楚展示最佳行車（送餐）路線、取餐地點、送達地址及餐點相關詳細資訊，以協助外送員高效率規劃與執行每筆配送任務。</li>
+<li>Rationale: 協助外送員快速掌握每筆配送任務詳情，以提升派單效率與正確性。</li>
+<li>Source: URL-6</li>
+<li>Acceptance Criteria:
+<ul>
+<li>外送員可於單一地圖介面查閱所需配送訂單的取餐點、送達點及最佳路線。</li>
+<li>每筆配送任務皆可顯示餐點取送資訊與特殊指示（若有）。</li>
+<li>地圖資訊須及時同步系統訂單狀態與任何變動。</li>
+</ul>
+</li>
+<li>Risks:
+<ul>
+<li>最佳路線判斷需依據即時交通與訂單特殊需求而動態調整，若數據來源不穩定將降低導航精度。</li>
+</ul>
+</li>
+<li>Assumptions:
+<ul>
+<li>系統可取得即時交通及訂單相關資訊以支援路線規劃。</li>
+</ul>
+</li>
+</ul>
+<h3 id="req-6-異常情境造成損失的減緩機制">REQ-6: 異常情境造成損失的減緩機制</h3>
+<ul>
+<li>Type: functional</li>
+<li>Priority: must</li>
+<li>Description: 系統於餐廳備餐延遲或消費者臨時取消訂單時，應提供外送員自動判斷並顯示合理派單、行程調整與損失減緩機制，協助減少外送員因不可控異常而額外承擔等待或白跑的時間損失。</li>
+<li>Rationale: 減少外送員受不可控訂單異常損失，提升運能利用及員工滿意度。</li>
+<li>Source: URL-7</li>
+<li>Acceptance Criteria:
+<ul>
+<li>如遇備餐延誤，系統自動評估更新派單或路線規劃，以提示或減少等待。</li>
+<li>訂單被消費者臨時取消時，系統顯示後續處理方式及外送員運力/收入影響。</li>
+<li>遭遇異常後，外送員可於介面確認損失紀錄及處理流程。</li>
+</ul>
+</li>
+<li>Risks:
+<ul>
+<li>異常損失賠償或調整流程需與平台規則及合約對齊，部分流程可能需要營運判定。</li>
+</ul>
+</li>
+<li>Assumptions:
+<ul>
+<li>系統能正確判斷異常類型且外送員資料完整記錄行程狀態。</li>
+</ul>
+</li>
+</ul>
+<h3 id="req-7-收入資訊查詢與計算透明">REQ-7: 收入資訊查詢與計算透明</h3>
+<ul>
+<li>Type: functional</li>
+<li>Priority: must</li>
+<li>Description: 外送員每完成一筆配送後，系統應即時更新並顯示當筆與當期累積收入明細，並公開薪資結算、獎勵與罰則規則，使外送員清楚查閱自身收入與相關計算方式。</li>
+<li>Rationale: 增進外送員對收入結構、評獎罰則透明度的信任，減少爭議。</li>
+<li>Source: URL-8</li>
+<li>Acceptance Criteria:
+<ul>
+<li>外送員可於系統介面查詢每筆訂單的收入明細與影響因素。</li>
+<li>系統完整揭露薪資計算、獎勵及罰則規則供查核。</li>
+<li>每結算週期、活動或異常紀錄後，收入明細可匯總顯示並可追溯查對。</li>
+</ul>
+</li>
+<li>Risks:
+<ul>
+<li>若薪資規則多變，訊息未即時同步平台最新規範，易引起理解落差。</li>
+</ul>
+</li>
+<li>Assumptions:
+<ul>
+<li>系統與平台薪資、獎罰規則清單皆維持同步更新。</li>
+</ul>
+</li>
+</ul>
+<h3 id="req-8-即時支援與聯繫渠道">REQ-8: 即時支援與聯繫渠道</h3>
+<ul>
+<li>Type: functional</li>
+<li>Priority: must</li>
+<li>Description: 外送員在配送或遇到訂單異常、無法聯絡收餐者、或需要協助時，系統應提供即時聯繫窗口，讓外送員便捷取得平台支援或相關協調處理。</li>
+<li>Rationale: 確保外送員能及時獲取協助與解決異常，保障服務流暢及安全。</li>
+<li>Source: URL-9</li>
+<li>Acceptance Criteria:
+<ul>
+<li>外送員可自訂單畫面直接發起與客服支援或專人聯繫。</li>
+<li>系統於報告異常狀況時即時指派處理協助並反映進度。</li>
+<li>所有聯絡紀錄與協助處理進度須可查詢。</li>
+</ul>
+</li>
+<li>Risks:
+<ul>
+<li>即時支援資源與人力調度不足，可能降低處理效率。</li>
+</ul>
+</li>
+<li>Assumptions:
+<ul>
+<li>外送員可即時傳送異常訊息並獲平台回應。</li>
+</ul>
+</li>
+</ul>
+<h3 id="req-9-系統公平性與負擔合理性">REQ-9: 系統公平性與負擔合理性</h3>
+<ul>
+<li>Type: non-functional</li>
+<li>Priority: must</li>
+<li>Description: 系統設計與派單流程應保障外送員不因繁複操作、無法控制的白跑、承擔非合理責任或遭遇不合理懲罰，而影響工作體驗與權益，落實平台決策透明及處罰遵循公開規則執行。</li>
+<li>Category: usability</li>
+<li>Metric: 派單與處罰異常申訴成立率低於5%；用戶端操作介面步驟限定三步以內完成主要配送作業。</li>
+<li>Validation: 結合用戶操作流程測試、派單異議追蹤與申訴結果分析。</li>
+<li>Rationale: 保障外送員公平工作環境及合理權益，提升平台公信力與人員穩定性。</li>
+<li>Source: URL-10</li>
+<li>Acceptance Criteria:
+<ul>
+<li>配送派單、取消與異常處理流程均須有申訴、查核與公式公開機制。</li>
+<li>外送員介面主配送流程三步內可完成；無需重複不合理操作。</li>
+<li>任意白跑與懲罰均可回溯查詢其合理性，並有異議通道處理。</li>
+</ul>
+</li>
+<li>Risks:
+<ul>
+<li>公平性定義與流程設計需與實際經營管理規則一致，否則難以落實。</li>
+</ul>
+</li>
+<li>Assumptions:
+<ul>
+<li>平台規則與處理流程皆對外送員公開且可檢查。</li>
+</ul>
+</li>
+</ul>
+<h3 id="req-10-營運統計報表產生與查詢">REQ-10: 營運統計報表產生與查詢</h3>
+<ul>
+<li>Type: functional</li>
+<li>Priority: must</li>
+<li>Description: 系統應能每日自動彙整並生成訂單量、交易金額與熱門時段等營運數據報表，供平台營運管理者查詢，以即時掌握平台營運狀況與趨勢。</li>
+<li>Rationale: 及時掌握營運指標，有助決策並快速調整營運策略。</li>
+<li>Source: URL-11</li>
+<li>Acceptance Criteria:
+<ul>
+<li>營運管理者可查詢每日訂單數、交易金額、熱門時段至小時等級的統計報表。</li>
+<li>營運數據應最遲於次日中午前完成彙總並可查閱。</li>
+<li>可依指定日期、時段篩選主要統計數據。</li>
+<li>報表數據與訂單系統實際資料可核對、一致。</li>
+</ul>
+</li>
+</ul>
+<h3 id="req-11-投訴糾紛及詐欺行為追蹤與防範">REQ-11: 投訴糾紛及詐欺行為追蹤與防範</h3>
+<ul>
+<li>Type: functional</li>
+<li>Priority: must</li>
+<li>Description: 系統應具備對平台投訴、糾紛及詐欺行為的自動化追蹤、處理與防範能力，協助營運管理者即時發現異常、調查事件並執行防範措施，以維護平台安全與服務品質。</li>
+<li>Rationale: 維護平台運作安全，保障用戶體驗與信任。</li>
+<li>Source: URL-12</li>
+<li>Acceptance Criteria:
+<ul>
+<li>系統可統計並追蹤每日/每週投訴與糾紛件數及處理流程狀態。</li>
+<li>發現批次或高頻異常事件時自動通知營運管理者。</li>
+<li>具備標記可疑用戶或訂單及啟動防詐機制。</li>
+<li>所有投訴及詐欺處理過程均有詳實記錄可供稽核。</li>
+</ul>
+</li>
+<li>Risks:
+<ul>
+<li>自動識別詐欺需依賴監控規則與資料精度，誤判或偵測不足會影響服務聲譽。</li>
+</ul>
+</li>
+</ul>
+<h3 id="req-12-營運合規性與流程穩定性">REQ-12: 營運合規性與流程穩定性</h3>
+<ul>
+<li>Type: non-functional</li>
+<li>Priority: must</li>
+<li>Description: 系統涉及使用者註冊、身份驗證、金流結算與數據處理等基礎流程時，須符合適用法規（個資法、消保法、電子支付條例等）之合規要求，並維持服務流程穩定，確保平台營運不中斷。</li>
+<li>Category: reliability</li>
+<li>Metric: 合規評鑑與稽核通過率100%；關鍵基礎流程年無重大違規事件、年可用率99.9%以上。</li>
+<li>Validation: 定期法規稽核報告、流程測試與故障追蹤。</li>
+<li>Rationale: 重要流程合規且穩定營運是平台持續服務的基礎。</li>
+<li>Source: URL-13</li>
+<li>Acceptance Criteria:
+<ul>
+<li>所有註冊、身份驗證、金流結算流程符合法定規範，通過內外部合規查核。</li>
+<li>服務運作時，系統須達成全年99.9%以上可用率。</li>
+<li>關鍵流程異常應保有自動監控與即時告警。</li>
+</ul>
+</li>
+<li>Risks:
+<ul>
+<li>法規修正可能造成合規機制需快速調整。</li>
+<li>流程中斷將造成營運損失與品牌受損。</li>
+</ul>
+</li>
+<li>Assumptions:
+<ul>
+<li>主要法規條件已取得明確解讀與內部遵循規劃。</li>
+</ul>
+</li>
+</ul>
+<h3 id="req-13-營運成本控管">REQ-13: 營運成本控管</h3>
+<ul>
+<li>Type: non-functional</li>
+<li>Priority: should</li>
+<li>Description: 系統設計及營運過程必須避免產生不必要的額外成本負擔，包括但不限於第三方抽成過高、伺服器資源超量或客服資源使用效率低下，以利平台財務健全營運。</li>
+<li>Category: efficiency</li>
+<li>Metric: 伺服器運算資源利用率低於70%；單筆訂單客服處理成本有明顯邊界規劃。</li>
+<li>Validation: 運算資源監控報表、財務成本分析與抽成協議定期審查。</li>
+<li>Rationale: 有效成本控管可提升營運效率並降低財務風險。</li>
+<li>Source: URL-14</li>
+<li>Acceptance Criteria:
+<ul>
+<li>引入第三方服務或功能設計時，需有成本效益評估機制。</li>
+<li>關鍵服務如客服與伺服器資源，均應能產出運作與成本使用報表。</li>
+<li>超出預設成本預算時系統須能預警。</li>
+</ul>
+</li>
+<li>Risks:
+<ul>
+<li>第三方抽成與資源需求變動可能導致整體成本大幅增加。</li>
+</ul>
+</li>
+<li>Assumptions:
+<ul>
+<li>有明確成本效益評估標準並能落實於系統功能設計階段。</li>
+</ul>
+</li>
+</ul>
+<h3 id="req-14-營運規則-價格與服務範圍彈性調整">REQ-14: 營運規則、價格與服務範圍彈性調整</h3>
+<ul>
+<li>Type: functional</li>
+<li>Priority: must</li>
+<li>Description: 系統應提供平台營運管理者依實際營運需求，彈性調整營運相關規則（如服務費率、合作條件）、產品價格或平台服務範圍，以即時回應市場與營運策略變動。</li>
+<li>Rationale: 強化平台因應市場與政策調整能力，保持競爭彈性與管理效率。</li>
+<li>Source: URL-15</li>
+<li>Acceptance Criteria:
+<ul>
+<li>營運管理者可即時線上設定及更新平台相關營運規則或條款。</li>
+<li>價格、服務範圍調整於設定後在指定時間內於用戶端生效。</li>
+<li>所有規則調整均自動產生異動紀錄，供事後稽核與查詢。</li>
+</ul>
+</li>
+<li>Risks:
+<ul>
+<li>調整規則若未及時通報用戶或合作方，易引發溝通爭議或營運斷層。</li>
+</ul>
+</li>
+<li>Assumptions:
+<ul>
+<li>平台擁有即時推播調整訊息之技術與流程能力。</li>
+</ul>
+</li>
+</ul>
+<h3 id="req-15-菜單管理與商品上下架">REQ-15: 菜單管理與商品上下架</h3>
+<ul>
+<li>Type: functional</li>
+<li>Priority: must</li>
+<li>Description: 當餐廳商家需要管理平台上的餐點資訊時，系統應提供簡便且直覺的介面，讓商家可以快速調整餐點價格，以及新增、修改或上下架各項商品，並於操作後即時更新於消費者端菜單展示。</li>
+<li>Rationale: 協助商家靈活管理菜單，因應促銷或臨時變動，提升營運效率與消費者體驗。</li>
+<li>Source: URL-16</li>
+<li>Acceptance Criteria:
+<ul>
+<li>餐廳商家可於後台介面完成商品價格調整，更新於消費者端不超過三分鐘內反映。</li>
+<li>餐廳商家可自行新增、編輯或下架任一商品，且操作流程不超過三個步驟。</li>
+<li>上下架或價格調整後，消費者查閱該餐廳菜單時資訊保持一致且無異常。</li>
+</ul>
+</li>
+<li>Risks:
+<ul>
+<li>商品上下架過於頻繁時，可能引起消費者訂單錯誤或商品資訊落差。</li>
+</ul>
+</li>
+<li>Assumptions:
+<ul>
+<li>商家具備足夠權限直接操作其所有商品資料。</li>
+</ul>
+</li>
+</ul>
+<h3 id="req-16-訂單即時通知">REQ-16: 訂單即時通知</h3>
+<ul>
+<li>Type: functional</li>
+<li>Priority: must</li>
+<li>Description: 當餐廳商家收到新訂單、訂單異動或取消時，系統應即時以明確方式推播通知至商家指定設備或平台介面，協助商家及時掌握訂單處理需求，避免遺漏訂單或延誤出餐。</li>
+<li>Rationale: 即時且明確通知可減少遺漏訂單風險，確保流程順暢與顧客服務品質。</li>
+<li>Source: URL-17</li>
+<li>Acceptance Criteria:
+<ul>
+<li>每筆新訂單、異動或取消，系統於十秒內推播通知至商家管理介面或綁定設備。</li>
+<li>通知內容需包含訂單編號、品項、外送狀態及必要處理步驟。</li>
+<li>商家可於介面查詢所有未處理與歷史通知紀錄。</li>
+</ul>
+</li>
+<li>Risks:
+<ul>
+<li>網路或設備異常可能導致通知延遲或遺漏，需有記錄與查詢補救機制。</li>
+</ul>
+</li>
+</ul>
+<h3 id="req-17-訂單詳細資訊與到達狀態查詢">REQ-17: 訂單詳細資訊與到達狀態查詢</h3>
+<ul>
+<li>Type: functional</li>
+<li>Priority: must</li>
+<li>Description: 餐廳商家可於平台操作介面清楚查詢每筆訂單的詳細內容（如品項、消費者備註、取送時段等）及外送員即時到達狀態，以方便安排備餐順序並降低由於外送員延誤或消費者遲到導致的流程混亂。</li>
+<li>Rationale: 強化商家資訊透明度，有助精準安排出餐並降低出錯與延誤。</li>
+<li>Source: URL-19</li>
+<li>Acceptance Criteria:
+<ul>
+<li>每筆訂單顯示詳細品項、備註、外送員預計到達時間與當前狀態。</li>
+<li>餐廳商家介面可即時查詢並篩選所有進行中及已完成訂單。</li>
+<li>外送員抵達取餐時，系統介面應顯示通知與時間戳記。</li>
+</ul>
+</li>
+<li>Risks:
+<ul>
+<li>若外送員定位或狀態回報不及時，商家決策仍會受到影響。</li>
+</ul>
+</li>
+<li>Assumptions:
+<ul>
+<li>外送員端有穩定定位與到達狀態同步機制。</li>
+</ul>
+</li>
+</ul>
+<h3 id="req-18-申訴與損失減緩機制">REQ-18: 申訴與損失減緩機制</h3>
+<ul>
+<li>Type: functional</li>
+<li>Priority: must</li>
+<li>Description: 當消費者臨時取消訂單或發生餐點評分爭議時，平台應提供餐廳商家申訴與保護機制，讓商家可就異常訂單或不公評分提出申訴、說明其原因，並於調查期間暫緩損失歸屬，以保障其應有權益。</li>
+<li>Rationale: 避免因不可控消費端行為造成商家利益損失，提升平台合作意願。</li>
+<li>Source: URL-18</li>
+<li>Acceptance Criteria:
+<ul>
+<li>商家可針對消費者臨時取消訂單或低分評價提出申訴，並於系統中傳送說明及附加證據。</li>
+<li>申訴期間，相關爭議訂單之損失暫不全數歸於商家，待審核後依平台規則決定損失分擔。</li>
+<li>平台申訴進度應於商家端介面可即時查詢。</li>
+</ul>
+</li>
+<li>Risks:
+<ul>
+<li>損失分攤或申訴流程不明將引發爭議或降低商家信任。</li>
+</ul>
+</li>
+<li>Assumptions:
+<ul>
+<li>平台訂有明確申訴調查及公平審核標準。</li>
+</ul>
+</li>
+</ul>
+<h3 id="req-19-分潤與抽成規則透明性">REQ-19: 分潤與抽成規則透明性</h3>
+<ul>
+<li>Type: non-functional</li>
+<li>Priority: must</li>
+<li>Description: 平台之分潤和抽成標準，必須具備資訊透明並持續於商家端可查，且遵循穩定合理原則，相關調整應依規且提前公告，以確保餐廳商家長期信任與合作意願。</li>
+<li>Category: transparency</li>
+<li>Metric: 所有活躍商家可隨時查詢目前適用之分潤/抽成規則與歷史異動紀錄，政策調整提前至少七日公告。</li>
+<li>Validation: 查驗商家介面查詢功能、公告紀錄及歷史調整資訊完整性。</li>
+<li>Rationale: 維持分潤與成本結構之透明與合理，促成平台與商家長期合作並符合法規預期。</li>
+<li>Source: URL-20</li>
+<li>Acceptance Criteria:
+<ul>
+<li>商家端界面全天候可查詢最新分潤、抽成標準及異動公告。</li>
+<li>平台每次分潤或抽成計算調整，須於生效七日前公告並推播通知商家。</li>
+<li>所有異動紀錄均可完整溯源與查詢。</li>
+</ul>
+</li>
+<li>Risks:
+<ul>
+<li>抽成計算與公告若不透明，將影響商家信賴，違反主管機關政策易致裁罰。</li>
+</ul>
+</li>
+</ul>
+<h3 id="req-20-訂單處理與結帳金額一致性">REQ-20: 訂單處理與結帳金額一致性</h3>
+<ul>
+<li>Type: functional</li>
+<li>Priority: must</li>
+<li>Description: 當餐廳商家處理訂單及進行結帳時，系統應確保訂單品項、數量、金額與實際配送情形相符，協助商家避免因訂單資料錯誤或結帳異常而產生收益損失。</li>
+<li>Rationale: 確保餐廳商家收益不受系統資料失誤或結帳異常影響。</li>
+<li>Source: URL-21</li>
+<li>Acceptance Criteria:
+<ul>
+<li>訂單品項、數量與金額於商家介面可供核對並與結帳金額保持一致。</li>
+<li>每筆訂單結帳金額如與實際消費情形不符，須有異常警示與處理機制。</li>
+<li>訂單調整、取消或異常更動均應記錄於系統，並於結帳時同步反映。</li>
+</ul>
+</li>
+<li>Risks:
+<ul>
+<li>若系統資料同步不及時，可能發生結帳與實際配送結果不符，導致商家損失。</li>
+</ul>
+</li>
+</ul>
+<h3 id="req-21-多地址管理與自動定位填寫">REQ-21: 多地址管理與自動定位填寫</h3>
+<ul>
+<li>Type: functional</li>
+<li>Priority: should</li>
+<li>Description: 系統應允許消費者管理多個常用收餐地址，並於訂餐時可選擇常用地址或利用定位功能自動填寫當前收餐位置，以提升訂餐過程的便利與準確性。</li>
+<li>Rationale: 提升填寫地址效率與正確性，減少配送錯誤並強化使用體驗。</li>
+<li>Source: URL-22</li>
+<li>Acceptance Criteria:
+<ul>
+<li>消費者可於帳戶資料管理多個常用收餐地址。</li>
+<li>訂餐流程中可快速選擇既有收餐地址或自動帶入定位所得地址。</li>
+<li>每次訂餐可調整、增刪、指定收餐地址，且介面友善。</li>
+</ul>
+</li>
+<li>Risks:
+<ul>
+<li>定位功能受硬體或網路限制可能造成地址不準確。</li>
+<li>多地址資料需妥善管理避免資訊外洩。</li>
+</ul>
+</li>
+<li>Assumptions:
+<ul>
+<li>使用者終端裝置支援定位功能。</li>
+<li>消費者有管理多地址的需求。</li>
+</ul>
+</li>
+</ul>
+<h3 id="req-22-收餐地址詳細備註記錄">REQ-22: 收餐地址詳細備註記錄</h3>
+<ul>
+<li>Type: functional</li>
+<li>Priority: should</li>
+<li>Description: 在消費者輸入或選擇收餐地址時，系統應提供填寫詳細備註（如門牌、樓層、社區出入口說明或特殊聯繫方式）之欄位，以降低配送過程送錯地點或聯絡困難的機率。</li>
+<li>Rationale: 協助外送員正確送達，減少配送失誤及聯絡困難。</li>
+<li>Source: URL-23</li>
+<li>Acceptance Criteria:
+<ul>
+<li>消費者可於每次訂餐填寫或編輯地址備註欄，內容可涵蓋樓層、門牌或進出說明。</li>
+<li>該備註資訊須於相關訂單同步提供給外送員。</li>
+<li>備註資訊應適當保存並依個資法規要求管理。</li>
+</ul>
+</li>
+<li>Risks:
+<ul>
+<li>消費者輸入備註內容若不夠精確仍可能發生誤送。</li>
+<li>過度揭露個資有隱私疑慮，需留意資料管理合規。</li>
+</ul>
+</li>
+</ul>
+<h3 id="req-23-第三方系統資料權責與分潤合約明訂">REQ-23: 第三方系統資料權責與分潤合約明訂</h3>
+<ul>
+<li>Type: constraint</li>
+<li>Description: 平台與第三方餐飲、支付及配送系統合作時，必須於合作合約中明確界定資料流向、用途、保存及交付規則，並以書面合約確認分潤、抽成計算流程及各方責任歸屬，確保平台不承擔非自身責任範圍，並符合法規要求。</li>
+<li>Rationale: 規避法定或財務風險，確保利益歸屬明確及合規經營。</li>
+<li>Source: URL-24</li>
+<li>Acceptance Criteria:
+<ul>
+<li>所有第三方對接必有合約明訂資料流向、儲存、交付規則與查核權限。</li>
+<li>合約條款明確載明分潤與抽成計算流程，以及相關責任歸屬。</li>
+<li>契約內容符合法定資料權責、稽核及消費者保護標準。</li>
+</ul>
+</li>
+<li>Risks:
+<ul>
+<li>合約未明訂或條款爭議可能增加法律糾紛與合規風險。</li>
+</ul>
+</li>
+</ul>
+<h3 id="req-24-第三方對接訂單與金流查核配合">REQ-24: 第三方對接訂單與金流查核配合</h3>
+<ul>
+<li>Type: functional</li>
+<li>Priority: must</li>
+<li>Description: 平台需具備全面稽查、查核與追蹤外部第三方系統對接的訂單、金流與異常紀錄之能力，並要求合作第三方配合查核流程以確保所有對接流程資料具備可追溯性與透明度。</li>
+<li>Rationale: 確保跨平台合作流程透明、可追溯及符合法定查核規範。</li>
+<li>Source: URL-25</li>
+<li>Acceptance Criteria:
+<ul>
+<li>營運管理者可查詢外部第三方對接的訂單、金流及異常紀錄完整資料。</li>
+<li>發現資料異常時，第三方須依約於合理時間內提供必要查核協助。</li>
+<li>查核相關操作皆有可被查詢的紀錄，並符合法定監管及稽核要求。</li>
+</ul>
+</li>
+<li>Risks:
+<ul>
+<li>第三方若查核配合度不足，造成平台無法履行法遵或管理要求。</li>
+</ul>
+</li>
+</ul>
+<h3 id="req-25-最低容錯與資料稽核標準設立">REQ-25: 最低容錯與資料稽核標準設立</h3>
+<ul>
+<li>Type: constraint</li>
+<li>Description: 當相關服務流程、資料處理或金流對接尚無明確法規規範時，平台必須於合作合約、服務水準協議（SLA）、或系統設計流程中，所涉及的運作情境中設定最低容錯（Fault Tolerance）要求及資料稽核標準，確保資料記錄、對帳、異常偵測具備驗證與審查能力，以降低平台營運風險。</li>
+<li>Rationale: 於法規不全情况下，以最低標準強化營運管理，避免損失及責任不明。</li>
+<li>Source: URL-26</li>
+<li>Acceptance Criteria:
+<ul>
+<li>缺乏主管機關明確指引時，所有合作與對接合約（含SLA）須載明可量化的容錯標準和資料稽核機制。</li>
+<li>系統運作時可查驗容錯與資料稽核標準執行情形。</li>
+<li>如遇新服務或資料流程須於正式上線前由營運管理者審查容錯與稽核規範覆蓋性。</li>
+</ul>
+</li>
+<li>Risks:
+<ul>
+<li>若標準不明或未執行，平台面臨因資料或處理錯誤造成財務或法規風險。</li>
+</ul>
+</li>
+</ul>
+<h3 id="req-26-第三方合規合作限制">REQ-26: 第三方合規合作限制</h3>
+<ul>
+<li>Type: constraint</li>
+<li>Description: 平台不得與無法遵守合規指引、對帳流程不透明或資料資安有疑慮的第三方合作，需確保任何合作方皆通過平台所訂稽核與安全要求，否則應禁止其參與平台核心交易、資料流程及金流業務。</li>
+<li>Rationale: 保障平台運作安全及合規，避免第三方風險影響核心業務。</li>
+<li>Source: URL-27</li>
+<li>Acceptance Criteria:
+<ul>
+<li>所有第三方合作方須簽署並遵守平台合規指引與資安標準。</li>
+<li>合作第三方對帳、金流及資料處理流程透明並可供平台查核。</li>
+<li>如有合規或資安疑慮時，平台有終止合作或暫停第三方服務之權限。</li>
+</ul>
+</li>
+<li>Risks:
+<ul>
+<li>未及時辨識合作方合規風險，將衍生資料外洩、對帳落差及法律責任。</li>
+</ul>
+</li>
+</ul>
+<h3 id="req-27-缺貨通知與消費者選擇處理機制">REQ-27: 缺貨通知與消費者選擇處理機制</h3>
+<ul>
+<li>Type: functional</li>
+<li>Priority: must</li>
+<li>Description: 當餐廳商家遇商品臨時缺貨時，系統應即時通知該筆訂單之消費者，並於平台操作介面讓消費者簡便地選擇更換商品、取消缺貨餐點或保留訂單，其流程要求即時反映餐廳端狀態變動，並具備高度易用性，協助商家維持出餐效率與減少作業負擔。</li>
+<li>Rationale: 即時互動降低溝通延遲與人為錯誤，提升餐廳作業效率與消費端滿意度。</li>
+<li>Source: URL-28</li>
+<li>Acceptance Criteria:
+<ul>
+<li>餐廳商家於缺貨標記後，系統於30秒內推播通知消費者缺貨情形。</li>
+<li>消費者於接獲通知後，可直接在平台選擇『更換商品』、『取消缺貨項目』或『保留原訂單』，操作步驟不超過三步。</li>
+<li>處理結果於商家與消費者端即時同步並更新訂單狀態。</li>
+</ul>
+</li>
+<li>Risks:
+<ul>
+<li>網路延遲、通知失效或介面不直覺可能導致流程中斷，商家或顧客體驗受損。</li>
+</ul>
+</li>
+<li>Assumptions:
+<ul>
+<li>消費者於限定時效內回覆（若無回應則依平台後續缺貨流程處理）。</li>
+</ul>
+</li>
+</ul>
+<h3 id="req-28-缺貨處理流程標準與損失歸屬機制">REQ-28: 缺貨處理流程標準與損失歸屬機制</h3>
+<ul>
+<li>Type: functional</li>
+<li>Priority: must</li>
+<li>Description: 系統需建立並公開缺貨處理標準作業流程，明訂當消費者於平台缺貨通知後未及時回應時的自動處理方式，以及針對評價和損失歸屬的原則，避免商家單方承擔評分損失或經濟責任，並確保相關規範透明可查。</li>
+<li>Rationale: 確保缺貨流程的公平性、避免餐廳商家過度承擔平台缺貨損失，強化平台合作意願。</li>
+<li>Source: URL-29</li>
+<li>Acceptance Criteria:
+<ul>
+<li>缺貨處理流程及損失歸屬原則於平台公開、供商家及消費者查閱。</li>
+<li>消費者未於通知後指定時間內回應，系統依預設自動處理方式（如取消缺貨項目）。</li>
+<li>爭議處理結果於訂單結案後，同步反映於評價與損失分攤決策中並有查詢紀錄。</li>
+</ul>
+</li>
+<li>Risks:
+<ul>
+<li>自動處理機制及損失歸屬原則若不明確或有爭議，將引發客訴及信任危機。</li>
+</ul>
+</li>
+<li>Assumptions:
+<ul>
+<li>平台具備調查、記錄與自動分攤評分損失的規則與流程技術能力。</li>
+</ul>
+</li>
+</ul>
+<h3 id="req-29-個人資料處理告知-用途說明與同意紀錄">REQ-29: 個人資料處理告知、用途說明與同意紀錄</h3>
+<ul>
+<li>Type: constraint</li>
+<li>Description: 系統於訂單建立、地址儲存、訂單內容檢查與備註等涉及個人資料處理流程時，必須明確向消費者揭露法定蒐集告知、資料用途、第三方串接主要資料流向及用途，並取得並保存消費者同意紀錄，以符合法律規範並維護資料處理透明度。</li>
+<li>Rationale: 符合法定個資處理義務，降低資料處理不透明的法律與營運風險。</li>
+<li>Source: URL-31</li>
+<li>Acceptance Criteria:
+<ul>
+<li>於個資蒐集節點（如訂單建立、地址儲存）明確顯示法定告知及用途說明。</li>
+<li>每筆資料蒐集均有消費者同意勾選與紀錄保存機制。</li>
+<li>第三方資料流向及利用用途於過程中公開揭露。</li>
+<li>所有同意及揭露紀錄可供營運管理者查詢及追溯。</li>
+<li>資料處理流程符合個人資料保護法及主管機關規範。</li>
+</ul>
+</li>
+<li>Risks:
+<ul>
+<li>未落實即違反個資法，平台將面臨罰款或信任危機。</li>
+</ul>
+</li>
+</ul>
+<h3 id="req-30-資料流-授權與訂單紀錄稽核與即時查核">REQ-30: 資料流、授權與訂單紀錄稽核與即時查核</h3>
+<ul>
+<li>Type: functional</li>
+<li>Priority: must</li>
+<li>Description: 系統應具備將資料流、使用授權、訂單細節往來、第三方串接紀錄即時保存並可被查核的能力，營運管理者可隨時查詢平台與第三方主要資料流及合約條款，並於主管機關要求時提供完整後台資料處理相關查證佐證，以確保營運合規及資料透明。</li>
+<li>Rationale: 落實法定稽核與查證義務，維持平台合規與品牌信任。</li>
+<li>Source: URL-32</li>
+<li>Acceptance Criteria:
+<ul>
+<li>營運管理者可即時查詢資料流、授權、訂單與第三方合作資料處理紀錄。</li>
+<li>系統保存第三方資料串接明細及合約條款，並可隨時產生調閱副本。</li>
+<li>主管機關查核請求時，能於法定時效內完整提供所需資料與佐證紀錄。</li>
+<li>所有資料查核歷史均須有存取紀錄，符合內部稽核及法規要求。</li>
+</ul>
+</li>
+<li>Risks:
+<ul>
+<li>第三方配合度不足或紀錄保存不全恐造成查核失敗導致裁罰。</li>
+</ul>
+</li>
+</ul>
+<h3 id="req-31-多元主流電子支付選擇">REQ-31: 多元主流電子支付選擇</h3>
+<ul>
+<li>Type: functional</li>
+<li>Priority: must</li>
+<li>Description: 消費者於訂單付款流程中，系統必須支援多種主流電子支付方式作為繳款選項，不得僅限於單一信用卡或設置繁瑣驗證程序，以提升付款便利性與消費安全感。</li>
+<li>Rationale: 擴大支付彈性與便捷性，增強顧客安全及下單意願。</li>
+<li>Source: URL-34</li>
+<li>Acceptance Criteria:
+<ul>
+<li>結帳畫面須提供多種主流電子支付方式（如多家信用卡、行動支付、第三方支付平台等）。</li>
+<li>不得僅限制單一發卡組織或單一支付方式。</li>
+<li>支付驗證流程簡便，不得要求繁瑣重覆認證（如過多步驟、重複填寫驗證碼等）。</li>
+</ul>
+</li>
+<li>Risks:
+<ul>
+<li>第三方支付支援範圍隨外部政策調整，仍須兼顧法遵與資安。</li>
+</ul>
+</li>
+<li>Assumptions:
+<ul>
+<li>主流電子支付方式之定義依市場通行現況及主管機關公告調整。</li>
+</ul>
+</li>
+</ul>
+<h3 id="req-32-付款安全與個資保障政策揭露">REQ-32: 付款安全與個資保障政策揭露</h3>
+<ul>
+<li>Type: non-functional</li>
+<li>Priority: must</li>
+<li>Description: 系統於消費者選擇付款方式時，必須明確揭露平台付款安全政策、個資保護措施，並於資訊缺乏透明或保障內容不符法定要求時，阻止消費者完成付款及使用平台功能。</li>
+<li>Category: security</li>
+<li>Metric: 所有付款頁面均主動揭露安全政策與個資保障條款，資訊不符規範時無法完成支付流程。</li>
+<li>Validation: 確認所有結帳流程頁面含有明確資訊揭露；稽核未揭露或資訊不符者不可結帳。</li>
+<li>Rationale: 消費者安全信任來自於平台公開政策及合規保障，符合法規及平台信賴基礎。</li>
+<li>Source: URL-36</li>
+<li>Acceptance Criteria:
+<ul>
+<li>消費者於選擇付款方式時可明確查閱平台付款安全與個資保障政策內容。</li>
+<li>無明確資訊揭露或政策內容不符主管機關規範時，平台須自動阻止消費者完成交易。</li>
+<li>所有有疑慮或不明資訊來源的付款選項應標明或限制使用。</li>
+</ul>
+</li>
+<li>Risks:
+<ul>
+<li>未揭露或資訊落差將影響消費者使用意願並違反法規，致平台受罰。</li>
+</ul>
+</li>
+</ul>
+<h3 id="req-33-金流與支付異常查核與協調處理">REQ-33: 金流與支付異常查核與協調處理</h3>
+<ul>
+<li>Type: functional</li>
+<li>Priority: must</li>
+<li>Description: 系統於支付異常（如支付失敗但金額已扣、退款拖延、重複扣款等）發生時，須能即時查核與佐證交易流向，並主動協調第三方支付或商戶以釐清責任歸屬，協助及時處理消費者、餐廳及外送員端的相關異常。</li>
+<li>Rationale: 避免異常處理責任不清，保障用戶權益並降低平台合規風險。</li>
+<li>Source: URL-37</li>
+<li>Acceptance Criteria:
+<ul>
+<li>營運管理者可即時查詢每筆異常交易的完整金流與追蹤紀錄。</li>
+<li>系統於發生異常後主動啟動與第三方支付或商戶的協調流程，保障及時處理與責任明確歸屬。</li>
+<li>消費者、餐廳或外送員如遇支付異常，平台應主動通知處理進度與聯絡方式。</li>
+</ul>
+</li>
+<li>Risks:
+<ul>
+<li>協調流程停滯或查核資料不全將影響異常處理效率，損害用戶體驗與平台聲譽。</li>
+</ul>
+</li>
+</ul>
+<h3 id="req-34-金流資料追溯性與平台控制責任">REQ-34: 金流資料追溯性與平台控制責任</h3>
+<ul>
+<li>Type: constraint</li>
+<li>Description: 平台關於所有金流資料，必須確保可完整追溯，不得出現資料缺漏或異常處理過度仰賴第三方且平台無法即時掌控結果的情境，以避免營運合規風險。</li>
+<li>Rationale: 平台需自主管理金流與資料，防止合規缺口及風險外溢。</li>
+<li>Source: URL-38</li>
+<li>Acceptance Criteria:
+<ul>
+<li>所有金流紀錄皆有完整存證與可追蹤鏈結。</li>
+<li>任何異常處理流程不得完全交由第三方執行並且應由平台負主責審核結果。</li>
+<li>平台因第三方失誤如產生風險損失時，應保留內部查核、即時追蹤與補償對應措施。</li>
+</ul>
+</li>
+<li>Risks:
+<ul>
+<li>過度仰賴第三方導致資料遺失或監管不及，平台將面臨重大法律風險。</li>
+</ul>
+</li>
+</ul>
+<h3 id="req-35-主流安全付款選項與退款條款揭示">REQ-35: 主流安全付款選項與退款條款揭示</h3>
+<ul>
+<li>Type: functional</li>
+<li>Priority: must</li>
+<li>Description: 系統於消費者建立訂單並付款時，須提供多種主流且安全的付款選項，確保付款流程安全透明，未出現可疑頁面或不明資訊，並於結帳前明確揭示退款條款細節供消費者查閱。</li>
+<li>Rationale: 提升付款便利性、透明度與安全信任感，並強化資訊揭露。</li>
+<li>Source: URL-40</li>
+<li>Acceptance Criteria:
+<ul>
+<li>消費者可於結帳時選用多種主流且隸屬合法單位之付款方式。</li>
+<li>付款過程清楚揭示安全標章與付款資訊來源，不得出現可疑頁面或第三方未明確標識。</li>
+<li>於結帳前提供完整退款條款細節讓消費者查閱，同時記錄其閱覽狀況。</li>
+</ul>
+</li>
+<li>Risks:
+<ul>
+<li>第三方頁面資訊不透明或退款條款難以查驗時，恐引發消費糾紛與信任危機。</li>
+</ul>
+</li>
+<li>Assumptions:
+<ul>
+<li>主流支付方式依市場與主管機關最新公告動態調整。</li>
+</ul>
+</li>
+</ul>
+<h2 id="system-models">System Models</h2>
+<h3 id="sm-1-訂餐外送系統情境圖-contextdiagram">SM-1 訂餐外送系統情境圖 (context_diagram)</h3>
+<p><img src="../models/%E8%A8%82%E9%A4%90%E5%A4%96%E9%80%81%E7%B3%BB%E7%B5%B1%E6%83%85%E5%A2%83%E5%9C%96.png" alt="訂餐外送系統情境圖" /></p>
+<p>此情境圖用來釐清訂餐外送系統的系統邊界，明確呈現消費者、外送員、餐廳商家與平台營運管理者四大利害關係人，及其與系統間的主要資料流、事件流與責任互動。</p>
+<h3 id="sm-2-訂餐外送系統主要用例圖-usecasediagram">SM-2 訂餐外送系統主要用例圖 (use_case_diagram)</h3>
+<p><img src="../models/%E8%A8%82%E9%A4%90%E5%A4%96%E9%80%81%E7%B3%BB%E7%B5%B1%E4%B8%BB%E8%A6%81%E7%94%A8%E4%BE%8B%E5%9C%96.png" alt="訂餐外送系統主要用例圖" /></p>
+<h4 id="1-消費者">1. 消費者</h4>
+<div class="table-wrap"><table class="table-compact">
+<thead>
+<tr>
+<th>UC ID</th>
+<th>Use Case</th>
+<th>Purpose</th>
+<th>Interface</th>
+<th>Related Requirement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>UC1</td>
+<td>瀏覽餐廳與餐點</td>
+<td>讓消費者可以瀏覽平台上可供選擇的餐廳與其餐點資訊，作為下單前的查詢與比較依據。</td>
+<td>餐廳列表頁、餐廳詳細頁、餐點菜單頁</td>
+<td>URL-1, URL-4</td>
+</tr>
+<tr>
+<td>UC2</td>
+<td>建立與管理訂單</td>
+<td>協助消費者建立新訂單、檢查訂單內容、修改或取消訂單，並管理歷史訂單紀錄。</td>
+<td>訂單建立頁、訂單檢查頁、訂單明細頁、訂單歷史紀錄頁</td>
+<td>URL-1, URL-22, URL-23, URL-30, URL-33</td>
+</tr>
+<tr>
+<td>UC3</td>
+<td>付款與退款</td>
+<td>提供消費者選擇付款方式、完成付款、查詢退款進度與申請退款的功能，並保障金流安全。</td>
+<td>付款方式選擇頁、付款流程頁、退款進度查詢頁、退款申請頁</td>
+<td>URL-3, URL-34, URL-35, URL-36, URL-40, URL-5</td>
+</tr>
+<tr>
+<td>UC4</td>
+<td>查詢訂單進度</td>
+<td>讓消費者即時查詢訂單處理、配送進度與預計送達時間。</td>
+<td>訂單進度查詢頁、即時配送追蹤頁</td>
+<td>URL-2</td>
+</tr>
+<tr>
+<td>UC5</td>
+<td>訂單異常申訴</td>
+<td>讓消費者針對訂單遲到、缺漏、錯誤等異常情形提出申訴，並追蹤處理進度。</td>
+<td>訂單申訴頁、申訴進度查詢頁</td>
+<td>URL-2, URL-3</td>
+</tr>
+<tr>
+<td>UC6</td>
+<td>管理收餐地址與個人資料</td>
+<td>讓消費者新增、編輯、刪除常用收餐地址，管理個人資料並設定隱私權限。</td>
+<td>地址管理頁、個人資料設定頁</td>
+<td>URL-22, URL-23, URL-31, URL-5</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="2-外送員">2. 外送員</h4>
+<div class="table-wrap"><table class="table-compact">
+<thead>
+<tr>
+<th>UC ID</th>
+<th>Use Case</th>
+<th>Purpose</th>
+<th>Interface</th>
+<th>Related Requirement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>UC7</td>
+<td>配送任務管理</td>
+<td>協助外送員接收、管理、完成配送任務，並查閱任務詳情。</td>
+<td>配送任務列表頁、配送任務詳情頁</td>
+<td>URL-6, URL-7</td>
+</tr>
+<tr>
+<td>UC8</td>
+<td>查詢配送路線與資訊</td>
+<td>讓外送員查詢最佳配送路線、取餐與送達資訊，提升配送效率。</td>
+<td>外送員配送任務頁、取餐資訊頁、路線地圖頁</td>
+<td>URL-6</td>
+</tr>
+<tr>
+<td>UC9</td>
+<td>配送收入與規則查詢</td>
+<td>讓外送員查詢每次配送的收入明細、薪資計算、獎勵與罰則規則。</td>
+<td>收入明細頁、薪資規則查詢頁</td>
+<td>URL-8</td>
+</tr>
+<tr>
+<td>UC10</td>
+<td>外送異常支援</td>
+<td>外送員遇到訂單異常、找不到人或需協助時，能快速聯絡平台取得即時支援。</td>
+<td>外送員配送任務頁、配送狀態回報頁、異常回報頁</td>
+<td>URL-9</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="3-餐廳商家">3. 餐廳商家</h4>
+<div class="table-wrap"><table class="table-compact">
+<thead>
+<tr>
+<th>UC ID</th>
+<th>Use Case</th>
+<th>Purpose</th>
+<th>Interface</th>
+<th>Related Requirement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>UC11</td>
+<td>菜單與商品管理</td>
+<td>讓餐廳商家管理菜單、商品上下架與價格調整，確保消費者看到正確資訊。</td>
+<td>菜單管理頁、商品編輯頁</td>
+<td>URL-16</td>
+</tr>
+<tr>
+<td>UC12</td>
+<td>訂單通知與出餐管理</td>
+<td>協助餐廳商家即時接收訂單通知、管理出餐流程並追蹤外送員到達狀態。</td>
+<td>訂單通知頁、出餐管理頁、外送員到達狀態頁</td>
+<td>URL-17, URL-19</td>
+</tr>
+<tr>
+<td>UC13</td>
+<td>缺貨與取消處理</td>
+<td>讓餐廳商家即時處理商品缺貨，通知消費者並協助更換或取消缺貨項目。</td>
+<td>缺貨處理頁、消費者通知頁、缺貨自動處理設定頁</td>
+<td>URL-28, URL-29</td>
+</tr>
+<tr>
+<td>UC14</td>
+<td>商家申訴與權益維護</td>
+<td>讓餐廳商家針對消費者臨時取消、評分不公等情形提出申訴，維護自身權益。</td>
+<td>商家申訴頁、申訴進度查詢頁</td>
+<td>URL-18</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="4-餐廳商家-平台營運管理者">4. 餐廳商家、平台營運管理者</h4>
+<div class="table-wrap"><table class="table-compact">
+<thead>
+<tr>
+<th>UC ID</th>
+<th>Use Case</th>
+<th>Purpose</th>
+<th>Interface</th>
+<th>Related Requirement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>UC15</td>
+<td>分潤與結帳查詢</td>
+<td>讓餐廳商家與平台營運管理者查詢分潤、抽成標準與結帳明細，確保收益透明。</td>
+<td>分潤查詢頁、結帳明細頁</td>
+<td>URL-20, URL-21</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="5-平台營運管理者">5. 平台營運管理者</h4>
+<div class="table-wrap"><table class="table-compact">
+<thead>
+<tr>
+<th>UC ID</th>
+<th>Use Case</th>
+<th>Purpose</th>
+<th>Interface</th>
+<th>Related Requirement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>UC16</td>
+<td>營運報表與統計</td>
+<td>讓平台營運管理者查詢每日訂單量、交易金額、熱門時段等營運統計報表。</td>
+<td>營運報表頁、統計分析頁</td>
+<td>URL-11</td>
+</tr>
+<tr>
+<td>UC17</td>
+<td>平台規則與價格調整</td>
+<td>讓平台營運管理者調整營運規則、價格與服務範圍，以因應經營需求。</td>
+<td>規則設定頁、價格調整頁</td>
+<td>URL-15</td>
+</tr>
+<tr>
+<td>UC18</td>
+<td>平台安全與合規管理</td>
+<td>協助平台營運管理者管理用戶註冊、身份驗證、金流結算、資料安全與合規性。</td>
+<td>用戶管理頁、身份驗證管理頁、金流結算管理頁、資料安全設定頁</td>
+<td>URL-13, URL-31, URL-32, URL-38</td>
+</tr>
+<tr>
+<td>UC19</td>
+<td>第三方串接與資料查核</td>
+<td>讓平台營運管理者管理與第三方餐飲、支付、配送系統的串接，並查核資料流向、用途與責任歸屬。</td>
+<td>第三方串接管理頁、資料查核頁、合約條款管理頁</td>
+<td>URL-24, URL-25, URL-26, URL-27, URL-37, URL-39</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="sm-3-消費者訂單建立與檢查流程-activitydiagram">SM-3 消費者訂單建立與檢查流程 (activity_diagram)</h3>
+<p><img src="../models/%E6%B6%88%E8%B2%BB%E8%80%85%E8%A8%82%E5%96%AE%E5%BB%BA%E7%AB%8B%E8%88%87%E6%AA%A2%E6%9F%A5%E6%B5%81%E7%A8%8B.png" alt="消費者訂單建立與檢查流程" /></p>
+<p><strong>用途</strong>：釐清消費者於訂單建立流程中，如何選擇/管理多地址、填寫備註、進行最終檢查、個資告知與同意取得，確保流程合規且降低誤下單風險。
+<strong>反映需求</strong>：本圖支撐 REQ-1（下單與餐廳瀏覽體驗）、REQ-21（多地址管理與自動定位填寫）、REQ-22（收餐地址詳細備註記錄）、REQ-29（個人資料處理告知、用途說明與同意紀錄）之流程要求。</p>
+<h3 id="sm-4-訂單退款與金流異常協作責任分工流程-sequencediagram">SM-4 訂單退款與金流異常協作責任分工流程 (sequence_diagram)</h3>
+<p><img src="../models/%E8%A8%82%E5%96%AE%E9%80%80%E6%AC%BE%E8%88%87%E9%87%91%E6%B5%81%E7%95%B0%E5%B8%B8%E5%8D%94%E4%BD%9C%E8%B2%AC%E4%BB%BB%E5%88%86%E5%B7%A5%E6%B5%81%E7%A8%8B.png" alt="訂單退款與金流異常協作責任分工流程" /></p>
+<p><strong>用途</strong>：本圖用於釐清訂餐外送平台於訂單退款及金流異常處理時，與第三方支付、餐廳、外送員、合約規範及營運管理者間的協作流程、查核配合、責任分工與補救機制。
+<strong>反映需求</strong>：本圖支撐 REQ-24（第三方對接訂單與金流查核配合）、REQ-33（金流與支付異常查核與協調處理）、REQ-34（金流資料追溯性與平台控制責任）等需求面向，明確呈現平台主責審核、第三方查核配合、資料追溯、異常揭露與補救行動。</p>
+<h3 id="sm-5-訂單生命週期與狀態轉移-statemachine">SM-5 訂單生命週期與狀態轉移 (state_machine)</h3>
+<p><img src="../models/%E8%A8%82%E5%96%AE%E7%94%9F%E5%91%BD%E9%80%B1%E6%9C%9F%E8%88%87%E7%8B%80%E6%85%8B%E8%BD%89%E7%A7%BB.png" alt="訂單生命週期與狀態轉移" /></p>
+<p><strong>用途</strong>：釐清訂單在訂餐外送系統中的完整生命週期，明確界定從建立、備餐、配送、異常、缺貨、申訴、取消、退款到結案等狀態及其轉移規則，支援異常處理、缺貨分支與暫緩損失歸屬等例外情境。
+<strong>反映需求</strong>：本狀態機支援 REQ-2（訂單進度查詢與異常反映）、REQ-6（配送路線與訂單詳情導引）、REQ-7（異常情境造成損失的減緩機制）、REQ-18（訂單詳細資訊與到達狀態查詢）、REQ-21（訂單處理與結帳金額一致性）、REQ-28（缺貨通知與消費者選擇處理機制）、REQ-29（缺貨處理流程標準與損失歸屬機制）等需求所述之訂單狀態、異常分支與責任分工。</p>
+<h3 id="sm-6-訂單-金流與資料責任追蹤模型-classdiagram">SM-6 訂單、金流與資料責任追蹤模型 (class_diagram)</h3>
+<p><img src="../models/%E8%A8%82%E5%96%AE%E9%87%91%E6%B5%81%E8%88%87%E8%B3%87%E6%96%99%E8%B2%AC%E4%BB%BB%E8%BF%BD%E8%B9%A4%E6%A8%A1%E5%9E%8B.png" alt="訂單、金流與資料責任追蹤模型" /></p>
+<p><strong>用途</strong>：本圖用於釐清訂單、金流、退款、異常事件等資料物件於平台與第三方支付合作下的責任歸屬、查核權限、資料追溯與合約約束關係，支援平台合規查核、異常處理與資料透明。
+<strong>反映需求</strong>：本模型反映 REQ-24（第三方對接訂單與金流查核配合）、REQ-33（金流與支付異常查核與協調處理）、REQ-34（金流資料追溯性與平台控制責任）等需求，明確呈現金流紀錄、退款紀錄等資料的責任屬性、查核鏈結與平台主責審核機制。</p>
+</div>
+
+</body>
+</html>
