@@ -223,10 +223,6 @@
       "href": "projects/results/srs.html"
     },
     {
-      "label": "srs.pdf",
-      "href": "projects/output/srs.pdf"
-    },
-    {
       "label": "system_models.json",
       "href": "projects/artifact/system_models.json"
     },
@@ -409,10 +405,6 @@
     {
       "label": "srs.html",
       "href": "projects/results/srs.html"
-    },
-    {
-      "label": "srs.pdf",
-      "href": "projects/output/srs.pdf"
     },
     {
       "label": "models/消費者訂單建立與檢查流程.png",
